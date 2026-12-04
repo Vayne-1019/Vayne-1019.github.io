@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>呂柏汎｜作品集</title>
+<meta name="description" content="呂柏汎的作品集：把重複的工作做成工具。營運分析、流程改善、AI 導入。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4ede0; --card:#fffaf1; --ink:#2b2520; --muted:#6f6458; --line:#e2d6c3;
+  --accent:#b5562f; --accent-soft:#f3dccd; --green:#5d7a5a; --shadow:0 2px 0 rgba(60,40,20,.06),0 10px 24px -12px rgba(60,40,20,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Noto Sans TC",system-ui,sans-serif;
+  background-image:radial-gradient(rgba(120,90,50,.06) 1px,transparent 1px);background-size:18px 18px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.35;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(244,237,224,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .logo{font-family:"Noto Serif TC",serif;font-weight:700;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding:64px 0 32px;display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
+.hello{color:var(--accent);font-weight:500;letter-spacing:.08em;font-size:14px}
+.hero h1{font-size:44px;margin:8px 0 12px}
+.hero .tag{font-size:20px;color:var(--muted);margin:0 0 20px;font-family:"Noto Serif TC",serif}
+.hero p{margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:9px 18px;border-radius:10px;text-decoration:none;font-weight:500;border:1.5px solid var(--ink);color:var(--ink);background:var(--card)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.photo{position:relative;justify-self:center}
+.photo img{width:300px;max-width:100%;border-radius:6px;border:10px solid #fff;box-shadow:var(--shadow);transform:rotate(2.5deg);display:block}
+.photo .note{position:absolute;left:-26px;bottom:18px;background:#fff6c9;padding:8px 14px;font-size:14px;transform:rotate(-4deg);box-shadow:var(--shadow);font-family:"Noto Serif TC",serif}
+
+/* section titles */
+.sec{padding:56px 0 16px}
+.sec-head{margin-bottom:28px}
+.sec-head .num{font-family:"Noto Serif TC",serif;color:var(--accent);font-size:15px}
+.sec-head h2{font-size:30px}
+.sec-head p{color:var(--muted);margin:6px 0 0}
+
+/* staggered cards */
+.board{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);position:relative}
+.card h3{font-size:20px;margin-bottom:6px}
+.card .kicker{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.tilt-l{transform:rotate(-.8deg)} .tilt-r{transform:rotate(.7deg)}
+.c-a{grid-column:1/8} .c-b{grid-column:8/13;margin-top:48px}
+.c-c{grid-column:2/7;margin-top:-20px} .c-d{grid-column:7/13}
+.c-e{grid-column:1/6} .c-f{grid-column:6/12;margin-top:36px}
+.c-g{grid-column:3/11}
+.pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 2px 3px rgba(0,0,0,.25);transform:translateX(-50%)}
+.tape{position:absolute;top:-12px;left:28px;width:84px;height:24px;background:rgba(214,190,140,.55);transform:rotate(-5deg)}
+
+/* about */
+.quote{font-family:"Noto Serif TC",serif;font-size:19px;border-left:3px solid var(--accent);padding-left:14px;margin:6px 0 0}
+.ways li{margin-bottom:8px}
+.ways{padding-left:20px;margin:8px 0 0}
+
+/* project stepper */
+.proj .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.badge{font-size:12.5px;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:#7a3a1d}
+.badge.g{background:#e1ead9;color:#3f5a3c} .badge.s{background:#ece6dc;color:var(--muted)}
+.steps{border-top:1px dashed var(--line);margin-top:10px;padding-top:12px;min-height:150px}
+.step{display:none} .step.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.step b{font-family:"Noto Serif TC",serif;font-size:17px;display:block;margin-bottom:4px}
+.step p{margin:0;color:#3e362f}
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--muted)}
+.ctrl button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--ink)}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+.ctrl .count{font-family:"Noto Serif TC",serif;min-width:52px}
+.ctrl a{margin-left:auto}
+.thumb{display:block;margin-top:14px;border-radius:10px;overflow:hidden;position:relative;aspect-ratio:16/9;background:#ddd}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb span{position:absolute;inset:auto 10px 10px auto;background:rgba(0,0,0,.7);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
+
+/* small stories */
+.mini h3{font-size:18px}
+.mini ol{padding-left:20px;margin:8px 0 0} .mini li{margin-bottom:4px}
+
+/* now */
+.now{background:#2f2924;color:#efe6d6;border:none}
+.now h3{color:#fff}
+.now ul{margin:8px 0 0;padding-left:20px}
+.now .kicker{color:#c9b9a2}
+
+/* timeline */
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:none}
+.tl .when{color:var(--muted);font-size:14px}
+
+footer{padding:56px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+footer .btns{justify-content:center;margin-bottom:14px}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:36px;gap:28px}
+  .hero h1{font-size:34px}
+  .photo{order:-1} .photo img{width:220px}
+  .photo .note{left:-10px}
+  .board{grid-template-columns:1fr;gap:22px}
+  .board>.card{grid-column:1/-1!important;margin-top:0!important}
+  .tilt-l,.tilt-r{transform:none}
+  .c-b,.c-d,.c-f{margin-left:14px!important} .c-a,.c-c,.c-e{margin-right:14px!important}
+  nav ul{gap:12px;font-size:14px}
+  .tl li{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:420px){ nav ul li.hide-s{display:none} }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">呂柏汎</a>
+  <ul>
+    <li><a href="#about">關於我</a></li>
+    <li><a href="#work">作品</a></li>
+    <li class="hide-s"><a href="#stories">小故事</a></li>
+    <li><a href="#now">最近</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap" id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hello">WELCOME — 歡迎來我的作品角落</div>
+    <h1>呂柏汎</h1>
+    <p class="tag">把重複的事交給系統，<br>把時間留給需要思考的事。</p>
+    <p>師大數學系畢業，教了約三年數學，後來在教務工作裡把重複的手工作業做成工具，不會寫程式的同事也能操作。</p>
+    <p>想投入的方向：<strong>營運分析、流程改善、AI 導入</strong>。</p>
+    <div class="chips">
+      <span class="chip">需求拆解</span><span class="chip">流程改善</span><span class="chip">AI 協作</span><span class="chip">成果驗證</span><span class="chip">把複雜講到聽得懂</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#work">看作品</a>
+      <a class="btn" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="photo">
+    <img src="assets/me.jpg" alt="呂柏汎的生活照">
+    <div class="note">先驗證，再交付 ✓</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="sec-head"><div class="num">01</div><h2>我是怎樣的人</h2><p>履歷寫得下做了什麼，這裡想讓你認識做事的這個人。</p></div>
+  <div class="board">
+    <article class="card c-a tilt-l"><span class="tape"></span>
+      <div class="kicker">從小就喜歡卡住的題目</div>
+      <h3>想通一個難題的感覺，難以言喻</h3>
+      <p>國小就常跟媽媽說想報名某某數學比賽，連數理資優班也是我自己聽完招生說明會，回家說要報名的。國中在 WMTC 拿到個人金牌、AIMO 個人銅牌，AMC 8／10／12 也有一些小成績。</p>
+      <p style="margin:0">後來讀了師大數學系。到現在，我還是喜歡那種「卡很久、終於想通」的時刻。</p>
+    </article>
+
+    <article class="card c-b tilt-r"><span class="pin"></span>
+      <div class="kicker">教學教會我的事</div>
+      <h3>把複雜的東西，拆成聽得懂的步驟</h3>
+      <p style="margin:0">在補習班教數學約三年，同時帶 4–5 個班，最大班 30 多人。每天要讓不同程度的學生聽懂同一件事，也讓我習慣先想「對方卡在哪」，再決定怎麼講。</p>
+    </article>
+
+    <article class="card c-c tilt-r">
+      <div class="kicker">做工具時，我先想的是用的人</div>
+      <h3>不會寫程式的同事，也要能自己操作</h3>
+      <ul class="ways">
+        <li>操作盡量簡單：拖放檔案、雙擊一個檔案就能跑。</li>
+        <li>結果要能核對：工具會列出有疑慮的地方，交給人判斷。</li>
+        <li>不改動別人的東西：例如居家檢測工具是建立表單副本，不動原始表單。</li>
+      </ul>
+    </article>
+
+    <article class="card c-d tilt-l"><span class="tape"></span>
+      <div class="kicker">我做事的順序</div>
+      <h3>先訂好什麼叫「正確」，再交給工具</h3>
+      <p class="quote">開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。</p>
+      <p style="margin:12px 0 0">結果逐筆核對，不確定的地方交給人判斷。看到問題會主動說，但會先把證據整理好，也一起提出不必大改的做法。</p>
+    </article>
+
+    <article class="card c-g">
+      <div class="kicker">轉折</div>
+      <h3>AI 讓停在腦中的改善想法，第一次可以自己做出來</h3>
+      <p style="margin:0">教書時每天看到很多重複的手工作業，一直想著能不能做得更好。接觸 AI 之後，我一頭栽了進去。在寰宇教育擔任教務編輯的三個月，我把重複的工作做成四項工具，都用在實際工作上。接下來，我想在制度完整的公司長期累積營運經驗。</p>
+    </article>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="sec" id="work">
+  <div class="sec-head"><div class="num">02</div><h2>作品</h2><p>每件作品都拆成幾步來說，按 ← → 翻頁。重點放在：我怎麼確認結果是對的。</p></div>
+  <div class="board" id="projects"></div>
+</section>
+
+<!-- STORIES -->
+<section class="sec" id="stories">
+  <div class="sec-head"><div class="num">03</div><h2>工作上的兩個小故事</h2><p>不是工具，是從工作裡發現問題、提出做法。</p></div>
+  <div class="board">
+    <article class="card mini c-e tilt-l"><span class="pin"></span>
+      <div class="kicker">從數據中發現異常</div>
+      <h3>答對率怪怪的，我先查清楚再回報</h3>
+      <ol>
+        <li>核對成績時，比對兩年的題目答對率。</li>
+        <li>抓出超出合理範圍的波動。</li>
+        <li>把異常整理好，主動回報主管。</li>
+      </ol>
+    </article>
+    <article class="card mini c-f tilt-r"><span class="tape"></span>
+      <div class="kicker">講義編號建議</div>
+      <h3>兩個系統格式衝突，不改系統也能解</h3>
+      <ol>
+        <li>找出兩個系統之間的講義編號格式衝突。</li>
+        <li>提出不需要修改系統的解法。</li>
+        <li>建議獲系統負責人採用。</li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<!-- NOW + TIMELINE -->
+<section class="sec" id="now">
+  <div class="sec-head"><div class="num">04</div><h2>最近在做 &amp; 一路走來</h2></div>
+  <div class="board">
+    <article class="card now c-a tilt-l">
+      <div class="kicker">最近在做</div>
+      <h3>正在找台北的正職</h3>
+      <ul>
+        <li>方向：營運分析、流程改善、AI 導入。</li>
+        <li>持續整理作品，把每件作品的展示影片補完整。</li>
+        <li>「不給答案之書」持續改進中，計畫提供家教學生使用。</li>
+      </ul>
+    </article>
+    <article class="card c-b tilt-r" style="margin-top:24px">
+      <div class="kicker">一路走來</div>
+      <ul class="tl">
+        <li><span class="when">2026/9–2026/11</span><span>寰宇教育・教務編輯（兼職）<br><small>做成多項工具，同事使用</small></span></li>
+        <li><span class="when">2024/6–2026/6</span><span>劉星數學企業社・數學教師<br><small>4–5 班，最大班 30 餘人</small></span></li>
+        <li><span class="when">2023/6–2024/6</span><span>藍鵲教育・數學教師<br><small>小班制、競賽數學</small></span></li>
+        <li><span class="when">學歷</span><span>國立臺灣師範大學 數學系 畢業</span></li>
+      </ul>
+    </article>
+    <article class="card c-g">
+      <div class="kicker">常用工具</div>
+      <div class="chips" style="margin:8px 0 0">
+        <span class="chip">Excel</span><span class="chip">Word</span><span class="chip">PowerPoint</span><span class="chip">Python</span><span class="chip">SQL／PostgreSQL</span><span class="chip">Google Apps Script</span><span class="chip">n8n</span><span class="chip">Streamlit</span><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">Google Antigravity</span>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="btns">
+    <a class="btn" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  © 2026 呂柏汎・謝謝你看到這裡
+</footer>
+
+<script>
+const P=[
+ {t:"考卷電子化",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"GJJL431HOhE",s:[
+  ["起點：紙本考卷要變成電子檔","紙本考卷轉成電子檔，原本是重複的手工作業。"],
+  ["掃描檔自動轉換","把掃描檔交給工具處理，自動轉成可編輯的內容。"],
+  ["排版交給系統","版面依照固定格式自動排好，人不用一題一題調整。"],
+  ["疑慮處標註人工確認","工具不確定的地方會標出來，由人確認後再交付，不讓錯誤悄悄過去。"]]},
+ {t:"試題數據分析",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"cvqTriXj58w",s:[
+  ["起點：多分校的成績要核對、要分析","資料分散在不同分校，人工整理容易漏。"],
+  ["匯入資料自動產表","把檔案拖進去、雙擊執行，就自動產出報表。"],
+  ["下拉式選單切換檢視","報表做成可視化、可用下拉式選單切換，不會寫程式的同事也能看。"],
+  ["自動抓出異常資料","工具會把對不上的資料列出來，交給人確認。"],
+  ["怎麼確認工具真的抓得到？","展示影片中用模擬資料（真實成績含個資），並預先放入差異資料，驗證工具確實會抓出來。"]]},
+ {t:"講義批次轉換（教用轉學用）",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"qLhQ2wl7NeY",s:[
+  ["起點：教師版講義要做成學生版","教師版的紅字答案、輔助線，要一份一份手動拿掉。"],
+  ["紅字變透明、位置保留","紅字改成透明，紅框、圈與輔助線拿掉，版面位置不變，學生有地方寫。"],
+  ["圖片裡的紅字也處理","連圖片中的紅色答案也變透明。"],
+  ["批次轉出 Word 與 PDF","放進資料夾、雙擊執行，一次轉好。"],
+  ["最後再檢查一次","自動檢查是否還有殘留紅色，有的話列出頁碼，讓人回去確認。"]]},
+ {t:"居家檢測線上表單",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"TiLY3dp_xo8",s:[
+  ["起點：紙本題目要做成線上測驗","題目一題一題截圖、上傳到 Google 表單，很花時間。"],
+  ["框選題目、批次匯出圖片","在題目 PDF 上框選，自動截成每題一張圖。"],
+  ["先檢查資料再匯入","匯入前先檢查題目數量與圖片是否對得上。"],
+  ["不動原始表單","工具會建立一份測試副本再匯入，原本的表單不受影響。"],
+  ["最後由人確認","建好的表單仍由人確認後才使用。"]]},
+ {t:"智取櫃營運中樞（n8n）",k:"自主作品・營運流程自動化",b:[["模擬資料・未上線","s"]],yt:"bWvE-BgNJgU",gh:"https://github.com/Vayne-1019/locker-ops-n8n",s:[
+  ["設想的情境","模擬一個智取櫃的日常營運：客服問題、異常狀況、需要判斷的決定。"],
+  ["一般問題自動回覆","常見問題由流程自動處理回覆。"],
+  ["重要決策人工覆核","牽涉判斷的事情，流程會停下來交給人覆核，不讓自動化自己決定。"],
+  ["異常自動報錯通知","流程出錯時自動寄 Email 通知。"],
+  ["哪些是真的、哪些是模擬","n8n 流程、資料表、人工覆核與 Email 通知是真實運行；AI、LINE、櫃機 API、CRM 為模擬。"]]},
+ {t:"不給答案之書",k:"自主作品・AI 家教網站",b:[["計畫提供家教學生使用","g"]],yt:"WJkQDb2Cxk0",gh:"https://github.com/Vayne-1019/math-demo",demo:"https://math-demo-showcase.onrender.com/",s:[
+  ["不給答案，給方向","目標是引導學生自己想通題目，而不是直接給出答案。"],
+  ["AI 引導式思考","AI 用提示一步步引導，讓學生自己想通題目。"],
+  ["學生專屬錯題記錄","每位學生的錯題留下紀錄，整理易錯觀念。"],
+  ["後台看全班錯誤","老師可以在後台看全班的錯誤分析。"],
+  ["展示站說明","作品集用的展示站是預先寫好回覆的模擬模式。"]]},
+ {t:"補教排課與教學管理系統",k:"自主作品・原型",b:[["原型","s"]],yt:"9N48GCWLLKI",s:[
+  ["起點：補習班的排課與教學管理","排課、班級與學生資料常分散在不同地方。"],
+  ["做成一個管理系統原型","把排課與教學管理放在同一個系統裡。"],
+  ["展示用的資料","影片是系統實際運行的操作錄影，班級、學生、人名為虛構資料。"]]}
+];
+const layout=["c-a tilt-l","c-b tilt-r","c-c tilt-r","c-d tilt-l","c-e tilt-l","c-f tilt-r","c-g"];
+const deco=['<span class="tape"></span>','<span class="pin"></span>',''];
+const box=document.getElementById('projects');
+P.forEach((p,i)=>{
+  const el=document.createElement('article');el.className='card proj '+layout[i%layout.length];
+  const links=[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">看展示影片</a>`];
+  if(p.demo)links.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);
+  if(p.gh)links.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);
+  el.innerHTML=deco[i%3]+`<div class="kicker">${String(i+1).padStart(2,'0')}・${p.k}</div><h3>${p.t}</h3>
+   <div class="meta">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div>
+   <a class="thumb" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>
+   <div class="steps">${p.s.map((s,j)=>`<div class="step${j?'':' on'}"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div>
+   <div class="ctrl"><button aria-label="上一步">←</button><span class="count">01／${String(p.s.length).padStart(2,'0')}</span><button aria-label="下一步">→</button><span style="margin-left:auto;display:flex;gap:12px">${links.join('')}</span></div>`;
+  let n=0;const st=el.querySelectorAll('.step'),c=el.querySelector('.count'),[pv,nx]=el.querySelectorAll('button');
+  const go=d=>{st[n].classList.remove('on');n=(n+d+st.length)%st.length;st[n].classList.add('on');c.textContent=String(n+1).padStart(2,'0')+'／'+String(st.length).padStart(2,'0')};
+  pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
+  box.appendChild(el);
+});
+</script>
+</body>
+</html>
