@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>呂柏汎｜作品集</title>
 <meta name="description" content="呂柏汎的作品集：把重複的工作做成工具。營運分析、流程改善、AI 導入。">
@@ -9,17 +11,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light;
   --paper:#f4ede0; --card:#fffaf1; --ink:#2b2520; --muted:#6f6458; --line:#e2d6c3;
   --accent:#b5562f; --accent-soft:#f3dccd; --green:#5d7a5a; --shadow:0 2px 0 rgba(60,40,20,.06),0 10px 24px -12px rgba(60,40,20,.25);
+  --body2:#3e362f; --nav-bg:rgba(244,237,224,.92); --frame:#fff; --dot:rgba(120,90,50,.06);
+  --b-accent-fg:#7a3a1d; --b-green-bg:#e1ead9; --b-green-fg:#3f5a3c; --b-s-bg:#ece6dc;
+  --btn-bg:#fff; --now-bg:#2f2924; --now-fg:#efe6d6; --now-head:#fff; --now-muted:#c9b9a2;
+  --note-bg:#fff6c9; --note-fg:#2b2520; --tape:rgba(214,190,140,.55); --btn-primary-fg:#f4ede0;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#14171c; --card:#1c2028; --ink:#ece8e1; --muted:#a8a39a; --line:#2e3440;
+  --accent:#f08a5d; --accent-soft:#3a2a24; --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 24px -12px rgba(0,0,0,.6);
+  --body2:#d6d1c8; --nav-bg:rgba(20,23,28,.92); --frame:#2a2f38; --dot:rgba(255,255,255,.035);
+  --b-accent-fg:#f6b393; --b-green-bg:#24322a; --b-green-fg:#a9cfa3; --b-s-bg:#2a2f38;
+  --btn-bg:#232833; --now-bg:#232a35; --now-fg:#ece8e1; --now-head:#fff; --now-muted:#a8a39a;
+  --note-bg:#3a3524; --note-fg:#ece8e1; --tape:rgba(214,190,140,.28); --btn-primary-fg:#14171c;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Noto Sans TC",system-ui,sans-serif;
-  background-image:radial-gradient(rgba(120,90,50,.06) 1px,transparent 1px);background-size:18px 18px}
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
 h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.35;margin:0}
 a{color:var(--accent)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:5;background:rgba(244,237,224,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:var(--nav-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
 nav .logo{font-family:"Noto Serif TC",serif;font-weight:700;text-decoration:none;color:var(--ink)}
 nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:15px}
@@ -35,10 +51,10 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-block;padding:9px 18px;border-radius:10px;text-decoration:none;font-weight:500;border:1.5px solid var(--ink);color:var(--ink);background:var(--card)}
-.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--ink);color:var(--btn-primary-fg)}
 .photo{position:relative;justify-self:center}
-.photo img{width:300px;max-width:100%;border-radius:6px;border:10px solid #fff;box-shadow:var(--shadow);transform:rotate(2.5deg);display:block}
-.photo .note{position:absolute;left:-26px;bottom:18px;background:#fff6c9;padding:8px 14px;font-size:14px;transform:rotate(-4deg);box-shadow:var(--shadow);font-family:"Noto Serif TC",serif}
+.photo img{width:300px;max-width:100%;border-radius:6px;border:10px solid var(--frame);box-shadow:var(--shadow);transform:rotate(2.5deg);display:block}
+.photo .note{position:absolute;left:-26px;bottom:18px;background:var(--note-bg);color:var(--note-fg);padding:8px 14px;font-size:14px;transform:rotate(-4deg);box-shadow:var(--shadow);font-family:"Noto Serif TC",serif}
 
 /* section titles */
 .sec{padding:56px 0 16px}
@@ -58,7 +74,7 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .c-e{grid-column:1/6} .c-f{grid-column:6/12;margin-top:36px}
 .c-g{grid-column:3/11}
 .pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 2px 3px rgba(0,0,0,.25);transform:translateX(-50%)}
-.tape{position:absolute;top:-12px;left:28px;width:84px;height:24px;background:rgba(214,190,140,.55);transform:rotate(-5deg)}
+.tape{position:absolute;top:-12px;left:28px;width:84px;height:24px;background:var(--tape);transform:rotate(-5deg)}
 
 /* about */
 .quote{font-family:"Noto Serif TC",serif;font-size:19px;border-left:3px solid var(--accent);padding-left:14px;margin:6px 0 0}
@@ -66,17 +82,17 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .ways{padding-left:20px;margin:8px 0 0}
 
 /* project stepper */
-.solve{margin:2px 0 4px;font-weight:500;color:#3e362f}
+.solve{margin:2px 0 4px;font-weight:500;color:var(--body2)}
 .proj .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.badge{font-size:12.5px;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:#7a3a1d}
-.badge.g{background:#e1ead9;color:#3f5a3c} .badge.s{background:#ece6dc;color:var(--muted)}
+.badge{font-size:12.5px;padding:1px 10px;border-radius:99px;background:var(--accent-soft);color:var(--b-accent-fg)}
+.badge.g{background:var(--b-green-bg);color:var(--b-green-fg)} .badge.s{background:var(--b-s-bg);color:var(--muted)}
 .steps{border-top:1px dashed var(--line);margin-top:10px;padding-top:12px;min-height:150px}
 .step{display:none} .step.on{display:block;animation:fade .3s}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
 .step b{font-family:"Noto Serif TC",serif;font-size:17px;display:block;margin-bottom:4px}
-.step p{margin:0;color:#3e362f}
+.step p{margin:0;color:var(--body2)}
 .ctrl{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--muted)}
-.ctrl button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--ink)}
+.ctrl button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--btn-bg);cursor:pointer;font-size:15px;color:var(--ink)}
 .ctrl button:hover{border-color:var(--accent);color:var(--accent)}
 .ctrl .count{font-family:"Noto Serif TC",serif;min-width:52px}
 .ctrl a{margin-left:auto}
@@ -89,10 +105,10 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .mini ol{padding-left:20px;margin:8px 0 0} .mini li{margin-bottom:4px}
 
 /* now */
-.now{background:#2f2924;color:#efe6d6;border:none}
-.now h3{color:#fff}
+.now{background:var(--now-bg);color:var(--now-fg);border:none}
+.now h3{color:var(--now-head)}
 .now ul{margin:8px 0 0;padding-left:20px}
-.now .kicker{color:#c9b9a2}
+.now .kicker{color:var(--now-muted)}
 
 /* timeline */
 .tl{list-style:none;padding:0;margin:0}
@@ -141,20 +157,36 @@ footer .btns{justify-content:center;margin-bottom:14px}
   .card.fold .more{display:none}
   .fold-btn{display:inline-block;margin-top:8px;background:none;border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:14px;color:var(--accent);cursor:pointer}
   .card .kicker,.badge,.tl .when,small,.ctrl,.thumb span{font-size:14px!important}
-  .card .lead{display:block;margin:6px 0 0;color:#3e362f}
+  .card .lead{display:block;margin:6px 0 0;color:var(--body2)}
 }
+
+.mgo{display:none}
+@media (max-width:767px){
+  .mgo{display:block;text-align:center;margin:6px 0 0;padding:12px;border-radius:12px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:16px}
+  #projects{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 16px;margin:0 -4px;-webkit-overflow-scrolling:touch}
+  #projects>.card{flex:0 0 86%;scroll-snap-align:start;margin:0!important;transform:none}
+  #projects .step{display:block!important;margin-bottom:12px;animation:none}
+  #projects .steps{min-height:0}
+  #projects .ctrl button,#projects .ctrl .count{display:none}
+  #work .sec-head p{display:none}
+  #work .sec-head:after{content:"左右滑動看每件作品 →";display:block;color:var(--accent);font-size:14px;margin-top:6px}
+}
+
+.theme-btn{background:none;border:1px solid var(--line);border-radius:99px;width:34px;height:34px;font-size:16px;line-height:1;cursor:pointer;color:var(--ink);margin-left:14px;flex:0 0 auto}
+nav .right{display:flex;align-items:center}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <a class="logo" href="#top">呂柏汎</a>
-  <ul>
+  <div class="right"><ul>
     <li><a href="#about">關於我</a></li>
     <li><a href="#work">作品</a></li>
     <li class="hide-s"><a href="#stories">小故事</a></li>
     <li><a href="#now">最近</a></li>
   </ul>
+  <button class="theme-btn" id="themeBtn" aria-label="切換深色／淺色">☾</button></div>
 </div></nav>
 
 <main class="wrap" id="top">
@@ -180,7 +212,7 @@ footer .btns{justify-content:center;margin-bottom:14px}
     <div class="note">先驗證，再交付 ✓</div>
   </div>
 </section>
-<div class="mstrip-wrap"><p class="mstrip-label mstrip">作品（左右滑，點了看影片）→</p><div class="mstrip" id="mstrip"></div></div>
+<a class="mgo" href="#work">看作品 →</a>
 
 <!-- ABOUT -->
 <section class="sec" id="about">
@@ -304,7 +336,7 @@ const P=[
   ["學生專屬錯題記錄","每位學生的錯題留下紀錄，整理易錯觀念。"],
   ["後台看全班錯誤","老師可以在後台看全班的錯誤分析。"],
   ["展示站說明","作品集用的展示站是預先寫好回覆的模擬模式。"]]},
- {q:"多分校成績的核對與逐題分析，匯入資料就自動產出報表、抓出異常。",t:"試題數據分析",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"cvqTriXj58w",s:[
+ {q:"多分校成績的核對與逐題分析，匯入資料就自動產出報表、抓出異常。",t:"試題數據分析",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"iZrVo70dbkY",s:[
   ["起點：多分校的成績要核對、要分析","資料分散在不同分校，人工整理容易漏。"],
   ["匯入資料自動產表","把檔案拖進去、雙擊執行，就自動產出報表。"],
   ["下拉式選單切換檢視","報表做成可視化、可用下拉式選單切換，不會寫程式的同事也能看。"],
@@ -367,8 +399,12 @@ document.querySelectorAll('#about .card,#stories .card').forEach(c=>{
   b.onclick=()=>{const f=c.classList.toggle('fold');b.textContent=f?'展開全文 ▾':'收合 ▴';};
   h.after(lead,more,b);c.classList.add('fold');
 });
-const ms=document.getElementById('mstrip');
-P.forEach(p=>{ms.insertAdjacentHTML('beforeend',`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><b>▶ ${p.t}</b><span>${p.q}</span></a>`)});
+
+(function(){const r=document.documentElement,b=document.getElementById('themeBtn');
+ const set=d=>{if(d)r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');
+  document.querySelector('meta[name=color-scheme]').content=d?'dark':'light';b.textContent=d?'☀':'☾';};
+ set(r.getAttribute('data-theme')==='dark');
+ b.onclick=()=>{const d=r.getAttribute('data-theme')!=='dark';set(d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};})();
 </script>
 </body>
 </html>
