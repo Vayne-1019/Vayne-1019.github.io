@@ -174,6 +174,9 @@ footer .btns{justify-content:center;margin-bottom:14px}
 
 .theme-btn{background:none;border:1px solid var(--line);border-radius:99px;width:34px;height:34px;font-size:16px;line-height:1;cursor:pointer;color:var(--ink);margin-left:14px;flex:0 0 auto}
 nav .right{display:flex;align-items:center}
+.sitecard{display:flex!important;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent-soft),var(--card))!important;border:1px solid var(--line);text-decoration:none;color:var(--ink);text-align:center;padding:16px}
+.sitecard b{display:block;font-family:"Noto Serif TC",serif;font-size:20px}
+.sitecard small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -359,6 +362,12 @@ const P=[
   ["先檢查資料再匯入","匯入前先檢查題目數量與圖片是否對得上。"],
   ["不動原始表單","工具會建立一份測試副本再匯入，原本的表單不受影響。"],
   ["最後由人確認","建好的表單仍由人確認後才使用。"]]},
+ {q:"用公開資料與統計模型，檢驗「投開票所同票」是否真的異常。",t:"公開資料統計檢定：投開票所同票是否異常",k:"自主作品・公開資料分析",b:[["統計建模",""],["Python",""],["資料視覺化",""],["公開資料",""]],site:"https://vayne-1019.github.io/taiwan-vote-ties/",s:[
+  ["起點：同票所看起來很多，是巧合嗎？","選舉後有人發現不少投開票所前兩名票數完全相同，想知道這樣算不算多。"],
+  ["整理公開資料","用中選會公開資料，整理 2016–2026 年共 6 場選舉、約 10 萬個投開票所。"],
+  ["先算「純屬巧合該有幾所」","建立 Beta-Binomial 虛無模型估計每一所平手的機率，再用 Poisson-binomial 加總，得到同票所數的正常範圍。"],
+  ["結果：在正常範圍內","實際 239 所，預期約 250 所，屬正常範圍；和陽明交大統計所教授另外做的分析結論一致。"],
+  ["讓一般人也看得懂","另外做了給一般大眾看的懶人包和社群圖卡。開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。"]]},
  {q:"模擬營運流程：一般問題自動處理，重要決定交給人。",t:"智取櫃營運中樞（n8n）",k:"自主作品・營運流程自動化",b:[["模擬資料・未上線","s"]],yt:"wCIqIQOUj98",gh:"https://github.com/Vayne-1019/locker-ops-n8n",s:[
   ["設想的情境","模擬一個智取櫃的日常營運：客服問題、異常狀況、需要判斷的決定。"],
   ["一般問題自動回覆","常見問題由流程自動處理回覆。"],
@@ -375,12 +384,12 @@ const deco=['<span class="tape"></span>','<span class="pin"></span>',''];
 const box=document.getElementById('projects');
 P.forEach((p,i)=>{
   const el=document.createElement('article');el.className='card proj '+layout[i%layout.length];
-  const links=[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">看展示影片</a>`];
+  const links=p.yt?[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">看展示影片</a>`]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
   if(p.demo)links.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);
   if(p.gh)links.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);
   el.innerHTML=deco[i%3]+`<div class="kicker">${String(i+1).padStart(2,'0')}・${p.k}</div><h3>${p.t}</h3><p class="solve">${p.q}</p>
    <div class="meta">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div>
-   <a class="thumb" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>
+   ${p.yt?`<a class="thumb" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="thumb sitecard" href="${p.site}" target="_blank" rel="noopener"><div><b>同票的投開票所，多嗎？</b><small>2016–2026・6 場選舉・約 10 萬個投開票所</small></div><span>↗ 打開分析網站</span></a>`}
    <div class="steps">${p.s.map((s,j)=>`<div class="step${j?'':' on'}"><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div>
    <div class="ctrl"><button aria-label="上一步">←</button><span class="count">01／${String(p.s.length).padStart(2,'0')}</span><button aria-label="下一步">→</button><span style="margin-left:auto;display:flex;gap:12px">${links.join('')}</span></div>`;
   let n=0;const st=el.querySelectorAll('.step'),c=el.querySelector('.count'),[pv,nx]=el.querySelectorAll('button');
