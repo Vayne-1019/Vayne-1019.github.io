@@ -116,6 +116,33 @@ footer .btns{justify-content:center;margin-bottom:14px}
   .tl li{grid-template-columns:1fr;gap:0}
 }
 @media (max-width:420px){ nav ul li.hide-s{display:none} }
+
+/* mobile strip & folding (desktop hidden) */
+.mstrip,.fold-btn,.card .lead{display:none}
+@media (max-width:767px){
+  .hero{padding-top:20px;gap:14px}
+  .hero h1{font-size:30px;margin:4px 0 6px}
+  .hero .tag{font-size:17px;margin-bottom:10px}
+  .hero .chips{display:none}
+  .hero{position:relative;display:block}
+  .hero .hello{display:none}
+  .hero h1,.hero .tag{padding-right:112px}
+  .hero .btns{display:none}
+  .hero p{margin-bottom:8px}
+  .photo{position:absolute;top:20px;right:0}
+  .photo img{width:100px;border-width:5px}
+  .photo .note{display:none}
+  .mstrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -4px;-webkit-overflow-scrolling:touch}
+  .mstrip a{flex:0 0 72%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+  .mstrip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .mstrip b{display:block;padding:8px 12px 2px;font-family:"Noto Serif TC",serif;font-size:16px}
+  .mstrip span{display:block;padding:0 12px 10px;font-size:14px;color:var(--muted);line-height:1.5}
+  .mstrip-label{font-size:14px;color:var(--accent);margin:0 0 6px;font-weight:500}
+  .card.fold .more{display:none}
+  .fold-btn{display:inline-block;margin-top:8px;background:none;border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:14px;color:var(--accent);cursor:pointer}
+  .card .kicker,.badge,.tl .when,small,.ctrl,.thumb span{font-size:14px!important}
+  .card .lead{display:block;margin:6px 0 0;color:#3e362f}
+}
 </style>
 </head>
 <body>
@@ -153,6 +180,7 @@ footer .btns{justify-content:center;margin-bottom:14px}
     <div class="note">先驗證，再交付 ✓</div>
   </div>
 </section>
+<div class="mstrip-wrap"><p class="mstrip-label mstrip">作品（左右滑，點了看影片）→</p><div class="mstrip" id="mstrip"></div></div>
 
 <!-- ABOUT -->
 <section class="sec" id="about">
@@ -282,18 +310,18 @@ const P=[
   ["下拉式選單切換檢視","報表做成可視化、可用下拉式選單切換，不會寫程式的同事也能看。"],
   ["自動抓出異常資料","工具會把對不上的資料列出來，交給人確認。"],
   ["怎麼確認工具真的抓得到？","展示影片中用模擬資料（真實成績含個資），並預先放入差異資料，驗證工具確實會抓出來。"]]},
- {q:"紙本考卷的掃描檔自動轉成可編輯的電子考卷。",t:"考卷電子化",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"GJJL431HOhE",s:[
+ {q:"紙本考卷的掃描檔自動轉成可編輯的電子考卷。",t:"考卷電子化",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"qrftkoGpsQE",s:[
   ["起點：紙本考卷要變成電子檔","紙本考卷轉成電子檔，原本是重複的手工作業。"],
   ["掃描檔自動轉換","把掃描檔交給工具處理，自動轉成可編輯的內容。"],
   ["排版交給系統","版面依照固定格式自動排好，人不用一題一題調整。"],
   ["疑慮處標註人工確認","工具不確定的地方會標出來，由人確認後再交付，不讓錯誤悄悄過去。"]]},
- {q:"教師版講義批次轉成學生版，紅字答案自動拿掉。",t:"講義批次轉換（教用轉學用）",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"qLhQ2wl7NeY",s:[
+ {q:"教師版講義批次轉成學生版，紅字答案自動拿掉。",t:"講義批次轉換（教用轉學用）",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"MXXL1n6F3_E",s:[
   ["起點：教師版講義要做成學生版","教師版的紅字答案、輔助線，要一份一份手動拿掉。"],
   ["紅字變透明、位置保留","紅字改成透明，紅框、圈與輔助線拿掉，版面位置不變，學生有地方寫。"],
   ["圖片裡的紅字也處理","連圖片中的紅色答案也變透明。"],
   ["批次轉出 Word 與 PDF","放進資料夾、雙擊執行，一次轉好。"],
   ["最後再檢查一次","自動檢查是否還有殘留紅色，有的話列出頁碼，讓人回去確認。"]]},
- {q:"題目 PDF 快速做成線上測驗表單。",t:"居家檢測線上表單",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"TiLY3dp_xo8",s:[
+ {q:"題目 PDF 快速做成線上測驗表單。",t:"居家檢測線上表單",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"jjY18DWqZE0",s:[
   ["起點：紙本題目要做成線上測驗","題目一題一題截圖、上傳到 Google 表單，很花時間。"],
   ["框選題目、批次匯出圖片","在題目 PDF 上框選，自動截成每題一張圖。"],
   ["先檢查資料再匯入","匯入前先檢查題目數量與圖片是否對得上。"],
@@ -305,7 +333,7 @@ const P=[
   ["重要決策人工覆核","牽涉判斷的事情，流程會停下來交給人覆核，不讓自動化自己決定。"],
   ["異常自動報錯通知","流程出錯時自動寄 Email 通知。"],
   ["哪些是真的、哪些是模擬","n8n 流程、資料表、人工覆核與 Email 通知是真實運行；AI、LINE、櫃機 API、CRM 為模擬。"]]},
- {q:"把排課與教學管理放進同一個系統。",t:"補教排課與教學管理系統",k:"自主作品・原型",b:[["原型","s"]],yt:"9N48GCWLLKI",s:[
+ {q:"把排課與教學管理放進同一個系統。",t:"補教排課與教學管理系統",k:"自主作品・原型",b:[["原型","s"]],yt:"DI6QThoSJgc",s:[
   ["起點：補習班的排課與教學管理","排課、班級與學生資料常分散在不同地方。"],
   ["做成一個管理系統原型","把排課與教學管理放在同一個系統裡。"],
   ["展示用的資料","影片是系統實際運行的操作錄影，班級、學生、人名為虛構資料。"]]}
@@ -328,6 +356,19 @@ P.forEach((p,i)=>{
   pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
   box.appendChild(el);
 });
+
+const LEADS={"想通一個難題的感覺，難以言喻": "從小喜歡數學競賽，喜歡「卡很久、終於想通」的時刻。", "把複雜的東西，拆成聽得懂的步驟": "教數學約三年，習慣先想「對方卡在哪」。", "不會寫程式的同事，也要能自己操作": "操作簡單、結果能核對、不動別人的東西。", "先訂好什麼叫「正確」，再交給工具": "開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。", "AI 讓停在腦中的改善想法，第一次可以自己做出來": "在教務工作把重複的事做成四項工具，都用在實際工作上。", "答對率怪怪的，我先查清楚再回報": "比對兩年答對率，抓出異常並主動回報主管。", "兩個系統格式衝突，不改系統也能解": "提出不必修改系統的解法，獲系統負責人採用。"};
+document.querySelectorAll('#about .card,#stories .card').forEach(c=>{
+  const h=c.querySelector('h3');if(!h||!LEADS[h.textContent])return;
+  const more=document.createElement('div');more.className='more';
+  while(h.nextSibling)more.appendChild(h.nextSibling);
+  const lead=document.createElement('p');lead.className='lead';lead.textContent=LEADS[h.textContent];
+  const b=document.createElement('button');b.className='fold-btn';b.textContent='展開全文 ▾';
+  b.onclick=()=>{const f=c.classList.toggle('fold');b.textContent=f?'展開全文 ▾':'收合 ▴';};
+  h.after(lead,more,b);c.classList.add('fold');
+});
+const ms=document.getElementById('mstrip');
+P.forEach(p=>{ms.insertAdjacentHTML('beforeend',`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><b>▶ ${p.t}</b><span>${p.q}</span></a>`)});
 </script>
 </body>
 </html>
