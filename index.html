@@ -100,6 +100,23 @@ footer{padding:56px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 footer .btns{justify-content:center;margin-bottom:14px}
 .theme-btn{background:none;border:1px solid var(--line);border-radius:99px;width:34px;height:34px;font-size:16px;line-height:1;cursor:pointer;color:var(--ink);margin-left:14px;flex:0 0 auto}
 nav .right{display:flex;align-items:center}
+.book{perspective:1800px;margin-top:8px}
+.page{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:6px 14px 14px 6px;box-shadow:var(--shadow),inset 14px 0 18px -14px rgba(0,0,0,.25);min-height:420px;transform-origin:left center;position:relative}
+.page:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);box-shadow:0 0 14px rgba(0,0,0,.12)}
+.page>div{padding:30px 32px}
+.page .l{display:flex;flex-direction:column;justify-content:center}
+.page.out-n{animation:outN .28s ease-in forwards}.page.in-n{animation:inN .32s ease-out}
+.page.out-p{animation:outP .28s ease-in forwards}.page.in-p{animation:inP .32s ease-out}
+@keyframes outN{to{transform:rotateY(-70deg);opacity:.2}}@keyframes inN{from{transform:rotateY(60deg);opacity:.2}}
+@keyframes outP{to{transform:rotateY(60deg);opacity:.2}}@keyframes inP{from{transform:rotateY(-70deg);opacity:.2}}
+.page .pnum{font-family:"Noto Serif TC",serif;color:var(--muted);font-size:14px;margin-top:14px}
+.toc{list-style:none;padding:0;margin:10px 0 0}
+.toc li{display:flex;gap:10px;border-bottom:1px dashed var(--line);padding:7px 0;cursor:pointer}
+.toc li:hover{color:var(--accent)} .toc .n{color:var(--muted);font-family:"Noto Serif TC",serif;margin-left:auto}
+.bctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:16px;color:var(--muted);font-family:"Noto Serif TC",serif}
+.bctrl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--btn-bg);cursor:pointer;font-size:16px;color:var(--ink)}
+.bctrl button:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:760px){.page{grid-template-columns:1fr;min-height:0}.page:before{display:none}.page>div{padding:18px 18px 4px}.page>div+div{padding-top:0}.bctrl{position:sticky;bottom:10px;z-index:4;background:var(--nav-bg);border:1px solid var(--line);border-radius:99px;width:max-content;margin:12px auto 0;padding:4px 10px;backdrop-filter:blur(6px)}}
 @media (max-width:900px){.feat,.about,.two{grid-template-columns:1fr}}
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;padding-top:28px;gap:20px}
@@ -155,10 +172,9 @@ nav .right{display:flex;align-items:center}
 
 <!-- WORK -->
 <section class="sec" id="work">
-  <div class="sec-head"><div class="num">01</div><h2>作品</h2><p>每件作品都可展開看做法，重點放在：我怎麼確認結果是對的。</p></div>
-  <div class="feat" id="feat"></div>
-  <h3 class="sub">其他作品</h3>
-  <div class="more-grid" id="others"></div>
+  <div class="sec-head"><div class="num">01</div><h2>作品</h2><p>像翻書一樣，一頁一件作品，按 ← → 或左右滑動翻頁，重點放在：我怎麼確認結果是對的。</p></div>
+  <div class="book" id="book"><div class="page" id="page"></div></div>
+  <div class="bctrl"><button id="prev" aria-label="上一頁">←</button><span id="pno"></span><button id="next" aria-label="下一頁">→</button></div>
 </section>
 
 <!-- ABOUT -->
@@ -263,24 +279,27 @@ const P=[
   ["做成一個管理系統原型","把排課與教學管理放在同一個系統裡。"],
   ["展示用的資料","影片是系統實際運行的操作錄影，班級、學生、人名為虛構資料。"]]}
 ];
-const FEAT=[1,2,6];
 const linksOf=p=>{const l=p.yt?[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">看展示影片</a>`]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
   if(p.demo)l.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);
   if(p.gh)l.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);return l.join('');};
-const how=p=>`<details class="how"><summary>展開做法（${p.s.length} 步）</summary><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol></details>`;
-const badges=p=>`<div class="meta">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div>`;
-P.forEach((p,i)=>{
-  const el=document.createElement('article');el.className='card proj';
-  if(FEAT.includes(i)){
-    el.innerHTML=(p.yt?`<a class="thumb" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:'')+
-     `<div class="kicker">${p.k}</div><h3>${p.t}</h3><p class="solve">${p.q}</p>${badges(p)}${how(p)}<div class="links">${linksOf(p)}</div>`;
-    document.getElementById('feat').appendChild(el);
-  }else{
-    const pic=p.yt?`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/mqdefault.jpg" alt="${p.t} 展示影片"></a>`:'';
-    el.innerHTML=`<div class="mini-row">${pic}<div><div class="kicker">${p.k}</div><h3 style="font-size:18px">${p.t}</h3></div></div><p class="solve" style="margin-top:8px">${p.q}</p>${badges(p)}${how(p)}<div class="links">${linksOf(p)}</div>`;
-    document.getElementById('others').appendChild(el);
-  }
-});
+const ORDER=[1,2,6,0,3,4,5,7];
+const pad=n=>String(n).padStart(2,'0');
+const pages=[()=>`<div class="l"><div class="kicker">目錄</div><h3 style="font-size:28px">作品集</h3><p class="solve">${ORDER.length} 件作品，每頁一件。<br>重點放在：我怎麼確認結果是對的。</p><p style="color:var(--muted);font-size:15px">點右邊標題直接翻到該頁。</p></div>
+ <div><ol class="toc">${ORDER.map((k,i)=>`<li data-go="${i+1}"><span>${P[k].t}</span><span class="n">${pad(i+1)}</span></li>`).join('')}</ol></div>`];
+ORDER.forEach((k,i)=>{const p=P[k];pages.push(()=>`<div class="l">${p.yt?`<a class="thumb" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="thumb sitecard" href="${p.site}" target="_blank" rel="noopener"><div><b>同票的投開票所，多嗎？</b><small>2016–2026・6 場選舉・約 10 萬個投開票所</small></div><span>↗ 打開分析網站</span></a>`}
+ <div class="kicker">${p.k}</div><h3>${p.t}</h3><p class="solve">${p.q}</p><div class="meta">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div></div>
+ <div><div class="kicker">做法</div><ol class="steps-list" style="padding-left:20px;margin:8px 0 0;font-size:15px;color:var(--body2)">${p.s.map(s=>`<li style="margin-bottom:8px"><b style="color:var(--ink)">${s[0]}</b>：${s[1]}</li>`).join('')}</ol>
+ <div class="proj"><div class="links">${linksOf(p)}</div></div><div class="pnum">— ${pad(i+1)} —</div></div>`)});
+const pg=document.getElementById('page'),pno=document.getElementById('pno');let cur=0,busy=false;
+const draw=()=>{pg.innerHTML=pages[cur]();pno.textContent=cur?`${pad(cur)}／${pad(pages.length-1)}`:'目錄';
+ pg.querySelectorAll('[data-go]').forEach(li=>li.onclick=()=>turn(+li.dataset.go-cur));};
+const turn=d=>{const t=(cur+d+pages.length)%pages.length;if(busy||t===cur)return;busy=true;const f=d>0?'n':'p';
+ pg.className='page out-'+f;setTimeout(()=>{cur=t;draw();pg.className='page in-'+f;setTimeout(()=>{pg.className='page';busy=false},330)},280);};
+document.getElementById('prev').onclick=()=>turn(-1);document.getElementById('next').onclick=()=>turn(1);
+document.addEventListener('keydown',e=>{const r=pg.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);});
+let sx=null;pg.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+pg.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)turn(dx<0?1:-1);sx=null;});
+draw();
 
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const set=d=>{if(d)r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');
