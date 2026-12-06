@@ -213,7 +213,7 @@ details.how li{margin-bottom:4px}
 .face .kicker{color:#6f6458;font-size:13px}
 .face .pg{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:"Noto Serif TC",serif;font-size:13px;color:#8a7e70}
 .face .tn{display:block;aspect-ratio:16/9;border-radius:6px;overflow:hidden;margin:6px 0 12px;background:#ddd;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.face .tn img{width:100%;height:100%;object-fit:cover;display:block}
+.face .tn img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
 .face .tn span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:2px 9px;border-radius:99px}
 .face .tn.site{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3dccd,#fffaf1);font-family:"Noto Serif TC",serif;color:#2b2520;text-decoration:none;text-align:center}
 .face ol{padding-left:20px;margin:6px 0 0}.face li{margin-bottom:5px}
@@ -413,12 +413,16 @@ details.how li{margin-bottom:4px}
 
 <script>
 const P=[
- {q:"學生卡住時，AI 一步步引導他自己想通，而不是直接看答案。",t:"不給答案之書",k:"自主作品・AI 家教網站",b:[["家教學生使用中","g"]],yt:"q25SYdclkzE",gh:"https://github.com/Vayne-1019/math-demo",demo:"https://math-demo-showcase.onrender.com/",s:[
+ {q:"學生卡住時，AI 一步步引導他自己想通，而不是直接看答案。",t:"不給答案之書",ui:"assets/ui/math.jpg",k:"自主作品・AI 家教網站",b:[["家教學生使用中","g"]],yt:"q25SYdclkzE",gh:"https://github.com/Vayne-1019/math-demo",demo:"https://math-demo-showcase.onrender.com/",s:[
   ["不給答案，給方向","目標是引導學生自己想通題目，而不是直接給出答案。"],
   ["AI 引導式思考","AI 用提示一步步引導，讓學生自己想通題目。"],
   ["學生專屬錯題記錄","每位學生的錯題留下紀錄，整理易錯觀念。"],
   ["後台看全班錯誤","老師可以在後台看全班的錯誤分析。"],
   ["展示站說明","作品集用的展示站是預先寫好回覆的模擬模式。"]]},
+ {q:"把排課與教學管理放進同一個系統。",t:"補教排課與教學管理系統",ui:"assets/ui/cram.jpg",k:"自主作品・原型",b:[["原型","s"]],yt:"DI6QThoSJgc",s:[
+  ["起點：補習班的排課與教學管理","排課、班級與學生資料常分散在不同地方。"],
+  ["做成一個管理系統原型","把排課與教學管理放在同一個系統裡。"],
+  ["展示用的資料","影片是系統實際運行的操作錄影，班級、學生、人名為虛構資料。"]]},
  {q:"多分校成績的核對與逐題分析，匯入資料就自動產出報表、抓出異常。",t:"試題數據分析",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"iZrVo70dbkY",s:[
   ["起點：多分校的成績要核對、要分析","資料分散在不同分校，人工整理容易漏。"],
   ["匯入資料自動產表","把檔案拖進去、雙擊執行，就自動產出報表。"],
@@ -442,22 +446,18 @@ const P=[
   ["先檢查資料再匯入","匯入前先檢查題目數量與圖片是否對得上。"],
   ["不動原始表單","工具會建立一份測試副本再匯入，原本的表單不受影響。"],
   ["最後由人確認","建好的表單仍由人確認後才使用。"]]},
- {q:"用公開資料與統計模型，檢驗「投開票所同票」是否真的異常。",t:"公開資料統計檢定：投開票所同票是否異常",k:"自主作品・公開資料分析",b:[["統計建模",""],["Python",""],["資料視覺化",""],["公開資料",""]],site:"https://vayne-1019.github.io/taiwan-vote-ties/",s:[
+ {q:"用公開資料與統計模型，檢驗「投開票所同票」是否真的異常。",t:"公開資料統計檢定：投開票所同票是否異常",ui:"assets/ui/vote.jpg",k:"自主作品・公開資料分析",b:[["統計建模",""],["Python",""],["資料視覺化",""],["公開資料",""]],site:"https://vayne-1019.github.io/taiwan-vote-ties/",s:[
   ["起點：同票所看起來很多，是巧合嗎？","選舉後有人發現不少投開票所前兩名票數完全相同，想知道這樣算不算多。"],
   ["整理公開資料","用中選會公開資料，整理 2016–2026 年共 6 場選舉、約 10 萬個投開票所。"],
   ["先算「純屬巧合該有幾所」","建立 Beta-Binomial 虛無模型估計每一所平手的機率，再用 Poisson-binomial 加總，得到同票所數的正常範圍。"],
   ["結果：在正常範圍內","實際 239 所，預期約 250 所，屬正常範圍；和陽明交大統計所教授另外做的分析結論一致。"],
   ["讓一般人也看得懂","另外做了給一般大眾看的懶人包和社群圖卡。開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。"]]},
- {q:"模擬營運流程：一般問題自動處理，重要決定交給人。",t:"智取櫃營運中樞（n8n）",k:"自主作品・營運流程自動化",b:[["模擬資料・未上線","s"]],yt:"wCIqIQOUj98",gh:"https://github.com/Vayne-1019/locker-ops-n8n",s:[
+ {q:"模擬營運流程：一般問題自動處理，重要決定交給人。",t:"智取櫃營運中樞（n8n）",ui:"assets/ui/n8n.jpg",k:"自主作品・營運流程自動化",b:[["模擬資料・未上線","s"]],yt:"wCIqIQOUj98",gh:"https://github.com/Vayne-1019/locker-ops-n8n",s:[
   ["設想的情境","模擬一個智取櫃的日常營運：客服問題、異常狀況、需要判斷的決定。"],
   ["一般問題自動回覆","常見問題由流程自動處理回覆。"],
   ["重要決策人工覆核","牽涉判斷的事情，流程會停下來交給人覆核，不讓自動化自己決定。"],
   ["異常自動報錯通知","流程出錯時自動寄 Email 通知。"],
-  ["哪些是真的、哪些是模擬","n8n 流程、資料表、人工覆核與 Email 通知是真實運行；AI、LINE、櫃機 API、CRM 為模擬。"]]},
- {q:"把排課與教學管理放進同一個系統。",t:"補教排課與教學管理系統",k:"自主作品・原型",b:[["原型","s"]],yt:"DI6QThoSJgc",s:[
-  ["起點：補習班的排課與教學管理","排課、班級與學生資料常分散在不同地方。"],
-  ["做成一個管理系統原型","把排課與教學管理放在同一個系統裡。"],
-  ["展示用的資料","影片是系統實際運行的操作錄影，班級、學生、人名為虛構資料。"]]}
+  ["哪些是真的、哪些是模擬","n8n 流程、資料表、人工覆核與 Email 通知是真實運行；AI、LINE、櫃機 API、CRM 為模擬。"]]}
 ];
 const layout=["w-1 tilt-l","w-2 tilt-r","w-3 tilt-r","w-4 tilt-l"];
 const deco=['<span class="tape"></span>','<span class="pin"></span>',''];
@@ -467,7 +467,7 @@ P.forEach((p,i)=>{
   const links=p.yt?[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">展示影片</a>`]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
   if(p.demo)links.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);
   if(p.gh)links.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);
-  const tn=p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/mqdefault.jpg" alt="${p.t} 展示影片"></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？↗</a>`;
+  const tn=p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img loading="lazy" src="${p.ui}" alt="${p.t} 介面畫面"></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/mqdefault.jpg" alt="${p.t} 展示影片"></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？↗</a>`;
   el.innerHTML=deco[i%3]+`<div class="pj">${tn}<div><div class="kicker">${String(i+1).padStart(2,'0')}・${p.k}</div><h3>${p.t}</h3><p class="solve">${p.q}</p></div></div>
    <div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}${links.join('')}</div>
    <details class="how"><summary>做法（${p.s.length} 步）</summary><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol></details>`;
@@ -481,7 +481,7 @@ P.forEach((p,i)=>{
  const pad=n=>String(n).padStart(2,'0');
  const linksOf=p=>{const l=p.yt?[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">展示影片</a>`]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
   if(p.demo)l.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);if(p.gh)l.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);return l.join('');};
- const L=(p,i)=>`<div class="kicker">${pad(i+1)}・${p.k}</div><h3>${p.t}</h3>`+(p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？<br>↗ 打開分析網站</a>`)+`<p style="margin:0;font-weight:500">${p.q}</p><div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div><div class="pg">${(i+1)*2}</div>`;
+ const L=(p,i)=>`<div class="kicker">${pad(i+1)}・${p.k}</div><h3>${p.t}</h3>`+(p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img loading="lazy" src="${p.ui}" alt="${p.t} 介面畫面"><span>${p.yt?"▶ 看操作影片":"↗ 打開網站"}</span></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？<br>↗ 打開分析網站</a>`)+`<p style="margin:0;font-weight:500">${p.q}</p><div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div><div class="pg">${(i+1)*2}</div>`;
  const R=(p,i)=>`<div class="kicker">做法</div><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol><div class="plinks">${linksOf(p)}</div><div class="pg">${(i+1)*2+1}</div>`;
  const toc=`<div class="kicker">目錄</div><h3>作品</h3><ol class="toc">${P.map((p,i)=>`<li data-go="${i+1}"><span>${p.t}</span><span>${pad((i+1)*2)}</span></li>`).join('')}</ol><div class="pg">1</div>`;
  // faces: leaf0 front=cover, back=toc ; leaf k (1..n) front = (k==1? intro : R(k-1)) ...
