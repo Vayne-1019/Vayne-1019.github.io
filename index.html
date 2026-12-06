@@ -194,6 +194,56 @@ details.how li{margin-bottom:4px}
   .pj{flex-direction:column} .pj .tn{flex:none;width:100%}
   #work .sec-head:after{content:"左右滑動看每件作品 →";display:block;color:var(--accent);font-size:14px;margin-top:6px}
 }
+
+/* realistic book (desktop) */
+.rb-wrap{perspective:2400px;display:flex;justify-content:center;padding:10px 0 4px}
+.rbook{position:relative;width:min(920px,100%);aspect-ratio:2/1.18;transform-style:preserve-3d;transition:transform .6s}
+.rbook.closed{transform:translateX(-25%)}.rbook.closed.end{transform:translateX(25%)}
+.rbook:before{content:"";position:absolute;left:0;top:0;width:50%;height:100%;background:#7a4a2c;border-radius:10px 0 0 10px;box-shadow:0 20px 40px -18px rgba(40,20,5,.55);opacity:0;transition:opacity .4s}
+.rbook:not(.closed):before{opacity:1;left:-8px;top:-8px;width:calc(100% + 16px);height:calc(100% + 16px);border-radius:12px;z-index:-1}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.3,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.leaf>.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  background:#fbf6ec linear-gradient(90deg,rgba(0,0,0,.10),rgba(0,0,0,0) 9%,rgba(0,0,0,0) 94%,rgba(0,0,0,.05));
+  padding:28px 30px;color:#2b2520;font-size:15px;line-height:1.75;border-radius:0 8px 8px 0;box-shadow:inset 0 0 0 1px rgba(120,90,50,.12)}
+.leaf>.back{transform:rotateY(180deg);border-radius:8px 0 0 8px;background:#fbf6ec linear-gradient(270deg,rgba(0,0,0,.12),rgba(0,0,0,0) 9%)}
+.leaf>.face:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,0));transition:background .9s}
+.leaf.turning>.face:after{background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 60%)}
+.face h3{font-family:"Noto Serif TC",serif;font-size:22px;margin:4px 0 8px}
+.face .kicker{color:#6f6458;font-size:13px}
+.face .pg{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:"Noto Serif TC",serif;font-size:13px;color:#8a7e70}
+.face .tn{display:block;aspect-ratio:16/9;border-radius:6px;overflow:hidden;margin:6px 0 12px;background:#ddd;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.face .tn img{width:100%;height:100%;object-fit:cover;display:block}
+.face .tn span{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:2px 9px;border-radius:99px}
+.face .tn.site{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3dccd,#fffaf1);font-family:"Noto Serif TC",serif;color:#2b2520;text-decoration:none;text-align:center}
+.face ol{padding-left:20px;margin:6px 0 0}.face li{margin-bottom:5px}
+.face a{color:#b5562f}
+.face .plinks{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:14px}
+.cover{background:#8a5232 linear-gradient(135deg,#9a5d39,#6f3f22)!important;color:#f6ead6!important;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-radius:4px 10px 10px 4px!important}
+.cover h3{font-size:40px;color:#fff6e6;letter-spacing:.1em;margin:0 0 6px}
+.cover .rule{width:60px;height:2px;background:#e8c9a0;margin:14px auto}
+.cover p{margin:0;color:#ecd9bd}
+.toc{list-style:none;padding:0;margin:8px 0 0}.toc li{display:flex;border-bottom:1px dashed #e2d6c3;padding:5px 0;cursor:pointer}
+.toc li:hover{color:#b5562f}.toc li span:last-child{margin-left:auto;color:#8a7e70;font-family:"Noto Serif TC",serif}
+.rb-ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:14px;color:var(--muted);font-family:"Noto Serif TC",serif}
+.rb-ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--btn-bg);cursor:pointer;font-size:16px;color:var(--ink)}
+.rb-ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+#projects{display:none}
+@media (max-width:860px){.rb-wrap,.rb-ctrl{display:none}#projects{display:grid}}
+@media (max-width:767px){#projects{display:flex}}
+
+/* intro card */
+.hero{margin-top:40px;padding:44px 48px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+ box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 60px -30px rgba(60,40,20,.45),0 2px 0 rgba(60,40,20,.06);
+ grid-template-columns:200px 1fr!important;gap:40px;position:relative;
+ background-image:radial-gradient(rgba(120,90,50,.05) 1px,transparent 1px);background-size:6px 6px}
+.hero .photo{order:-1;align-self:start}
+.hero .photo img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:6px solid var(--frame);transform:none}
+.hero .photo .note{left:auto;right:-30px;bottom:-6px}
+.hero h1{font-size:54px;letter-spacing:.06em}
+.hero .seal{position:absolute;top:22px;right:24px;width:40px;height:40px;border-radius:6px;background:var(--accent);color:#fff;font-family:"Noto Serif TC",serif;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;transform:rotate(6deg);box-shadow:var(--shadow)}
+@media (max-width:820px){.hero{grid-template-columns:1fr!important;padding:28px 24px;margin-top:20px}.hero .photo img{width:130px;height:130px}.hero h1{font-size:38px}}
+@media (max-width:767px){.hero{display:block!important}.hero .photo img{width:88px;height:88px;border-width:4px}.hero h1{font-size:32px}.hero .seal{display:none}}
 </style>
 </head>
 <body>
@@ -212,7 +262,7 @@ details.how li{margin-bottom:4px}
 <main class="wrap" id="top">
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero"><span class="seal">汎</span>
   <div>
     <div class="hello">WELCOME — 歡迎來我的作品角落</div>
     <h1>呂柏汎</h1>
@@ -278,7 +328,9 @@ details.how li{margin-bottom:4px}
 
 <!-- WORK -->
 <section class="sec" id="work">
-  <div class="sec-head"><div class="num">02</div><h2>作品</h2><p>每件一句話帶過，想看細節再點「做法」展開。</p></div>
+  <div class="sec-head"><div class="num">02</div><h2>作品</h2><p>像翻一本書：點右頁或按 ← → 翻頁，一個跨頁一件作品。</p></div>
+  <div class="rb-wrap"><div class="rbook" id="rbook"></div></div>
+  <div class="rb-ctrl"><button id="rbPrev" aria-label="上一頁">←</button><span id="rbNo">封面</span><button id="rbNext" aria-label="下一頁">→</button></div>
   <div class="board" id="projects"></div>
 </section>
 
@@ -410,6 +462,45 @@ P.forEach((p,i)=>{
    <details class="how"><summary>做法（${p.s.length} 步）</summary><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol></details>`;
   box.appendChild(el);
 });
+
+
+// ---- realistic book ----
+(function(){
+ const book=document.getElementById('rbook');if(!book)return;
+ const pad=n=>String(n).padStart(2,'0');
+ const linksOf=p=>{const l=p.yt?[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">展示影片</a>`]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
+  if(p.demo)l.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);if(p.gh)l.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);return l.join('');};
+ const L=(p,i)=>`<div class="kicker">${pad(i+1)}・${p.k}</div><h3>${p.t}</h3>`+(p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？<br>↗ 打開分析網站</a>`)+`<p style="margin:0;font-weight:500">${p.q}</p><div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div><div class="pg">${(i+1)*2}</div>`;
+ const R=(p,i)=>`<div class="kicker">做法</div><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol><div class="plinks">${linksOf(p)}</div><div class="pg">${(i+1)*2+1}</div>`;
+ const toc=`<div class="kicker">目錄</div><h3>作品</h3><ol class="toc">${P.map((p,i)=>`<li data-go="${i+1}"><span>${p.t}</span><span>${pad((i+1)*2)}</span></li>`).join('')}</ol><div class="pg">1</div>`;
+ // faces: leaf0 front=cover, back=toc ; leaf k (1..n) front = (k==1? intro : R(k-1)) ...
+ // spreads: 0 closed(cover) ; 1 toc|intro? keep simple: spread s (1..n) = L(s-1) | R(s-1); spread 0 after opening = toc | R? 
+ const n=P.length, fronts=[], backs=[];
+ fronts.push(`<div class="face cover"><h3>作品集</h3><div class="rule"></div><p>呂柏汎・${n} 件作品</p><p style="margin-top:18px;font-size:13px;opacity:.8">點一下翻開 →</p></div>`);
+ backs.push(toc);
+ fronts.push(`<div class="face"><div class="kicker">翻閱方式</div><h3>一個跨頁，一件作品</h3><p>左頁是作品是什麼、展示影片；右頁是我怎麼做、怎麼確認結果是對的。</p><p>點右頁往後翻，點左頁往前翻，也可以按鍵盤 ← →。</p><p style="color:#6f6458">開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。</p></div>`);
+ for(let i=0;i<n;i++){backs.push(L(P[i],i));fronts.push(R(P[i],i));}
+ backs.push(`<div class="face cover" style="border-radius:10px 4px 4px 10px!important"><p>謝謝翻閱</p><div class="rule"></div><p style="font-size:13px"><a style="color:#f6ead6" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub ↗</a></p></div>`);
+ fronts.push(null);
+ const leaves=[];
+ for(let k=0;k<backs.length;k++){
+  const lf=document.createElement('div');lf.className='leaf';
+  const f=fronts[k], b=backs[k];
+  lf.innerHTML=(f&&f.startsWith('<div class="face')?f:`<div class="face">${f||''}</div>`)+(b.startsWith('<div class="face')?b.replace('class="face','class="face back'):`<div class="face back">${b}</div>`);
+  book.appendChild(lf);leaves.push(lf);
+ }
+ let cur=0;const N=leaves.length;const no=document.getElementById('rbNo');
+ const render=()=>{leaves.forEach((lf,k)=>{const fl=k<cur;lf.classList.toggle('flipped',fl);lf.style.zIndex=fl?k+1:N-k;});
+  book.classList.toggle('closed',cur===0||cur===N);book.classList.toggle('end',cur===N);
+  no.textContent=cur===0?'封面':cur===1?'目錄':cur===N?'封底':`${pad(cur-1)}／${pad(n)}`;};
+ const go=t=>{t=Math.max(0,Math.min(N,t));if(t===cur)return;const d=t>cur?1:-1;
+  const lf=leaves[d>0?cur:t];lf.classList.add('turning');setTimeout(()=>lf.classList.remove('turning'),900);cur=t;render();};
+ book.addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('[data-go]');if(li){go(+li.dataset.go+1);return;}
+  const lf=e.target.closest('.leaf');if(!lf)return;go(lf.classList.contains('flipped')?cur-1:cur+1);});
+ document.getElementById('rbPrev').onclick=()=>go(cur-1);document.getElementById('rbNext').onclick=()=>go(cur+1);
+ document.addEventListener('keydown',e=>{const r=book.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||getComputedStyle(book.parentNode).display==='none')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+ render();
+})();
 
 const LEADS={"想通一個難題的感覺，難以言喻": "從小喜歡數學競賽，喜歡「卡很久、終於想通」的時刻。", "把複雜的東西，拆成聽得懂的步驟": "教數學約三年，習慣先想「對方卡在哪」。", "不會寫程式的同事，也要能自己操作": "操作簡單、結果能核對、不動別人的東西。", "先訂好什麼叫「正確」，再交給工具": "開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。", "AI 讓停在腦中的改善想法，第一次可以自己做出來": "在教務工作把重複的事做成四項工具，都用在實際工作上。", "答對率怪怪的，我先查清楚再回報": "比對兩年答對率，抓出異常並主動回報主管。", "兩個系統格式衝突，不改系統也能解": "提出不必修改系統的解法，獲系統負責人採用。"};
 document.querySelectorAll('#about .card,#stories .card').forEach(c=>{
