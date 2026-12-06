@@ -255,6 +255,8 @@ details.how li{margin-bottom:4px}
 :root[data-theme="dark"] .face .tn.site{background:linear-gradient(135deg,#3a2a24,#23211d);color:#e6dfd3}
 :root[data-theme="dark"] .leaf>.face.cover{background:#5a341f linear-gradient(135deg,#6a3e25,#3f2414)!important}
 :root[data-theme="dark"] .hero{background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+html,body{overflow-x:clip}
+@media (max-width:767px){#work .sec-head p{display:none}}
 </style>
 </head>
 <body>
@@ -468,7 +470,7 @@ P.forEach((p,i)=>{
   const links=p.yt?[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">展示影片</a>`]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
   if(p.demo)links.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);
   if(p.gh)links.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);
-  const tn=p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img loading="lazy" src="${p.ui}" alt="${p.t} 介面畫面"></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/mqdefault.jpg" alt="${p.t} 展示影片"></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？↗</a>`;
+  const tn=p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img src="${p.ui}" alt="${p.t} 介面畫面"></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${p.yt}/mqdefault.jpg" alt="${p.t} 展示影片"></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？↗</a>`;
   el.innerHTML=deco[i%3]+`<div class="pj">${tn}<div><div class="kicker">${String(i+1).padStart(2,'0')}・${p.k}</div><h3>${p.t}</h3><p class="solve">${p.q}</p></div></div>
    <div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}${links.join('')}</div>
    <details class="how"><summary>做法（${p.s.length} 步）</summary><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol></details>`;
