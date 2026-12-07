@@ -109,19 +109,16 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .flip .fl-in{display:grid;transition:transform .6s}
 .flip.anim .fl-in,.flip.on .fl-in{transform-style:preserve-3d}
 .flip.on .fl-in{transform:rotateY(180deg)}
-.fl-front,.fl-back{grid-area:1/1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:box-shadow .2s}
+.fl-front,.fl-back{grid-area:1/1;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:box-shadow .2s}
 .flip.anim .fl-front,.flip.anim .fl-back,.flip.on .fl-front,.flip.on .fl-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .fl-back{transform:rotateY(180deg)}
 .flip:not(.on):not(.anim) .fl-back{visibility:hidden}
 .flip.on:not(.anim) .fl-front{visibility:hidden}
 .flip .pin,.flip .tape{z-index:2}
-.fl-q{margin:6px 0 0;color:var(--body2)}
+.fl-q{margin:6px 0 0;color:var(--body2);padding-bottom:58px}
 .fl-steps{list-style:none;padding:0;margin:8px 0 0}.fl-steps li{margin-bottom:8px;color:var(--body2)}
 .fl-steps b{display:inline-block;font-family:"Noto Serif TC",serif;color:var(--accent);margin-right:8px}
 .fl-hint{margin-top:auto;align-self:flex-start;font-size:15px;font-weight:600;color:#fff;background:var(--accent);padding:6px 16px;border-radius:99px;margin-top:14px}
-.fl-front .fl-hint{animation:breathe 2.4s ease-in-out infinite}
-@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(184,84,50,.0),0 2px 6px rgba(0,0,0,.15)}50%{box-shadow:0 0 14px 4px rgba(184,84,50,.45),0 2px 6px rgba(0,0,0,.15)}}
-.flip.seen .fl-front .fl-hint{animation:none}
 .fl-back .fl-hint{background:var(--accent-soft);color:var(--b-accent-fg)}
 .fl-demo{display:none;position:absolute;top:-14px;right:14px;z-index:3;background:var(--ink);color:var(--card);font-size:13px;padding:3px 12px;border-radius:99px}
 .flip.demo .fl-demo{display:block}
@@ -129,6 +126,25 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .flip:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:14px}
 .fl-note{font-size:13px;color:var(--muted);text-align:center;margin:26px 0 0}
 @media (prefers-reduced-motion:reduce){.flip .fl-in{transition:none}.fl-front .fl-hint{animation:none}}
+/* ghost hand hint */
+.ghost{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;color:var(--ink);animation:ghostBlink 1.6s ease-in-out infinite}
+.ghost svg{filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));opacity:.75}
+.ghost b{font-size:14px;font-weight:600;background:rgba(255,255,255,.75);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:3px 10px;border-radius:99px;white-space:nowrap}
+:root[data-theme="dark"] .ghost b{background:rgba(30,30,30,.75);color:#fff}:root[data-theme="dark"] .ghost{color:#fff}
+@keyframes ghostBlink{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+.flip .ghost{right:18px;bottom:14px}
+.flip.seen .ghost,.flip.on .ghost{display:none}
+.rb-wrap{position:relative}.rb-wrap .ghost{right:6%;top:46%}
+.rb-wrap.seen .ghost{display:none}
+@media (prefers-reduced-motion:reduce){.ghost{animation:none;opacity:.85}}
+.tagfit{display:inline-block;font-size:12px;padding:0 8px;border-radius:99px;background:var(--b-green-bg);color:var(--b-green-fg);margin-left:6px;vertical-align:1px}
+/* hero picks */
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.picks a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
+.picks a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.picks img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.picks span{display:block;padding:6px 10px;font-size:13px;line-height:1.4}.picks b{display:block;font-size:14px}
+@media (max-width:767px){.picks{grid-template-columns:1fr 1fr 1fr;gap:8px}.picks span{font-size:11.5px;padding:4px 6px}.picks b{font-size:12.5px}}
 /* now */
 .now{background:var(--now-bg);color:var(--now-fg);border:none}
 .now h3{color:var(--now-head)}
@@ -224,7 +240,7 @@ details.how li{margin-bottom:4px}
 .rb-wrap{perspective:2400px;display:flex;justify-content:center;padding:10px 0 4px}
 .rbook{position:relative;width:min(920px,100%);aspect-ratio:2/1.18;transform-style:preserve-3d;transition:transform .6s}
 .rbook.closed{transform:translateX(-25%)}.rbook.closed.end{transform:translateX(25%)}
-.rbook:before{content:"";position:absolute;left:0;top:0;width:50%;height:100%;background:#7a4a2c;border-radius:10px 0 0 10px;box-shadow:0 20px 40px -18px rgba(40,20,5,.55);opacity:0;transition:opacity .4s}
+.rbook:before{content:"";position:absolute;left:0;top:0;width:50%;height:100%;background:#a9825f;border-radius:10px 0 0 10px;box-shadow:0 20px 40px -18px rgba(40,20,5,.55);opacity:0;transition:opacity .4s}
 .rbook:not(.closed):before{opacity:1;left:-8px;top:-8px;width:calc(100% + 16px);height:calc(100% + 16px);border-radius:12px;z-index:-1}
 .leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.3,1);cursor:pointer}
 .leaf.flipped{transform:rotateY(-180deg)}
@@ -314,6 +330,7 @@ html,body{overflow-x:clip}
       <a class="btn primary" href="#work">看作品</a>
       <a class="btn" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <div class="picks" id="picks"></div>
   </div>
   <div class="photo">
     <img src="assets/me.jpg" alt="呂柏汎的生活照">
@@ -367,7 +384,7 @@ html,body{overflow-x:clip}
 <!-- WORK -->
 <section class="sec" id="work">
   <div class="sec-head"><div class="num">02</div><h2>作品</h2><p>像翻一本書：點右頁或按 ← → 翻頁，一個跨頁一件作品。</p></div>
-  <div class="rb-wrap"><div class="rbook" id="rbook"></div></div>
+  <div class="rb-wrap" id="rbWrap"><div class="rbook" id="rbook"></div><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點右頁往後翻</b></span></div>
   <div class="rb-ctrl"><button id="rbPrev" aria-label="上一頁">←</button><span id="rbNo">封面</span><button id="rbNext" aria-label="下一頁">→</button></div>
   <div class="board" id="projects"></div>
 </section>
@@ -378,25 +395,25 @@ html,body{overflow-x:clip}
   <div class="board">
     <article class="card mini flip c-e tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
       <span class="fl-demo">展示：自動翻面中</span><div class="fl-in">
-        <div class="fl-front"><div class="kicker">01・考卷電子化</div><h3>死線前，把 3 小時的排版變成 3 分鐘校稿</h3><p class="fl-q">看到兼職同事人工轉換考卷很辛苦，當天又有死線。</p><span class="fl-hint">👆 點我翻面，看怎麼做</span></div>
+        <div class="fl-front"><div class="kicker">01・考卷電子化</div><h3>死線前，把 3 小時的排版變成 3 分鐘校稿</h3><p class="fl-q">看到兼職同事人工轉換考卷很辛苦，當天又有死線。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻面</b></span></div>
         <div class="fl-back"><div class="kicker">01・考卷電子化</div><ul class="fl-steps"><li><b>做法</b>趕在死線前做出轉換系統，同事照規格排好就能自動轉換。</li><li><b>結果</b>每份從約 3 小時降到校稿約 3 分鐘，人力改去做校正與答案確認。</li></ul><span class="fl-hint">✓ 已翻面・點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-f tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">02・資料品質</div><h3>總分對、細項不對：先把不可信的資料拿掉</h3><p class="fl-q">有些分校學生的各題對錯和總分對不上——只把分級要用的總分登對，細項沒照實填。</p><span class="fl-hint">👆 點我翻面，看怎麼做</span></div>
+        <div class="fl-front"><div class="kicker">02・資料品質<span class="tagfit">數據分析</span></div><h3>總分對、細項不對：先把不可信的資料拿掉</h3><p class="fl-q">有些分校學生的各題對錯和總分對不上——只把分級要用的總分登對，細項沒照實填。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻面</b></span></div>
         <div class="fl-back"><div class="kicker">02・資料品質</div><ul class="fl-steps"><li><b>做法</b>這些資料不列入難度與鑑別度計算，用紅色標出，並統計出哪些分校較常這樣登錄。</li><li><b>結果</b>考卷難易度不再被錯誤資料拉偏。已用於本季檢測，下季預定沿用。</li></ul><span class="fl-hint">✓ 已翻面・點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-e tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">03・異常追查</div><h3>同一題連兩年差很多，追到招生結構</h3><p class="fl-q">實戰營檢驗時，同樣題目連兩年的答對率與鑑別度差距明顯；學生 600 多人，不像正常波動。</p><span class="fl-hint">👆 點我翻面，看怎麼做</span></div>
+        <div class="fl-front"><div class="kicker">03・異常追查<span class="tagfit">數據分析</span></div><h3>同一題連兩年差很多，追到招生結構</h3><p class="fl-q">實戰營檢驗時，同樣題目連兩年的答對率與鑑別度差距明顯；學生 600 多人，不像正常波動。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻面</b></span></div>
         <div class="fl-back"><div class="kicker">03・異常追查</div><ul class="fl-steps"><li><b>做法</b>先懷疑分校登錯；確認是電腦畫卡後排除，再和主管一起推估原因。</li><li><b>結果</b>推估是快速擴大招生、學生結構改變所致。</li></ul><span class="fl-hint">✓ 已翻面・點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-f tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">04・流程建議</div><h3>講義編號：藏起來，但系統讀得到</h3><p class="fl-q">想在 Word 講義每一題放專屬編號，但不能印出來、也不想容易看到，否則要多花時間教兼職工讀生。</p><span class="fl-hint">👆 點我翻面，看怎麼做</span></div>
+        <div class="fl-front"><div class="kicker">04・流程建議</div><h3>講義編號：藏起來，但系統讀得到</h3><p class="fl-q">想在 Word 講義每一題放專屬編號，但不能印出來、也不想容易看到，否則要多花時間教兼職工讀生。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻面</b></span></div>
         <div class="fl-back"><div class="kicker">04・流程建議</div><ul class="fl-steps"><li><b>做法</b>建議把答案做成統一樣式的文字方塊：教用轉學用時把該樣式設透明；編號寫進替代文字。</li><li><b>結果</b>一個做法同時解決教用轉學用、省掉浮水印，也把編號藏好，建議獲採用。</li></ul><span class="fl-hint">✓ 已翻面・點我翻回</span></div>
       </div>
     </article>
@@ -510,6 +527,9 @@ P.forEach((p,i)=>{
 });
 
 
+(function(){const el=document.getElementById('picks');if(!el)return;
+ el.innerHTML=P.slice(0,3).map((p,i)=>`<a href="#work" data-i="${i}"><img loading="lazy" src="${p.ui||`https://img.youtube.com/vi/${p.yt}/hqdefault.jpg`}" alt="${p.t}"><span><b>${p.t}</b>${p.k.split('・').pop()}</span></a>`).join('');
+ el.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&window.rbGo)setTimeout(()=>window.rbGo(+a.dataset.i),400);});})();
 // ---- realistic book ----
 (function(){
  const book=document.getElementById('rbook');if(!book)return;
@@ -535,7 +555,7 @@ P.forEach((p,i)=>{
   lf.innerHTML=(f&&f.startsWith('<div class="face')?f:`<div class="face">${f||''}</div>`)+(b.startsWith('<div class="face')?b.replace('class="face','class="face back'):`<div class="face back">${b}</div>`);
   book.appendChild(lf);leaves.push(lf);
  }
- let cur=0;const N=leaves.length;const no=document.getElementById('rbNo');
+ let cur=2;const N=leaves.length;const no=document.getElementById('rbNo');
  const render=()=>{leaves.forEach((lf,k)=>{const fl=k<cur;lf.classList.toggle('flipped',fl);lf.style.zIndex=fl?k+1:N-k;});
   book.classList.toggle('closed',cur===0||cur===N);book.classList.toggle('end',cur===N);
   no.textContent=cur===0?'封面':cur===1?'目錄':cur===N?'封底':`${pad(cur-1)}／${pad(n)}`;};
@@ -546,6 +566,8 @@ P.forEach((p,i)=>{
  document.getElementById('rbPrev').onclick=()=>go(cur-1);document.getElementById('rbNext').onclick=()=>go(cur+1);
  document.addEventListener('keydown',e=>{const r=book.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||getComputedStyle(book.parentNode).display==='none')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
  render();
+ window.rbGo=i=>go(i+2);
+ book.addEventListener('click',()=>document.getElementById('rbWrap').classList.add('seen'),true);
 })();
 
 const LEADS={"想通一個難題的感覺，難以言喻": "從小喜歡數學競賽，喜歡「卡很久、終於想通」的時刻。", "把複雜的東西，拆成聽得懂的步驟": "教數學約三年，習慣先想「對方卡在哪」。", "不會寫程式的同事，也要能自己操作": "操作簡單、結果能核對、不動別人的東西。", "先訂好什麼叫「正確」，再交給工具": "開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。", "AI 讓停在腦中的改善想法，第一次可以自己做出來": "在教務工作把重複的事做成四項工具，都用在實際工作上。", "答對率怪怪的，我先查清楚再回報": "比對兩年答對率，抓出異常並主動回報主管。", "兩個系統格式衝突，不改系統也能解": "提出不必修改系統的解法，獲系統負責人採用。"};
