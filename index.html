@@ -133,20 +133,34 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 @keyframes ghostBlink{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
 .flip .ghost{right:18px;bottom:14px}
 .flip.seen .ghost,.flip.on .ghost{display:none}
+#stories .flip:not(:first-child) .ghost{animation:none;opacity:.5}
 .rbook .ghost.bk{right:5%;bottom:8%;z-index:999;transform:translateZ(3px);pointer-events:auto;cursor:pointer;animation-name:ghostBlinkZ}
 @keyframes ghostBlinkZ{0%,100%{opacity:.4;transform:translateZ(3px)}50%{opacity:1;transform:translateZ(3px) translateY(-6px)}}
-.rbook.end .ghost.bk{display:none}
+.rbook.end .ghost.bk,.rbook.used .ghost.bk{display:none}
+.rb-toc,.rb-corner{position:absolute;z-index:999;transform:translateZ(3px);border:1px solid var(--line);background:#fff8ec;color:#3a2a1f;font-size:13px;padding:4px 12px;border-radius:99px;cursor:pointer;opacity:.85}
+.rb-toc:hover,.rb-corner:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+.rb-toc{top:-14px;right:7%;display:none}.rbook.intoc .rb-toc{display:block}
+.rb-corner{bottom:-14px}.rb-corner.prev{left:6%}.rb-corner.next{right:6%}
+.rbook.closed .rb-corner,.rbook.closed .rb-toc{display:none}
+.ghost b{background:#fff8ec!important;color:#3a2a1f!important;opacity:1}
 .rbook.closed .ghost.bk{color:#fff6e6}
 .rbook .ghost.bk b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.ghost{animation:none;opacity:.85}}
 .tagfit{display:inline-block;font-size:12px;padding:0 8px;border-radius:99px;background:var(--b-green-bg);color:var(--b-green-fg);margin-left:6px;vertical-align:1px}
 /* hero picks */
-.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.picks a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
-.picks a:hover{transform:translateY(-3px);border-color:var(--accent)}
-.picks img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.picks span{display:block;padding:6px 10px;font-size:13px;line-height:1.4}.picks b{display:block;font-size:14px}
-@media (max-width:767px){.picks{grid-template-columns:1fr 1fr 1fr;gap:8px}.picks span{font-size:11.5px;padding:4px 6px}.picks b{font-size:12.5px}}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.picks a{position:relative;display:block;text-decoration:none;color:var(--ink);background:#fff6d8;border-radius:4px;padding:16px 14px 12px;box-shadow:0 6px 14px -6px rgba(60,40,10,.35);transition:transform .2s}
+.picks a:nth-child(1){transform:rotate(-1.6deg)}.picks a:nth-child(2){transform:rotate(1.2deg);background:#e9f3e4}.picks a:nth-child(3){transform:rotate(-.6deg);background:#fbe6dc}
+.picks a:hover{transform:rotate(0) translateY(-4px)}
+.picks a:before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:16px;background:var(--tape);transform:translateX(-50%) rotate(-3deg)}
+.picks i{font-style:normal;font-size:12px;color:var(--muted)}
+.picks b{display:block;font-family:"Noto Serif TC",serif;font-size:17px;margin:2px 0 6px}
+.picks span{display:block;font-size:13.5px;line-height:1.5;color:#4a3f35}
+.picks em{display:block;font-style:normal;font-size:13px;color:var(--accent);margin-top:8px}
+:root[data-theme="dark"] .picks a{background:#2b2721!important}:root[data-theme="dark"] .picks span{color:#d8cfc2}
+.tostory{display:inline-block;margin-top:14px;font-size:14px;color:var(--accent)}
+.pres{margin:6px 0 0;font-size:13.5px;color:var(--accent)}
+@media (max-width:767px){.picks{grid-template-columns:1fr;gap:14px}}
 /* now */
 .now{background:var(--now-bg);color:var(--now-fg);border:none}
 .now h3{color:var(--now-head)}
@@ -239,7 +253,7 @@ details.how li{margin-bottom:4px}
 }
 
 /* realistic book (desktop) */
-.rb-wrap{perspective:2400px;display:flex;justify-content:center;padding:10px 0 4px}
+.rb-wrap{perspective:2400px;display:flex;justify-content:center;padding:26px 0 26px;overflow:hidden}
 .rbook{position:relative;width:min(920px,100%);aspect-ratio:2/1.18;transform-style:preserve-3d;transition:transform .6s}
 .rbook.closed{transform:translateX(-25%)}.rbook.closed.end{transform:translateX(25%)}
 .rbook:before{content:"";position:absolute;left:0;top:0;width:50%;height:100%;background:#a9825f;border-radius:10px 0 0 10px;box-shadow:0 20px 40px -18px rgba(40,20,5,.55);opacity:0;transition:opacity .4s}
@@ -268,6 +282,8 @@ details.how li{margin-bottom:4px}
 .cover p{margin:0;color:#ecd9bd}
 .toc{list-style:none;padding:0;margin:8px 0 0}.toc li{display:flex;border-bottom:1px dashed #e2d6c3;padding:5px 0;cursor:pointer}
 .toc li:hover{color:#b5562f}.toc li span:last-child{margin-left:auto;color:#8a7e70;font-family:"Noto Serif TC",serif}
+.swipe-hint{display:none;text-align:center;font-size:13px;color:var(--muted);margin:0 0 8px}
+@media (max-width:767px){.swipe-hint{display:block}}
 .rb-ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:14px;color:var(--muted);font-family:"Noto Serif TC",serif}
 .rb-ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--btn-bg);cursor:pointer;font-size:16px;color:var(--ink)}
 .rb-ctrl button:hover{border-color:var(--accent);color:var(--accent)}
@@ -333,6 +349,7 @@ html,body{overflow-x:clip}
       <a class="btn" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="picks" id="picks"></div>
+    <a class="tostory" href="#stories">或先看 4 個工作小故事 ↓</a>
   </div>
   <div class="photo">
     <img src="assets/me.jpg" alt="呂柏汎的生活照">
@@ -348,7 +365,7 @@ html,body{overflow-x:clip}
     <article class="card c-a tilt-l"><span class="tape"></span>
       <div class="kicker">從小就喜歡卡住的題目</div>
       <h3>想通一個難題的感覺，難以言喻</h3>
-      <p>國小就常跟媽媽說想報名某某數學比賽，連數理資優班也是我自己聽完招生說明會，回家說要報名的。國中在 WMTC 拿到個人金牌、AIMO 個人銅牌，AMC 8／10／12 也有一些小成績。</p>
+      <p>國小就常跟媽媽說想報名某某數學比賽，連數理資優班也是我自己聽完招生說明會，回家說要報名的。國中在 WMTC 拿到個人金牌、AIMO 個人銅牌，AMC 8／10／12 也都達到全球前 1%。</p>
       <p style="margin:0">後來讀了師大數學系。到現在，我還是喜歡那種「卡很久、終於想通」的時刻。</p>
     </article>
 
@@ -386,8 +403,9 @@ html,body{overflow-x:clip}
 <!-- WORK -->
 <section class="sec" id="work">
   <div class="sec-head"><div class="num">02</div><h2>作品</h2><p>像翻一本書：點右頁或按 ← → 翻頁，一個跨頁一件作品。</p></div>
-  <div class="rb-wrap" id="rbWrap"><div class="rbook" id="rbook"><span class="ghost bk" id="rbHand"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻開</b></span></div></div>
+  <div class="rb-wrap" id="rbWrap"><div class="rbook" id="rbook"><button class="rb-toc" id="rbToc">☰ 回目錄</button><button class="rb-corner prev" id="rbCP">‹ 上一頁</button><button class="rb-corner next" id="rbCN">下一頁 ›</button><span class="ghost bk" id="rbHand"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻開</b></span></div></div>
   <div class="rb-ctrl"><button id="rbPrev" aria-label="上一頁">←</button><span id="rbNo">封面</span><button id="rbNext" aria-label="下一頁">→</button></div>
+  <p class="swipe-hint">← 左右滑動，看 8 件作品 →</p>
   <div class="board" id="projects"></div>
 </section>
 
@@ -483,13 +501,13 @@ const P=[
   ["做成一個管理系統原型","把排課與教學管理放在同一個系統裡。"],
   ["展示用的資料","影片是系統實際運行的操作錄影，班級、學生、人名為虛構資料。"]]},
 
- {q:"多分校成績的核對與逐題分析，匯入資料就自動產出報表、抓出異常。",t:"試題數據分析",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"iZrVo70dbkY",s:[
+ {q:"多分校成績的核對與逐題分析，匯入資料就自動產出報表、抓出異常。",t:"試題數據分析",r:"已用於本季檢測，下季預定沿用。",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"iZrVo70dbkY",s:[
   ["起點：多分校的成績要核對、要分析","資料分散在不同分校，人工整理容易漏。"],
   ["匯入資料自動產表","把檔案拖進去、雙擊執行，就自動產出報表。"],
   ["下拉式選單切換檢視","報表做成可視化、可用下拉式選單切換，不會寫程式的同事也能看。"],
   ["自動抓出異常資料","工具會把對不上的資料列出來，交給人確認。"],
   ["怎麼確認工具真的抓得到？","展示影片中用模擬資料（真實成績含個資），並預先放入差異資料，驗證工具確實會抓出來。"]]},
- {q:"紙本考卷的掃描檔自動轉成可編輯的電子考卷。",t:"考卷電子化",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"qrftkoGpsQE",s:[
+ {q:"紙本考卷的掃描檔自動轉成可編輯的電子考卷。",t:"考卷電子化",r:"每份從人工排版約 3 小時，降到校稿約 3 分鐘。",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"qrftkoGpsQE",s:[
   ["起點：紙本考卷要變成電子檔","紙本考卷轉成電子檔，原本是重複的手工作業。"],
   ["掃描檔自動轉換","把掃描檔交給工具處理，自動轉成可編輯的內容。"],
   ["排版交給系統","版面依照固定格式自動排好，人不用一題一題調整。"],
@@ -522,7 +540,7 @@ P.forEach((p,i)=>{
   if(p.demo)links.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);
   if(p.gh)links.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);
   const tn=p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img src="${p.ui}" alt="${p.t} 介面畫面"></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${p.yt}/mqdefault.jpg" alt="${p.t} 展示影片"></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？↗</a>`;
-  el.innerHTML=deco[i%3]+`<div class="pj">${tn}<div><div class="kicker">${String(i+1).padStart(2,'0')}・${p.k}</div><h3>${p.t}</h3><p class="solve">${p.q}</p></div></div>
+  el.innerHTML=deco[i%3]+`<div class="pj">${tn}<div><div class="kicker">${String(i+1).padStart(2,'0')}・${p.k}</div><h3>${p.t}</h3><p class="solve">${p.q}</p>${p.r?`<p class="pres">${p.r}</p>`:""}</div></div>
    <div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}${links.join('')}</div>
    <details class="how"><summary>做法（${p.s.length} 步）</summary><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol></details>`;
   box.appendChild(el);
@@ -530,7 +548,8 @@ P.forEach((p,i)=>{
 
 
 (function(){const el=document.getElementById('picks');if(!el)return;
- el.innerHTML=P.slice(0,3).map((p,i)=>`<a href="#work" data-i="${i}"><img loading="lazy" src="${p.ui||`https://img.youtube.com/vi/${p.yt}/hqdefault.jpg`}" alt="${p.t}"><span><b>${p.t}</b>${p.k.split('・').pop()}</span></a>`).join('');
+ const pick=[[4,'人工排版約 3 小時，降到校稿約 3 分鐘。'],[3,'多分校成績匯入就出報表，已用於本季檢測。'],[5,'教師版講義批次轉學生版，答案自動拿掉。']];
+ el.innerHTML=pick.map(([i,r])=>`<a href="#work" data-i="${i}"><i>已用於實際工作</i><b>${P[i].t.replace(/（.*）/,'')}</b><span>${r}</span><em>翻到這件作品 →</em></a>`).join('');
  el.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&window.rbGo)setTimeout(()=>window.rbGo(+a.dataset.i),400);});})();
 // ---- realistic book ----
 (function(){
@@ -538,7 +557,7 @@ P.forEach((p,i)=>{
  const pad=n=>String(n).padStart(2,'0');
  const linksOf=p=>{const l=p.yt?[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">展示影片</a>`]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
   if(p.demo)l.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);if(p.gh)l.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);return l.join('');};
- const L=(p,i)=>`<div class="kicker">${pad(i+1)}・${p.k}</div><h3>${p.t}</h3>`+(p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img loading="lazy" src="${p.ui}" alt="${p.t} 介面畫面"><span>${p.yt?"▶ 看操作影片":"↗ 打開網站"}</span></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？<br>↗ 打開分析網站</a>`)+`<p style="margin:0;font-weight:500">${p.q}</p><div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div><div class="pg">${(i+1)*2}</div>`;
+ const L=(p,i)=>`<div class="kicker">${pad(i+1)}・${p.k}</div><h3>${p.t}</h3>`+(p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img loading="lazy" src="${p.ui}" alt="${p.t} 介面畫面"><span>${p.yt?"▶ 看操作影片":"↗ 打開網站"}</span></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？<br>↗ 打開分析網站</a>`)+`<p style="margin:0;font-weight:500">${p.q}</p>${p.r?`<p class="pres">${p.r}</p>`:""}<div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div><div class="pg">${(i+1)*2}</div>`;
  const R=(p,i)=>`<div class="kicker">做法</div><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol><div class="plinks">${linksOf(p)}</div><div class="pg">${(i+1)*2+1}</div>`;
  const toc=`<div class="kicker">目錄</div><h3>作品</h3><ol class="toc">${P.map((p,i)=>`<li data-go="${i+1}"><span>${p.t}</span><span>${pad((i+1)*2)}</span></li>`).join('')}</ol><div class="pg">1</div>`;
  // faces: leaf0 front=cover, back=toc ; leaf k (1..n) front = (k==1? intro : R(k-1)) ...
@@ -559,11 +578,11 @@ P.forEach((p,i)=>{
  }
  let cur=0;const N=leaves.length;const no=document.getElementById('rbNo');
  const render=()=>{leaves.forEach((lf,k)=>{const fl=k<cur;lf.classList.toggle('flipped',fl);lf.style.zIndex=fl?k+1:N-k;});
-  book.classList.toggle('closed',cur===0||cur===N);book.classList.toggle('end',cur===N);
+  book.classList.toggle('closed',cur===0||cur===N);book.classList.toggle('end',cur===N);book.classList.toggle('intoc',cur>=2&&cur<N);
   document.querySelector('#rbHand b').textContent=cur===0?'點我翻開':'點我翻下一頁';no.textContent=cur===0?'封面':cur===1?'目錄':cur===N?'封底':`${pad(cur-1)}／${pad(n)}`;};
- const go=t=>{t=Math.max(0,Math.min(N,t));if(t===cur)return;const d=t>cur?1:-1;
+ let flips=0;const go=t=>{t=Math.max(0,Math.min(N,t));if(t===cur)return;if(++flips>=3)book.classList.add('used');const d=t>cur?1:-1;
   const lf=leaves[d>0?cur:t];lf.classList.add('turning');setTimeout(()=>lf.classList.remove('turning'),900);cur=t;render();};
- book.addEventListener('click',e=>{if(e.target.closest('.ghost')){go(cur+1);return;}if(e.target.closest('a'))return;const li=e.target.closest('[data-go]');if(li){go(+li.dataset.go+1);return;}
+ book.addEventListener('click',e=>{const bt=e.target.closest('button');if(bt){if(bt.id==='rbToc')go(1);else if(bt.id==='rbCP')go(cur-1);else go(cur+1);return;}if(e.target.closest('.ghost')){go(cur+1);return;}if(e.target.closest('a'))return;const li=e.target.closest('[data-go]');if(li){go(+li.dataset.go+1);return;}
   const lf=e.target.closest('.leaf');if(!lf)return;go(lf.classList.contains('flipped')?cur-1:cur+1);});
  document.getElementById('rbPrev').onclick=()=>go(cur-1);document.getElementById('rbNext').onclick=()=>go(cur+1);
  document.addEventListener('keydown',e=>{const r=book.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||getComputedStyle(book.parentNode).display==='none')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
