@@ -133,7 +133,7 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 @keyframes ghostBlink{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
 .flip .ghost{right:18px;bottom:14px}
 .flip.seen .ghost,.flip.on .ghost{display:none}
-#stories .flip:not(:first-child) .ghost{animation:none;opacity:.5}
+#stories .flip:not(:first-child) .ghost{animation:none;opacity:.85}
 .rbook .ghost.bk{right:5%;bottom:8%;z-index:999;transform:translateZ(3px);pointer-events:auto;cursor:pointer;animation-name:ghostBlinkZ}
 @keyframes ghostBlinkZ{0%,100%{opacity:.4;transform:translateZ(3px)}50%{opacity:1;transform:translateZ(3px) translateY(-6px)}}
 .rbook.end .ghost.bk,.rbook.used .ghost.bk{display:none}
@@ -142,11 +142,18 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .rb-toc{top:-14px;right:7%;display:none}.rbook.intoc .rb-toc{display:block}
 .rb-corner{bottom:-14px}.rb-corner.prev{left:6%}.rb-corner.next{right:6%}
 .rbook.closed .rb-corner,.rbook.closed .rb-toc{display:none}
+.picks-sum{margin:18px 0 -4px;font-size:15px;font-weight:600;color:var(--ink-soft,#6b5a48)}
 .ghost b{background:#fff8ec!important;color:#3a2a1f!important;opacity:1}
 .rbook.closed .ghost.bk{color:#fff6e6}
 .rbook .ghost.bk b{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.ghost{animation:none;opacity:.85}}
 .tagfit{display:inline-block;font-size:12px;padding:0 8px;border-radius:99px;background:var(--b-green-bg);color:var(--b-green-fg);margin-left:6px;vertical-align:1px}
+/* paper-framed shots */
+.face .tn,.pj .tn{background:#fffdf7!important;padding:6px;border:2px solid #d9c6ad;border-radius:4px!important;box-shadow:0 3px 8px -3px rgba(60,40,10,.3)!important;overflow:visible!important}
+.face .tn img,.pj .tn img{border-radius:2px;filter:sepia(.08) saturate(.92)}
+.face .tn:before,.pj .tn:before{content:"";position:absolute;top:-8px;left:50%;width:56px;height:16px;background:var(--tape);transform:translateX(-50%) rotate(-3deg);z-index:2}
+.badge.tb{font-family:"Noto Sans TC",sans-serif;font-size:12px;vertical-align:4px;margin-left:8px;background:var(--accent);color:#fff;font-weight:600}
+.badge.tb.g{background:#4d7a4a;color:#fff}.badge.tb.s{background:#8a8178;color:#fff}
 /* hero picks */
 .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 .picks a{position:relative;display:block;text-decoration:none;color:var(--ink);background:#fff6d8;border-radius:4px;padding:16px 14px 12px;box-shadow:0 6px 14px -6px rgba(60,40,10,.35);transition:transform .2s}
@@ -159,7 +166,8 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .picks em{display:block;font-style:normal;font-size:13px;color:var(--accent);margin-top:8px}
 :root[data-theme="dark"] .picks a{background:#2b2721!important}:root[data-theme="dark"] .picks span{color:#d8cfc2}
 .tostory{display:inline-block;margin-top:14px;font-size:14px;color:var(--accent)}
-.pres{margin:6px 0 0;font-size:13.5px;color:var(--accent)}
+.pres{margin:2px 0 10px;font-size:14px;color:var(--accent)}
+.pfn{margin:-2px 0 8px;font-size:14px;color:var(--muted)}
 @media (max-width:767px){.picks{grid-template-columns:1fr;gap:14px}}
 /* now */
 .now{background:var(--now-bg);color:var(--now-fg);border:none}
@@ -348,6 +356,7 @@ html,body{overflow-x:clip}
       <a class="btn primary" href="#work">看作品</a>
       <a class="btn" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <p class="picks-sum">3 項教務工具已用於實際工作：</p>
     <div class="picks" id="picks"></div>
     <a class="tostory" href="#stories">或先看 4 個工作小故事 ↓</a>
   </div>
@@ -415,25 +424,25 @@ html,body{overflow-x:clip}
   <div class="board">
     <article class="card mini flip c-e tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">01・考卷電子化</div><h3>死線當天，同事還在一題一題重打考卷</h3><p class="fl-q">一份要排好幾個小時，時間根本不夠。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻面</b></span></div>
+        <div class="fl-front"><div class="kicker">01・考卷電子化</div><h3>死線當天，同事還在一題一題重打考卷</h3><p class="fl-q">一份要排好幾個小時，時間根本不夠。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
         <div class="fl-back"><div class="kicker">01・考卷電子化・成果</div><p class="fl-res">每份考卷從人工排版約 3 小時，降到校稿約 3 分鐘。</p><ul class="fl-steps"><li><b>做法</b>死線前做出轉換系統，同事照規格排好就自動轉換。</li><li><b>影響</b>人力改去做校正與答案確認，同事已投入使用。</li></ul><span class="fl-hint">↺ 點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-f tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">02・資料品質<span class="tagfit">數據分析</span></div><h3>總分都對，為什麼這份資料不能用？</h3><p class="fl-q">有些分校的各題對錯，和總分兜不起來。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻面</b></span></div>
+        <div class="fl-front"><div class="kicker">02・資料品質<span class="tagfit">數據分析</span></div><h3>總分都對，為什麼這份資料不能用？</h3><p class="fl-q">有些分校的各題對錯，和總分兜不起來。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
         <div class="fl-back"><div class="kicker">02・資料品質・成果</div><p class="fl-res">把不可信的資料從難度、鑑別度計算中排除，考卷難易判斷不再被拉偏。</p><ul class="fl-steps"><li><b>發現</b>部分分校只把分級要用的總分登對，細項沒照實填。</li><li><b>做法</b>問題資料標紅，並統計出哪些分校較常這樣登錄。</li><li><b>現況</b>已用於本季檢測，下季預定沿用。</li></ul><span class="fl-hint">↺ 點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-e tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">03・異常追查<span class="tagfit">數據分析</span></div><h3>同一題，兩年答對率差這麼多？</h3><p class="fl-q">600 多名學生，這不像正常波動。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻面</b></span></div>
+        <div class="fl-front"><div class="kicker">03・異常追查<span class="tagfit">數據分析</span></div><h3>同一題，兩年答對率差這麼多？</h3><p class="fl-q">600 多名學生，這不像正常波動。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
         <div class="fl-back"><div class="kicker">03・異常追查・成果</div><p class="fl-res">和主管推估出原因：快速擴大招生，學生結構改變。</p><ul class="fl-steps"><li><b>排除</b>先懷疑分校登錯；確認是電腦畫卡後排除。</li><li><b>追查</b>答對率與鑑別度都有明顯落差，轉向檢視學生組成。</li></ul><span class="fl-hint">↺ 點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-f tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">04・流程建議</div><h3>編號要在，但不能被看見</h3><p class="fl-q">每題要有專屬編號，卻不能印出來，也不想讓工讀生看到。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻面</b></span></div>
+        <div class="fl-front"><div class="kicker">04・流程建議</div><h3>編號要在，但不能被看見</h3><p class="fl-q">每題要有專屬編號，卻不能印出來，也不想讓工讀生看到。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
         <div class="fl-back"><div class="kicker">04・流程建議・成果</div><p class="fl-res">建議獲採用：一個做法同時解決教用轉學用、免浮水印、藏好編號。</p><ul class="fl-steps"><li><b>做法</b>答案做成統一樣式的文字方塊，轉學用時把樣式設透明；編號寫進替代文字。</li><li><b>好處</b>不用多教兼職工讀生，系統與 AI 仍讀得到編號。</li></ul><span class="fl-hint">↺ 點我翻回</span></div>
       </div>
     </article>
@@ -453,6 +462,7 @@ html,body{overflow-x:clip}
         <li>持續整理作品，把每件作品的展示影片補完整。</li>
         <li>「不給答案之書」家教學生使用中，邊用邊改進。</li>
       </ul>
+      <a class="btn" style="margin-top:10px" href="https://pda.104.com.tw/profile/share/jMeHWsae8HFacWCXSDN4JTilq2mxwfoi" target="_blank" rel="noopener">104 履歷 ↗</a>
     </article>
     <article class="card c-b tilt-r" style="margin-top:24px">
       <div class="kicker">一路走來</div>
@@ -484,48 +494,42 @@ html,body{overflow-x:clip}
 
 <script>
 const P=[
- {q:"學生卡住時，AI 一步步引導他自己想通，而不是直接看答案。",t:"不給答案之書",ui:"assets/ui/math.jpg",k:"自主作品・AI 家教網站",b:[["家教學生使用中","g"]],yt:"q25SYdclkzE",gh:"https://github.com/Vayne-1019/math-demo",demo:"https://math-demo-showcase.onrender.com/",s:[
+ {q:"學生卡住時，AI 一步步引導他自己想通，而不是直接看答案。",t:"不給答案之書",f:"把卡住的題目變成一步步的 AI 引導",ui:"assets/ui/math.jpg",k:"自主作品・AI 家教網站",b:[["家教學生使用中","g"]],yt:"q25SYdclkzE",gh:"https://github.com/Vayne-1019/math-demo",demo:"https://math-demo-showcase.onrender.com/",s:[
   ["不給答案，給方向","目標是引導學生自己想通題目，而不是直接給出答案。"],
   ["AI 引導式思考","AI 用提示一步步引導，讓學生自己想通題目。"],
   ["學生專屬錯題記錄","每位學生的錯題留下紀錄，整理易錯觀念。"],
   ["後台看全班錯誤","老師可以在後台看全班的錯誤分析。"],
   ["展示站說明","作品集用的展示站是預先寫好回覆的模擬模式。"]]},
- {q:"模擬營運流程：一般問題自動處理，重要決定交給人。",t:"智取櫃營運中樞（n8n）",ui:"assets/ui/n8n.jpg",k:"自主作品・營運流程自動化",b:[["模擬資料・未上線","s"]],yt:"wCIqIQOUj98",gh:"https://github.com/Vayne-1019/locker-ops-n8n",s:[
+ {q:"模擬營運流程：一般問題自動處理，重要決定交給人。",t:"智取櫃營運中樞（n8n）",f:"把客服與異常自動分流，重要決定交人覆核（模擬資料・未上線）",ui:"assets/ui/n8n.jpg",k:"自主作品・營運流程自動化",b:[["模擬資料・未上線","s"]],yt:"wCIqIQOUj98",gh:"https://github.com/Vayne-1019/locker-ops-n8n",s:[
   ["設想的情境","模擬一個智取櫃的日常營運：客服問題、異常狀況、需要判斷的決定。"],
   ["一般問題自動回覆","常見問題由流程自動處理回覆。"],
   ["重要決策人工覆核","牽涉判斷的事情，流程會停下來交給人覆核，不讓自動化自己決定。"],
   ["異常自動報錯通知","流程出錯時自動寄 Email 通知。"],
   ["哪些是真的、哪些是模擬","n8n 流程、資料表、人工覆核與 Email 通知是真實運行；AI、LINE、櫃機 API、CRM 為模擬。"]]},
- {q:"把排課與教學管理放進同一個系統。",t:"補教排課與教學管理系統",ui:"assets/ui/cram.jpg",k:"自主作品・原型",b:[["原型","s"]],yt:"DI6QThoSJgc",s:[
-  ["起點：補習班的排課與教學管理","排課、班級與學生資料常分散在不同地方。"],
+ {q:"把排課與教學管理放進同一個系統。",t:"補教排課與教學管理系統",f:"把排課與教學管理整合進同一系統",ui:"assets/ui/cram.jpg",k:"自主作品・原型",b:[["原型","s"]],yt:"DI6QThoSJgc",s:[
   ["做成一個管理系統原型","把排課與教學管理放在同一個系統裡。"],
   ["展示用的資料","影片是系統實際運行的操作錄影，班級、學生、人名為虛構資料。"]]},
 
- {q:"多分校成績的核對與逐題分析，匯入資料就自動產出報表、抓出異常。",t:"試題數據分析",r:"已用於本季檢測，下季預定沿用。",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"iZrVo70dbkY",s:[
-  ["起點：多分校的成績要核對、要分析","資料分散在不同分校，人工整理容易漏。"],
+ {q:"多分校成績的核對與逐題分析，匯入資料就自動產出報表、抓出異常。",t:"試題數據分析",ui:"assets/ui/exam.jpg",f:"把考後成績自動算成答對率與鑑別度報表",r:"已用於本季檢測，下季預定沿用。",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"iZrVo70dbkY",s:[
   ["匯入資料自動產表","把檔案拖進去、雙擊執行，就自動產出報表。"],
   ["下拉式選單切換檢視","報表做成可視化、可用下拉式選單切換，不會寫程式的同事也能看。"],
   ["自動抓出異常資料","工具會把對不上的資料列出來，交給人確認。"],
   ["怎麼確認工具真的抓得到？","展示影片中用模擬資料（真實成績含個資），並預先放入差異資料，驗證工具確實會抓出來。"]]},
- {q:"紙本考卷的掃描檔自動轉成可編輯的電子考卷。",t:"考卷電子化",r:"每份從人工排版約 3 小時，降到校稿約 3 分鐘。",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"qrftkoGpsQE",s:[
-  ["起點：紙本考卷要變成電子檔","紙本考卷轉成電子檔，原本是重複的手工作業。"],
+ {q:"紙本考卷的掃描檔自動轉成可編輯的電子考卷。",t:"考卷電子化",ui:"assets/ui/paper.jpg",f:"把掃描考卷自動轉成可編輯的電子檔",r:"每份從人工排版約 3 小時，降到校稿約 3 分鐘。",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"qrftkoGpsQE",s:[
   ["掃描檔自動轉換","把掃描檔交給工具處理，自動轉成可編輯的內容。"],
   ["排版交給系統","版面依照固定格式自動排好，人不用一題一題調整。"],
   ["疑慮處標註人工確認","工具不確定的地方會標出來，由人確認後再交付，不讓錯誤悄悄過去。"]]},
- {q:"教師版講義批次轉成學生版，紅字答案自動拿掉。",t:"講義批次轉換（教用轉學用）",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"MXXL1n6F3_E",s:[
-  ["起點：教師版講義要做成學生版","教師版的紅字答案、輔助線，要一份一份手動拿掉。"],
+ {q:"教師版講義批次轉成學生版，紅字答案自動拿掉。",t:"講義批次轉換（教用轉學用）",ui:"assets/ui/handout.jpg",f:"批次把教師版講義轉成學生版",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"MXXL1n6F3_E",s:[
   ["紅字變透明、位置保留","紅字改成透明，紅框、圈與輔助線拿掉，版面位置不變，學生有地方寫。"],
   ["圖片裡的紅字也處理","連圖片中的紅色答案也變透明。"],
   ["批次轉出 Word 與 PDF","放進資料夾、雙擊執行，一次轉好。"],
   ["最後再檢查一次","自動檢查是否還有殘留紅色，有的話列出頁碼，讓人回去確認。"]]},
- {q:"題目 PDF 快速做成線上測驗表單。",t:"居家檢測線上表單",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"jjY18DWqZE0",s:[
-  ["起點：紙本題目要做成線上測驗","題目一題一題截圖、上傳到 Google 表單，很花時間。"],
+ {q:"題目 PDF 快速做成線上測驗表單。",t:"居家檢測線上表單",ui:"assets/ui/form.jpg",f:"把題目 PDF 快速轉成線上測驗表單",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"jjY18DWqZE0",s:[
   ["框選題目、批次匯出圖片","在題目 PDF 上框選，自動截成每題一張圖。"],
   ["先檢查資料再匯入","匯入前先檢查題目數量與圖片是否對得上。"],
   ["不動原始表單","工具會建立一份測試副本再匯入，原本的表單不受影響。"],
   ["最後由人確認","建好的表單仍由人確認後才使用。"]]},
- {q:"用公開資料與統計模型，檢驗「投開票所同票」是否真的異常。",t:"公開資料統計檢定：投開票所同票是否異常",ui:"assets/ui/vote.jpg",k:"自主作品・公開資料分析",b:[["統計建模",""],["Python",""],["資料視覺化",""],["公開資料",""]],site:"https://vayne-1019.github.io/taiwan-vote-ties/",s:[
-  ["起點：同票所看起來很多，是巧合嗎？","選舉後有人發現不少投開票所前兩名票數完全相同，想知道這樣算不算多。"],
+ {q:"用公開資料與統計模型，檢驗「投開票所同票」是否真的異常。",t:"公開資料統計檢定：投開票所同票是否異常",f:"把「同票是否異常」變成可檢驗的統計問題",ui:"assets/ui/vote.jpg",k:"自主作品・公開資料分析",b:[["統計建模",""],["Python",""],["資料視覺化",""],["公開資料",""]],site:"https://vayne-1019.github.io/taiwan-vote-ties/",s:[
   ["整理公開資料","用中選會公開資料，整理 2016–2026 年共 6 場選舉、約 10 萬個投開票所。"],
   ["先算「純屬巧合該有幾所」","建立 Beta-Binomial 虛無模型估計每一所平手的機率，再用 Poisson-binomial 加總，得到同票所數的正常範圍。"],
   ["結果：在正常範圍內","實際 239 所，預期約 250 所，屬正常範圍；和陽明交大統計所教授另外做的分析結論一致。"],
@@ -540,7 +544,7 @@ P.forEach((p,i)=>{
   if(p.demo)links.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);
   if(p.gh)links.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);
   const tn=p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img src="${p.ui}" alt="${p.t} 介面畫面"></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${p.yt}/mqdefault.jpg" alt="${p.t} 展示影片"></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？↗</a>`;
-  el.innerHTML=deco[i%3]+`<div class="pj">${tn}<div><div class="kicker">${String(i+1).padStart(2,'0')}・${p.k}</div><h3>${p.t}</h3><p class="solve">${p.q}</p>${p.r?`<p class="pres">${p.r}</p>`:""}</div></div>
+  el.innerHTML=deco[i%3]+`<div class="pj">${tn}<div><div class="kicker">${String(i+1).padStart(2,'0')}・${p.k}</div><h3>${p.t}</h3><p class="pfn">${p.f}</p></div></div>
    <div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}${links.join('')}</div>
    <details class="how"><summary>做法（${p.s.length} 步）</summary><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol></details>`;
   box.appendChild(el);
@@ -555,10 +559,10 @@ P.forEach((p,i)=>{
 (function(){
  const book=document.getElementById('rbook');if(!book)return;
  const pad=n=>String(n).padStart(2,'0');
- const linksOf=p=>{const l=p.yt?[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">展示影片</a>`]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
+ const linksOf=p=>{const l=p.yt?[]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
   if(p.demo)l.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);if(p.gh)l.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);return l.join('');};
- const L=(p,i)=>`<div class="kicker">${pad(i+1)}・${p.k}</div><h3>${p.t}</h3>`+(p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img loading="lazy" src="${p.ui}" alt="${p.t} 介面畫面"><span>${p.yt?"▶ 看操作影片":"↗ 打開網站"}</span></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？<br>↗ 打開分析網站</a>`)+`<p style="margin:0;font-weight:500">${p.q}</p>${p.r?`<p class="pres">${p.r}</p>`:""}<div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}</div><div class="pg">${(i+1)*2}</div>`;
- const R=(p,i)=>`<div class="kicker">做法</div><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol><div class="plinks">${linksOf(p)}</div><div class="pg">${(i+1)*2+1}</div>`;
+ const L=(p,i)=>`<div class="kicker">${pad(i+1)}・${p.k}</div><h3>${p.t}${p.b.map(b=>`<span class="badge tb ${b[1]}">${b[0]}</span>`).join("")}</h3><p class="pfn">${p.f}</p>`+(p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img loading="lazy" src="${p.ui}" alt="${p.t} 介面畫面"><span>${p.yt?"▶ 看操作影片":"↗ 打開網站"}</span></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？<br>↗ 打開分析網站</a>`)+`<div class="pg">${(i+1)*2}</div>`;
+ const R=(p,i)=>(p.r?`<div class="kicker">成果</div><p class="pres">${p.r}</p>`:"")+`<div class="kicker">做法</div><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol><div class="plinks">${linksOf(p)}</div><div class="pg">${(i+1)*2+1}</div>`;
  const toc=`<div class="kicker">目錄</div><h3>作品</h3><ol class="toc">${P.map((p,i)=>`<li data-go="${i+1}"><span>${p.t}</span><span>${pad((i+1)*2)}</span></li>`).join('')}</ol><div class="pg">1</div>`;
  // faces: leaf0 front=cover, back=toc ; leaf k (1..n) front = (k==1? intro : R(k-1)) ...
  // spreads: 0 closed(cover) ; 1 toc|intro? keep simple: spread s (1..n) = L(s-1) | R(s-1); spread 0 after opening = toc | R? 
