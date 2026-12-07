@@ -119,12 +119,9 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .fl-steps{list-style:none;padding:0;margin:8px 0 0}.fl-steps li{margin-bottom:8px;color:var(--body2)}
 .fl-steps b{display:inline-block;font-family:"Noto Serif TC",serif;color:var(--accent);margin-right:8px}
 .fl-hint{margin-top:auto;align-self:flex-start;font-size:15px;font-weight:600;color:#fff;background:var(--accent);padding:6px 16px;border-radius:99px;margin-top:14px}
-.fl-front{position:relative;overflow:hidden;padding-bottom:66px}
-.fl-front .fl-hint{display:none}
-.fl-mask{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;background:linear-gradient(to bottom,rgba(60,60,60,0) 35%,rgba(60,60,60,.55));border-radius:14px;transition:background .2s}
-.fl-mask span{background:rgba(30,30,30,.82);color:#fff;font-size:15px;font-weight:600;padding:7px 18px;border-radius:99px;letter-spacing:.05em}
-@media (hover:hover){.flip:hover .fl-mask{background:linear-gradient(to bottom,rgba(60,60,60,.08) 0%,rgba(60,60,60,.65))}}
-.flip.seen .fl-mask{background:none}.flip.seen .fl-mask span{background:rgba(30,30,30,.55);font-size:13px;padding:4px 12px}
+.fl-front .fl-hint{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(184,84,50,.0),0 2px 6px rgba(0,0,0,.15)}50%{box-shadow:0 0 14px 4px rgba(184,84,50,.45),0 2px 6px rgba(0,0,0,.15)}}
+.flip.seen .fl-front .fl-hint{animation:none}
 .fl-back .fl-hint{background:var(--accent-soft);color:var(--b-accent-fg)}
 .fl-demo{display:none;position:absolute;top:-14px;right:14px;z-index:3;background:var(--ink);color:var(--card);font-size:13px;padding:3px 12px;border-radius:99px}
 .flip.demo .fl-demo{display:block}
@@ -381,25 +378,25 @@ html,body{overflow-x:clip}
   <div class="board">
     <article class="card mini flip c-e tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
       <span class="fl-demo">展示：自動翻面中</span><div class="fl-in">
-        <div class="fl-front"><div class="kicker">01・考卷電子化</div><h3>死線前，把 3 小時的排版變成 3 分鐘校稿</h3><p class="fl-q">看到兼職同事人工轉換考卷很辛苦，當天又有死線。</p><span class="fl-mask"><span>👆 點我翻面</span></span></div>
+        <div class="fl-front"><div class="kicker">01・考卷電子化</div><h3>死線前，把 3 小時的排版變成 3 分鐘校稿</h3><p class="fl-q">看到兼職同事人工轉換考卷很辛苦，當天又有死線。</p><span class="fl-hint">👆 點我翻面，看怎麼做</span></div>
         <div class="fl-back"><div class="kicker">01・考卷電子化</div><ul class="fl-steps"><li><b>做法</b>趕在死線前做出轉換系統，同事照規格排好就能自動轉換。</li><li><b>結果</b>每份從約 3 小時降到校稿約 3 分鐘，人力改去做校正與答案確認。</li></ul><span class="fl-hint">✓ 已翻面・點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-f tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">02・資料品質</div><h3>總分對、細項不對：先把不可信的資料拿掉</h3><p class="fl-q">有些分校學生的各題對錯和總分對不上——只把分級要用的總分登對，細項沒照實填。</p><span class="fl-mask"><span>👆 點我翻面</span></span></div>
+        <div class="fl-front"><div class="kicker">02・資料品質</div><h3>總分對、細項不對：先把不可信的資料拿掉</h3><p class="fl-q">有些分校學生的各題對錯和總分對不上——只把分級要用的總分登對，細項沒照實填。</p><span class="fl-hint">👆 點我翻面，看怎麼做</span></div>
         <div class="fl-back"><div class="kicker">02・資料品質</div><ul class="fl-steps"><li><b>做法</b>這些資料不列入難度與鑑別度計算，用紅色標出，並統計出哪些分校較常這樣登錄。</li><li><b>結果</b>考卷難易度不再被錯誤資料拉偏。已用於本季檢測，下季預定沿用。</li></ul><span class="fl-hint">✓ 已翻面・點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-e tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">03・異常追查</div><h3>同一題連兩年差很多，追到招生結構</h3><p class="fl-q">實戰營檢驗時，同樣題目連兩年的答對率與鑑別度差距明顯；學生 600 多人，不像正常波動。</p><span class="fl-mask"><span>👆 點我翻面</span></span></div>
+        <div class="fl-front"><div class="kicker">03・異常追查</div><h3>同一題連兩年差很多，追到招生結構</h3><p class="fl-q">實戰營檢驗時，同樣題目連兩年的答對率與鑑別度差距明顯；學生 600 多人，不像正常波動。</p><span class="fl-hint">👆 點我翻面，看怎麼做</span></div>
         <div class="fl-back"><div class="kicker">03・異常追查</div><ul class="fl-steps"><li><b>做法</b>先懷疑分校登錯；確認是電腦畫卡後排除，再和主管一起推估原因。</li><li><b>結果</b>推估是快速擴大招生、學生結構改變所致。</li></ul><span class="fl-hint">✓ 已翻面・點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-f tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
       <div class="fl-in">
-        <div class="fl-front"><div class="kicker">04・流程建議</div><h3>講義編號：藏起來，但系統讀得到</h3><p class="fl-q">想在 Word 講義每一題放專屬編號，但不能印出來、也不想容易看到，否則要多花時間教兼職工讀生。</p><span class="fl-mask"><span>👆 點我翻面</span></span></div>
+        <div class="fl-front"><div class="kicker">04・流程建議</div><h3>講義編號：藏起來，但系統讀得到</h3><p class="fl-q">想在 Word 講義每一題放專屬編號，但不能印出來、也不想容易看到，否則要多花時間教兼職工讀生。</p><span class="fl-hint">👆 點我翻面，看怎麼做</span></div>
         <div class="fl-back"><div class="kicker">04・流程建議</div><ul class="fl-steps"><li><b>做法</b>建議把答案做成統一樣式的文字方塊：教用轉學用時把該樣式設透明；編號寫進替代文字。</li><li><b>結果</b>一個做法同時解決教用轉學用、省掉浮水印，也把編號藏好，建議獲採用。</li></ul><span class="fl-hint">✓ 已翻面・點我翻回</span></div>
       </div>
     </article>
