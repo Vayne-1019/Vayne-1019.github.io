@@ -196,7 +196,7 @@ footer .btns{justify-content:center;margin-bottom:14px}
   nav ul{gap:12px;font-size:14px}
   .tl li{grid-template-columns:1fr;gap:0}
 }
-@media (max-width:420px){ nav ul li.hide-s{display:none} }
+@media (max-width:420px){ nav ul{gap:9px;font-size:13px} nav .logo{font-size:17px} }
 
 /* mobile strip & folding (desktop hidden) */
 .mstrip,.fold-btn,.card .lead{display:none}
@@ -257,10 +257,10 @@ details.how li{margin-bottom:4px}
   #projects{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 14px;margin:0 -4px;-webkit-overflow-scrolling:touch}
   #projects>.card{flex:0 0 84%;scroll-snap-align:start;margin:0!important;transform:none}
   .pj{flex-direction:column} .pj .tn{flex:none;width:100%}
-  #work .sec-head:after{content:"左右滑動看每件作品 →";display:block;color:var(--accent);font-size:14px;margin-top:6px}
 }
 
 /* realistic book (desktop) */
+.rbook.busy,.rbook.busy *{pointer-events:none!important}
 .rb-wrap{perspective:2400px;display:flex;justify-content:center;padding:26px 0 26px;overflow:hidden}
 .rbook{position:relative;width:min(920px,100%);aspect-ratio:2/1.18;transform-style:preserve-3d;transition:transform .6s}
 .rbook.closed{transform:translateX(-25%)}.rbook.closed.end{transform:translateX(25%)}
@@ -333,7 +333,7 @@ html,body{overflow-x:clip}
   <div class="right"><ul>
     <li><a href="#about">關於我</a></li>
     <li><a href="#work">作品</a></li>
-    <li class="hide-s"><a href="#stories">工作小故事</a></li>
+    <li><a href="#stories">工作小故事</a></li>
     <li><a href="#now">最近</a></li>
   </ul>
   <button class="theme-btn" id="themeBtn" aria-label="切換深色／淺色">☾</button></div>
@@ -346,7 +346,7 @@ html,body{overflow-x:clip}
   <div>
     <div class="hello">WELCOME — 歡迎來我的作品角落</div>
     <h1>呂柏汎</h1>
-    <p class="tag">把重複的事交給系統，<br>把時間留給需要思考的事。</p>
+    <p class="tag">把重複的事交給系統，<br>把時間留給<span style="white-space:nowrap">需要思考的事。</span></p>
     <p>師大數學系畢業，教了約三年數學，後來在教務工作裡把重複的手工作業做成工具，不會寫程式的同事也能操作。</p>
     <p>想投入的方向：<strong>營運分析、流程改善、AI 導入</strong>。</p>
     <div class="chips">
@@ -356,7 +356,7 @@ html,body{overflow-x:clip}
       <a class="btn primary" href="#work">看作品</a>
       <a class="btn" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="picks-sum">3 項教務工具已用於實際工作：</p>
+    <p class="picks-sum">挑 3 項已用於實際工作的教務工具：</p>
     <div class="picks" id="picks"></div>
     <a class="tostory" href="#stories">或先看 4 個工作小故事 ↓</a>
   </div>
@@ -447,7 +447,7 @@ html,body{overflow-x:clip}
       </div>
     </article>
   </div>
-  <p class="fl-note">工具開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。</p>
+  
 </section>
 
 <!-- NOW + TIMELINE -->
@@ -533,7 +533,7 @@ const P=[
   ["整理公開資料","用中選會公開資料，整理 2016–2026 年共 6 場選舉、約 10 萬個投開票所。"],
   ["先算「純屬巧合該有幾所」","建立 Beta-Binomial 虛無模型估計每一所平手的機率，再用 Poisson-binomial 加總，得到同票所數的正常範圍。"],
   ["結果：在正常範圍內","實際 239 所，預期約 250 所，屬正常範圍；和陽明交大統計所教授另外做的分析結論一致。"],
-  ["讓一般人也看得懂","另外做了給一般大眾看的懶人包和社群圖卡。開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。"]]}
+  ["讓一般人也看得懂","另外做了給一般大眾看的懶人包和社群圖卡。"]]}
 ];
 const layout=["w-1 tilt-l","w-2 tilt-r","w-3 tilt-r","w-4 tilt-l"];
 const deco=['<span class="tape"></span>','<span class="pin"></span>',''];
@@ -554,7 +554,7 @@ P.forEach((p,i)=>{
 (function(){const el=document.getElementById('picks');if(!el)return;
  const pick=[[4,'人工排版約 3 小時，降到校稿約 3 分鐘。'],[3,'多分校成績匯入就出報表，已用於本季檢測。'],[5,'教師版講義批次轉學生版，答案自動拿掉。']];
  el.innerHTML=pick.map(([i,r])=>`<a href="#work" data-i="${i}"><i>已用於實際工作</i><b>${P[i].t.replace(/（.*）/,'')}</b><span>${r}</span><em>翻到這件作品 →</em></a>`).join('');
- el.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&window.rbGo)setTimeout(()=>window.rbGo(+a.dataset.i),400);});})();
+ el.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const i=+a.dataset.i;if(getComputedStyle(document.getElementById('rbWrap')).display==='none'){const c=document.querySelectorAll('#projects > *')[i];if(c)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}),400);}else if(window.rbGo)setTimeout(()=>window.rbGo(i),400);});})();
 // ---- realistic book ----
 (function(){
  const book=document.getElementById('rbook');if(!book)return;
@@ -585,7 +585,7 @@ P.forEach((p,i)=>{
   book.classList.toggle('closed',cur===0||cur===N);book.classList.toggle('end',cur===N);book.classList.toggle('intoc',cur>=2&&cur<N);
   document.querySelector('#rbHand b').textContent=cur===0?'點我翻開':'點我翻下一頁';no.textContent=cur===0?'封面':cur===1?'目錄':cur===N?'封底':`${pad(cur-1)}／${pad(n)}`;};
  let flips=0;const go=t=>{t=Math.max(0,Math.min(N,t));if(t===cur)return;if(++flips>=3)book.classList.add('used');const d=t>cur?1:-1;
-  const lf=leaves[d>0?cur:t];lf.classList.add('turning');setTimeout(()=>lf.classList.remove('turning'),900);cur=t;render();};
+  const lf=leaves[d>0?cur:t];lf.classList.add('turning');book.classList.add('busy');setTimeout(()=>{lf.classList.remove('turning');book.classList.remove('busy')},900);cur=t;render();};
  book.addEventListener('click',e=>{const bt=e.target.closest('button');if(bt){if(bt.id==='rbToc')go(1);else if(bt.id==='rbCP')go(cur-1);else go(cur+1);return;}if(e.target.closest('.ghost')){go(cur+1);return;}if(e.target.closest('a'))return;const li=e.target.closest('[data-go]');if(li){go(+li.dataset.go+1);return;}
   const lf=e.target.closest('.leaf');if(!lf)return;go(lf.classList.contains('flipped')?cur-1:cur+1);});
  document.getElementById('rbPrev').onclick=()=>go(cur-1);document.getElementById('rbNext').onclick=()=>go(cur+1);
@@ -594,7 +594,7 @@ P.forEach((p,i)=>{
  window.rbGo=i=>go(i+2);
 })();
 
-const LEADS={"想通一個難題的感覺，難以言喻": "從小喜歡數學競賽，喜歡「卡很久、終於想通」的時刻。", "把複雜的東西，拆成聽得懂的步驟": "教數學約三年，習慣先想「對方卡在哪」。", "不會寫程式的同事，也要能自己操作": "操作簡單、結果能核對、不動別人的東西。", "先訂好什麼叫「正確」，再交給工具": "開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。", "AI 讓停在腦中的改善想法，第一次可以自己做出來": "在教務工作把重複的事做成四項工具，都用在實際工作上。", "答對率怪怪的，我先查清楚再回報": "比對兩年答對率，抓出異常並主動回報主管。", "兩個系統格式衝突，不改系統也能解": "提出不必修改系統的解法，獲系統負責人採用。"};
+const LEADS={"想通一個難題的感覺，難以言喻": "從小喜歡數學競賽，喜歡「卡很久、終於想通」的時刻。", "把複雜的東西，拆成聽得懂的步驟": "教數學約三年，習慣先想「對方卡在哪」。", "不會寫程式的同事，也要能自己操作": "操作簡單、結果能核對、不動別人的東西。", "先訂好什麼叫「正確」，再交給工具": "先寫清楚判斷規則，工具照規則跑，結果由我驗證。", "AI 讓停在腦中的改善想法，第一次可以自己做出來": "在教務工作把重複的事做成四項工具，都用在實際工作上。", "答對率怪怪的，我先查清楚再回報": "比對兩年答對率，抓出異常並主動回報主管。", "兩個系統格式衝突，不改系統也能解": "提出不必修改系統的解法，獲系統負責人採用。"};
 (function(){const cs=[...document.querySelectorAll('#stories .flip')];
 function flip(c,v){c.classList.add('anim');requestAnimationFrame(()=>requestAnimationFrame(()=>{const o=c.classList.toggle('on',v);c.setAttribute('aria-pressed',o);clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('anim'),650)}))}
 cs.forEach(c=>{c.onclick=()=>{c.classList.remove('demo');c.classList.add('seen');c._u=1;flip(c)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.onclick()}}});})();
