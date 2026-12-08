@@ -308,13 +308,16 @@ section.sec,#mbWrap{scroll-margin-top:64px}
 .mbook:before{content:"";position:absolute;inset:-6px -6px -6px -6px;background:#a9825f;border-radius:10px;box-shadow:0 18px 36px -16px rgba(40,20,5,.55);z-index:0}
 .mpg{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 20px 44px;color:#2b2520;font-size:15px;line-height:1.75;
   background:#fbf6ec linear-gradient(90deg,rgba(0,0,0,.10),rgba(0,0,0,0) 7%);border-radius:3px 8px 8px 3px;box-shadow:inset 0 0 0 1px rgba(120,90,50,.12),2px 0 6px rgba(0,0,0,.12);
-  transform-origin:left center;transition:transform .7s cubic-bezier(.45,.05,.3,1),opacity .7s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.mpg.gone{transform:rotateY(-175deg);opacity:0;pointer-events:none}
+  transform-origin:left center;transition:transform .6s cubic-bezier(.35,.1,.25,1),visibility 0s 0s;will-change:transform}
+.mpg .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(60,35,10,0) 0%,rgba(60,35,10,.35) 100%);opacity:0;transition:opacity .6s}
+.mpg.gone{transform:rotateY(-95deg);visibility:hidden;pointer-events:none;transition:transform .6s cubic-bezier(.35,.1,.25,1),visibility 0s .6s}
+.mpg.gone .shade{opacity:1}
+.mbook{perspective-origin:0% 50%}
 .mpg .pg{position:sticky;top:100%;text-align:center;font-family:"Noto Serif TC",serif;font-size:13px;color:#8a7e70;margin-top:18px}
 .mpg.cover .ghost{right:10%;bottom:9%;color:#fff6e6}
 .mb-ctrl{display:flex;justify-content:space-between;margin:12px 4px 0}
 .mb-hint{text-align:center;font-size:14px;color:var(--ink);opacity:.8;margin:10px 0 0}
-.mbook{transition:height .35s}
+.mbook{transition:height .3s ease .55s}
 .mb-wrap.used .mb-hint{display:none}
 .face .pent{margin:2px 0 10px;color:#4a3f35}
 
@@ -621,11 +624,11 @@ window.goWork=i=>{const mob=getComputedStyle(document.getElementById('rbWrap')).
   if(k===1){let j=0;h=h.replace(/<span>\d\d<\/span><\/li>/g,()=>`<span>${pad(++j)}</span></li>`);}
   if(k===2)h=h.replace('一個跨頁，一件作品','兩頁，一件作品').replace('左頁是','第一頁是').replace('右頁是','翻過去是').replace('點右頁往後翻，點左頁往前翻，也可以按鍵盤 ← →。','點右半邊或往左滑翻下一頁，點左半邊或往右滑翻回上一頁。');
   return h.replace(/<div class="pg">\d+<\/div>/,'');};
- mb.innerHTML=pages.map(norm).join('');const els=[...mb.children];const M=els.length;let mc=0,mf=0;
+ mb.innerHTML=pages.map(norm).join('');[...mb.children].forEach(e=>e.insertAdjacentHTML('beforeend','<i class="shade"></i>'));const els=[...mb.children];const M=els.length;let mc=0,mf=0;
  const mno=document.getElementById('mbNo');
  const mr=()=>{els.forEach((e,k)=>{e.classList.toggle('gone',k<mc);e.style.zIndex=M-k;});
   mw.classList.toggle('intoc',mc>=2);document.getElementById('mbToc').textContent=mc===1?'☰ 目錄（點作品跳頁）':'☰ 目錄';mw.classList.toggle('intoc',mc>=1);
-  {const lc=els[mc].lastElementChild;const h=lc?lc.offsetTop+lc.offsetHeight+48:420;mb.style.height=Math.round(Math.min(Math.max(h,420),innerHeight*0.8))+'px';}
+  {const lc=els[mc].querySelector(':scope > :nth-last-child(2)');const h=lc?lc.offsetTop+lc.offsetHeight+48:420;mb.style.height=Math.round(Math.min(Math.max(h,420),innerHeight*0.8))+'px';}
   mno.textContent=mc===0?'封面':mc===1?'目錄':mc===2?'翻閱方式':mc===M-1?'封底':`第 ${Math.floor((mc-3)/2)+1}／${n} 件・${(mc-3)%2?'做法':'簡介'}`;
   document.getElementById('mbP').style.visibility=mc===0?'hidden':'visible';document.getElementById('mbN').style.visibility=mc===M-1?'hidden':'visible';};
  const mgo=t=>{t=Math.max(0,Math.min(M-1,t));if(t===mc)return;if(++mf>=3)mw.classList.add('used');mc=t;mr();els[mc].scrollTop=0;};
@@ -635,7 +638,7 @@ window.goWork=i=>{const mob=getComputedStyle(document.getElementById('rbWrap')).
  mb.addEventListener('click',e=>{if(Date.now()-sw<400)return;if(e.target.closest('a'))return;const li=e.target.closest('[data-go]');if(li){mgo(3+2*(+li.dataset.go-1));return;}
   if(mc===0){mgo(1);return;}const r=mb.getBoundingClientRect();mgo(e.clientX-r.left<r.width/2?mc-1:mc+1);});
  document.getElementById('mbP').onclick=()=>mgo(mc-1);document.getElementById('mbN').onclick=()=>mgo(mc+1);document.getElementById('mbToc').onclick=()=>mgo(1);
- mb.addEventListener('load',()=>{const lc=els[mc].lastElementChild;if(lc)mb.style.height=Math.round(Math.min(Math.max(lc.offsetTop+lc.offsetHeight+48,420),innerHeight*0.8))+'px';},true);
+ mb.addEventListener('load',()=>{const lc=els[mc].querySelector(':scope > :nth-last-child(2)');if(lc)mb.style.height=Math.round(Math.min(Math.max(lc.offsetTop+lc.offsetHeight+48,420),innerHeight*0.8))+'px';},true);
  mr();window.mbGo=i=>mgo(3+2*i);
 })();
 
