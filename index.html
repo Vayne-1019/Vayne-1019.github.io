@@ -625,7 +625,7 @@ window.goWork=i=>{const mob=getComputedStyle(document.getElementById('rbWrap')).
  const mno=document.getElementById('mbNo');
  const mr=()=>{els.forEach((e,k)=>{e.classList.toggle('gone',k<mc);e.style.zIndex=M-k;});
   mw.classList.toggle('intoc',mc>=2);document.getElementById('mbToc').textContent=mc===1?'☰ 目錄（點作品跳頁）':'☰ 目錄';mw.classList.toggle('intoc',mc>=1);
-  {const h=els[mc].scrollHeight;mb.style.height=Math.round(Math.min(Math.max(h,420),innerHeight*0.8))+'px';}
+  {const lc=els[mc].lastElementChild;const h=lc?lc.offsetTop+lc.offsetHeight+48:420;mb.style.height=Math.round(Math.min(Math.max(h,420),innerHeight*0.8))+'px';}
   mno.textContent=mc===0?'封面':mc===1?'目錄':mc===2?'翻閱方式':mc===M-1?'封底':`第 ${Math.floor((mc-3)/2)+1}／${n} 件・${(mc-3)%2?'做法':'簡介'}`;
   document.getElementById('mbP').style.visibility=mc===0?'hidden':'visible';document.getElementById('mbN').style.visibility=mc===M-1?'hidden':'visible';};
  const mgo=t=>{t=Math.max(0,Math.min(M-1,t));if(t===mc)return;if(++mf>=3)mw.classList.add('used');mc=t;mr();els[mc].scrollTop=0;};
