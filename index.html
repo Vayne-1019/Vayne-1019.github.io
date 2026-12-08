@@ -304,7 +304,7 @@ section.sec,#mbWrap{scroll-margin-top:64px}
 .mb-bar{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;font-family:"Noto Serif TC",serif;color:var(--muted);font-size:14px}
 .mb-bar button,.mb-ctrl button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--btn-bg);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
 .mb-wrap:not(.intoc) #mbToc{visibility:hidden}
-.mbook{position:relative;height:min(76vh,620px);perspective:1800px;touch-action:pan-y;margin:0 6px}
+.mbook{position:relative;height:min(72vh,600px);perspective:1800px;touch-action:pan-y;margin:0 6px}
 .mbook:before{content:"";position:absolute;inset:-6px -6px -6px -6px;background:#a9825f;border-radius:10px;box-shadow:0 18px 36px -16px rgba(40,20,5,.55);z-index:0}
 .mpg{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 20px 44px;color:#2b2520;font-size:15px;line-height:1.75;
   background:#fbf6ec linear-gradient(90deg,rgba(0,0,0,.10),rgba(0,0,0,0) 7%);border-radius:3px 8px 8px 3px;box-shadow:inset 0 0 0 1px rgba(120,90,50,.12),2px 0 6px rgba(0,0,0,.12);
@@ -317,7 +317,9 @@ section.sec,#mbWrap{scroll-margin-top:64px}
 .mpg.cover .ghost{right:10%;bottom:9%;color:#fff6e6}
 .mb-ctrl{display:flex;justify-content:space-between;margin:12px 4px 0}
 .mb-hint{text-align:center;font-size:14px;color:var(--ink);opacity:.8;margin:10px 0 0}
-.mbook{transition:height .3s ease .55s}
+.mpg .badge{white-space:nowrap}.mpg h3{line-height:1.45}
+.mpg .tn:before{display:none}
+.mpg .tn{margin-top:14px}
 .mb-wrap.used .mb-hint{display:none}
 .face .pent{margin:2px 0 10px;color:#4a3f35}
 
@@ -628,7 +630,6 @@ window.goWork=i=>{const mob=getComputedStyle(document.getElementById('rbWrap')).
  const mno=document.getElementById('mbNo');
  const mr=()=>{els.forEach((e,k)=>{e.classList.toggle('gone',k<mc);e.style.zIndex=M-k;});
   mw.classList.toggle('intoc',mc>=2);document.getElementById('mbToc').textContent=mc===1?'☰ 目錄（點作品跳頁）':'☰ 目錄';mw.classList.toggle('intoc',mc>=1);
-  {const lc=els[mc].querySelector(':scope > :nth-last-child(2)');const h=lc?lc.offsetTop+lc.offsetHeight+48:420;mb.style.height=Math.round(Math.min(Math.max(h,420),innerHeight*0.8))+'px';}
   mno.textContent=mc===0?'封面':mc===1?'目錄':mc===2?'翻閱方式':mc===M-1?'封底':`第 ${Math.floor((mc-3)/2)+1}／${n} 件・${(mc-3)%2?'做法':'簡介'}`;
   document.getElementById('mbP').style.visibility=mc===0?'hidden':'visible';document.getElementById('mbN').style.visibility=mc===M-1?'hidden':'visible';};
  const mgo=t=>{t=Math.max(0,Math.min(M-1,t));if(t===mc)return;if(++mf>=3)mw.classList.add('used');mc=t;mr();els[mc].scrollTop=0;};
@@ -638,7 +639,6 @@ window.goWork=i=>{const mob=getComputedStyle(document.getElementById('rbWrap')).
  mb.addEventListener('click',e=>{if(Date.now()-sw<400)return;if(e.target.closest('a'))return;const li=e.target.closest('[data-go]');if(li){mgo(3+2*(+li.dataset.go-1));return;}
   if(mc===0){mgo(1);return;}const r=mb.getBoundingClientRect();mgo(e.clientX-r.left<r.width/2?mc-1:mc+1);});
  document.getElementById('mbP').onclick=()=>mgo(mc-1);document.getElementById('mbN').onclick=()=>mgo(mc+1);document.getElementById('mbToc').onclick=()=>mgo(1);
- mb.addEventListener('load',()=>{const lc=els[mc].querySelector(':scope > :nth-last-child(2)');if(lc)mb.style.height=Math.round(Math.min(Math.max(lc.offsetTop+lc.offsetHeight+48,420),innerHeight*0.8))+'px';},true);
  mr();window.mbGo=i=>mgo(3+2*i);
 })();
 
