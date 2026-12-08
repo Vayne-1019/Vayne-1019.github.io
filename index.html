@@ -115,7 +115,10 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .flip:not(.on):not(.anim) .fl-back{visibility:hidden}
 .flip.on:not(.anim) .fl-front{visibility:hidden}
 .flip .pin,.flip .tape{z-index:2}
-.fl-q{margin:6px 0 0;color:var(--body2);padding-bottom:58px}
+.fl-q{margin:6px 0 0;color:var(--body2)}
+.fl-front{justify-content:center}
+.flip .fl-front .ghost{position:static;align-self:flex-end;margin-top:16px}
+.fl-tool{align-self:flex-start;margin-top:10px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}.fl-tool:hover{text-decoration:underline}
 .fl-res{margin:6px 0 4px;font-family:"Noto Serif TC",serif;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5;border-left:3px solid var(--accent);padding-left:10px}
 .fl-steps{list-style:none;padding:0;margin:8px 0 0}.fl-steps li{margin-bottom:8px;color:var(--body2)}
 .fl-steps b{display:inline-block;font-family:"Noto Serif TC",serif;color:var(--accent);margin-right:8px}
@@ -260,6 +263,7 @@ details.how li{margin-bottom:4px}
 }
 
 /* realistic book (desktop) */
+section.sec{scroll-margin-top:64px}
 .rbook.busy,.rbook.busy *{pointer-events:none!important}
 .rb-wrap{perspective:2400px;display:flex;justify-content:center;padding:26px 0 26px;overflow:hidden}
 .rbook{position:relative;width:min(920px,100%);aspect-ratio:2/1.18;transform-style:preserve-3d;transition:transform .6s}
@@ -295,9 +299,22 @@ details.how li{margin-bottom:4px}
 .rb-ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:14px;color:var(--muted);font-family:"Noto Serif TC",serif}
 .rb-ctrl button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--btn-bg);cursor:pointer;font-size:16px;color:var(--ink)}
 .rb-ctrl button:hover{border-color:var(--accent);color:var(--accent)}
-#projects{display:none}
-@media (max-width:860px){.rb-wrap,.rb-ctrl{display:none}#projects{display:grid}}
-@media (max-width:767px){#projects{display:flex}}
+#projects,.mb-wrap{display:none}
+@media (max-width:860px){.rb-wrap,.rb-ctrl{display:none}.mb-wrap{display:block}}
+.mb-bar{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;font-family:"Noto Serif TC",serif;color:var(--muted);font-size:14px}
+.mb-bar button,.mb-ctrl button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--btn-bg);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
+.mb-wrap:not(.intoc) #mbToc{visibility:hidden}
+.mbook{position:relative;height:min(76vh,620px);perspective:1800px;touch-action:pan-y;margin:0 6px}
+.mbook:before{content:"";position:absolute;inset:-6px -6px -6px -6px;background:#a9825f;border-radius:10px;box-shadow:0 18px 36px -16px rgba(40,20,5,.55);z-index:0}
+.mpg{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 20px 44px;color:#2b2520;font-size:15px;line-height:1.75;
+  background:#fbf6ec linear-gradient(90deg,rgba(0,0,0,.10),rgba(0,0,0,0) 7%);border-radius:3px 8px 8px 3px;box-shadow:inset 0 0 0 1px rgba(120,90,50,.12),2px 0 6px rgba(0,0,0,.12);
+  transform-origin:left center;transition:transform .7s cubic-bezier(.45,.05,.3,1),opacity .7s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mpg.gone{transform:rotateY(-175deg);opacity:0;pointer-events:none}
+.mpg .pg{position:sticky;top:100%;text-align:center;font-family:"Noto Serif TC",serif;font-size:13px;color:#8a7e70;margin-top:18px}
+.mpg.cover .ghost{right:10%;bottom:9%;color:#fff6e6}
+.mb-ctrl{display:flex;justify-content:space-between;margin:12px 4px 0}
+.mb-hint{text-align:center;font-size:13px;color:var(--muted);margin:8px 0 0}
+.mb-wrap.used .mb-hint{display:none}
 
 /* intro card */
 .hero{margin-top:40px;padding:44px 48px;background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -356,7 +373,7 @@ html,body{overflow-x:clip}
       <a class="btn primary" href="#work">看作品</a>
       <a class="btn" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="picks-sum">挑 3 項已用於實際工作的教務工具：</p>
+    <p class="picks-sum">4 項教務工具都用在實際工作，先挑 3 項給你看：</p>
     <div class="picks" id="picks"></div>
     <a class="tostory" href="#stories">或先看 4 個工作小故事 ↓</a>
   </div>
@@ -414,8 +431,7 @@ html,body{overflow-x:clip}
   <div class="sec-head"><div class="num">02</div><h2>作品</h2><p>像翻一本書：點右頁或按 ← → 翻頁，一個跨頁一件作品。</p></div>
   <div class="rb-wrap" id="rbWrap"><div class="rbook" id="rbook"><button class="rb-toc" id="rbToc">☰ 回目錄</button><button class="rb-corner prev" id="rbCP">‹ 上一頁</button><button class="rb-corner next" id="rbCN">下一頁 ›</button><span class="ghost bk" id="rbHand"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻開</b></span></div></div>
   <div class="rb-ctrl"><button id="rbPrev" aria-label="上一頁">←</button><span id="rbNo">封面</span><button id="rbNext" aria-label="下一頁">→</button></div>
-  <p class="swipe-hint">← 左右滑動，看 8 件作品 →</p>
-  <div class="board" id="projects"></div>
+  <div class="mb-wrap" id="mbWrap"><div class="mb-bar"><button id="mbToc">☰ 目錄</button><span id="mbNo">封面</span></div><div class="mbook" id="mbook"></div><div class="mb-ctrl"><button id="mbP">‹ 上一頁</button><button id="mbN">下一頁 ›</button></div><p class="mb-hint">點右半邊或往左滑翻下一頁，點左半邊或往右滑翻回</p></div>
 </section>
 
 <!-- STORIES -->
@@ -425,25 +441,25 @@ html,body{overflow-x:clip}
     <article class="card mini flip c-e tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
       <div class="fl-in">
         <div class="fl-front"><div class="kicker">01・考卷電子化</div><h3>死線當天，同事還在一題一題重打考卷</h3><p class="fl-q">一份要排好幾個小時，時間根本不夠。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
-        <div class="fl-back"><div class="kicker">01・考卷電子化・成果</div><p class="fl-res">每份考卷從人工排版約 3 小時，降到校稿約 3 分鐘。</p><ul class="fl-steps"><li><b>做法</b>死線前做出轉換系統，同事照規格排好就自動轉換。</li><li><b>影響</b>人力改去做校正與答案確認，同事已投入使用。</li></ul><span class="fl-hint">↺ 點我翻回</span></div>
+        <div class="fl-back"><div class="kicker">01・考卷電子化・成果</div><p class="fl-res">每份考卷從人工排版約 3 小時，降到校稿約 3 分鐘。</p><ul class="fl-steps"><li><b>做法</b>死線前做出轉換系統，同事照規格排好就自動轉換。</li><li><b>影響</b>人力改去做校正與答案確認，同事已投入使用。</li></ul><a class="fl-tool" href="#work" data-w="4">看這個工具 →</a><span class="fl-hint">↺ 點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-f tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
       <div class="fl-in">
         <div class="fl-front"><div class="kicker">02・資料品質<span class="tagfit">數據分析</span></div><h3>總分都對，為什麼這份資料不能用？</h3><p class="fl-q">有些分校的各題對錯，和總分兜不起來。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
-        <div class="fl-back"><div class="kicker">02・資料品質・成果</div><p class="fl-res">把不可信的資料從難度、鑑別度計算中排除，考卷難易判斷不再被拉偏。</p><ul class="fl-steps"><li><b>發現</b>部分分校只把分級要用的總分登對，細項沒照實填。</li><li><b>做法</b>問題資料標紅，並統計出哪些分校較常這樣登錄。</li><li><b>現況</b>已用於本季檢測，下季預定沿用。</li></ul><span class="fl-hint">↺ 點我翻回</span></div>
+        <div class="fl-back"><div class="kicker">02・資料品質・成果</div><p class="fl-res">把不可信的資料從難度、鑑別度計算中排除，考卷難易判斷不再被拉偏。</p><ul class="fl-steps"><li><b>發現</b>部分分校只把分級要用的總分登對，細項沒照實填。</li><li><b>做法</b>問題資料標紅，並統計出哪些分校較常這樣登錄。</li><li><b>現況</b>已用於本季檢測，下季預定沿用。</li></ul><a class="fl-tool" href="#work" data-w="3">看這個工具 →</a><span class="fl-hint">↺ 點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-e tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
       <div class="fl-in">
         <div class="fl-front"><div class="kicker">03・異常追查<span class="tagfit">數據分析</span></div><h3>同一題，兩年答對率差這麼多？</h3><p class="fl-q">600 多名學生，這不像正常波動。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
-        <div class="fl-back"><div class="kicker">03・異常追查・成果</div><p class="fl-res">和主管推估出原因：快速擴大招生，學生結構改變。</p><ul class="fl-steps"><li><b>排除</b>先懷疑分校登錯；確認是電腦畫卡後排除。</li><li><b>追查</b>答對率與鑑別度都有明顯落差，轉向檢視學生組成。</li></ul><span class="fl-hint">↺ 點我翻回</span></div>
+        <div class="fl-back"><div class="kicker">03・異常追查・成果</div><p class="fl-res">和主管推估出原因：快速擴大招生，學生結構改變。</p><ul class="fl-steps"><li><b>排除</b>先懷疑分校登錯；確認是電腦畫卡後排除。</li><li><b>追查</b>答對率與鑑別度都有明顯落差，轉向檢視學生組成。</li></ul><a class="fl-tool" href="#work" data-w="3">看這個工具 →</a><span class="fl-hint">↺ 點我翻回</span></div>
       </div>
     </article>
     <article class="card mini flip c-f tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
       <div class="fl-in">
         <div class="fl-front"><div class="kicker">04・流程建議</div><h3>編號要在，但不能被看見</h3><p class="fl-q">每題要有專屬編號，卻不能印出來，也不想讓工讀生看到。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
-        <div class="fl-back"><div class="kicker">04・流程建議・成果</div><p class="fl-res">建議獲採用：一個做法同時解決教用轉學用、免浮水印、藏好編號。</p><ul class="fl-steps"><li><b>做法</b>答案做成統一樣式的文字方塊，轉學用時把樣式設透明；編號寫進替代文字。</li><li><b>好處</b>不用多教兼職工讀生，系統與 AI 仍讀得到編號。</li></ul><span class="fl-hint">↺ 點我翻回</span></div>
+        <div class="fl-back"><div class="kicker">04・流程建議・成果</div><p class="fl-res">建議獲採用：一個做法同時解決教用轉學用、免浮水印、藏好編號。</p><ul class="fl-steps"><li><b>做法</b>答案做成統一樣式的文字方塊，轉學用時把樣式設透明；編號寫進替代文字。</li><li><b>好處</b>不用多教兼職工讀生，系統與 AI 仍讀得到編號。</li></ul><a class="fl-tool" href="#work" data-w="5">看這個工具 →</a><span class="fl-hint">↺ 點我翻回</span></div>
       </div>
     </article>
   </div>
@@ -467,7 +483,7 @@ html,body{overflow-x:clip}
     <article class="card c-b tilt-r" style="margin-top:24px">
       <div class="kicker">一路走來</div>
       <ul class="tl">
-        <li><span class="when">2026/9–2026/11</span><span>寰宇教育・教務編輯（兼職）<br><small>做成多項工具，同事使用</small></span></li>
+        <li><span class="when">2026/9–2026/11</span><span>寰宇教育・教務編輯（兼職）<br><small>做成 4 項工具，同事使用</small></span></li>
         <li><span class="when">2024/6–2026/6</span><span>劉星數學企業社・數學教師<br><small>4–5 班，最大班 30 餘人</small></span></li>
         <li><span class="when">2023/6–2024/6</span><span>藍鵲教育・數學教師<br><small>小班制、競賽數學</small></span></li>
         <li><span class="when">學歷</span><span>國立臺灣師範大學 數學系 畢業</span></li>
@@ -554,7 +570,8 @@ P.forEach((p,i)=>{
 (function(){const el=document.getElementById('picks');if(!el)return;
  const pick=[[4,'人工排版約 3 小時，降到校稿約 3 分鐘。'],[3,'多分校成績匯入就出報表，已用於本季檢測。'],[5,'教師版講義批次轉學生版，答案自動拿掉。']];
  el.innerHTML=pick.map(([i,r])=>`<a href="#work" data-i="${i}"><i>已用於實際工作</i><b>${P[i].t.replace(/（.*）/,'')}</b><span>${r}</span><em>翻到這件作品 →</em></a>`).join('');
- el.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const i=+a.dataset.i;if(getComputedStyle(document.getElementById('rbWrap')).display==='none'){const c=document.querySelectorAll('#projects > *')[i];if(c)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}),400);}else if(window.rbGo)setTimeout(()=>window.rbGo(i),400);});})();
+ el.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();window.goWork(+a.dataset.i);});})();
+window.goWork=i=>{const w=document.getElementById('work');w.scrollIntoView({behavior:'smooth'});setTimeout(()=>{if(getComputedStyle(document.getElementById('rbWrap')).display==='none'){window.mbGo&&window.mbGo(i)}else{window.rbGo&&window.rbGo(i)}},450);};
 // ---- realistic book ----
 (function(){
  const book=document.getElementById('rbook');if(!book)return;
@@ -592,12 +609,34 @@ P.forEach((p,i)=>{
  document.addEventListener('keydown',e=>{const r=book.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||getComputedStyle(book.parentNode).display==='none')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
  render();
  window.rbGo=i=>go(i+2);
+ // ---- mobile single-page book ----
+ const mb=document.getElementById('mbook');if(!mb)return;const mw=document.getElementById('mbWrap');
+ const pages=[];fronts.forEach((f,k)=>{if(f)pages.push(f);if(backs[k])pages.push(backs[k]);});
+ const hand=document.getElementById('rbHand').outerHTML.replace(' id="rbHand"','').replace('ghost bk','ghost');
+ const norm=(x,k)=>{let h=x.startsWith('<div class="face')?x.replace('class="face','class="mpg face'):`<div class="mpg face">${x}</div>`;
+  if(k===0)h=h.replace(/<\/div>$/,hand+'</div>');
+  if(k===2)h=h.replace('一個跨頁，一件作品','兩頁，一件作品').replace('左頁是','第一頁是').replace('右頁是','翻過去是').replace('點右頁往後翻，點左頁往前翻，也可以按鍵盤 ← →。','點右半邊或往左滑翻下一頁，點左半邊或往右滑翻回上一頁。');
+  return h.replace(/<div class="pg">\d+<\/div>/,'');};
+ mb.innerHTML=pages.map(norm).join('');const els=[...mb.children];const M=els.length;let mc=0,mf=0;
+ const mno=document.getElementById('mbNo');
+ const mr=()=>{els.forEach((e,k)=>{e.classList.toggle('gone',k<mc);e.style.zIndex=M-k;});
+  mw.classList.toggle('intoc',mc>=2);
+  mno.textContent=mc===0?'封面':mc===1?'目錄':mc===2?'翻閱方式':mc===M-1?'封底':`第 ${Math.floor((mc-3)/2)+1}／${n} 件・${(mc-3)%2?'做法':'簡介'}`;
+  document.getElementById('mbP').style.visibility=mc===0?'hidden':'visible';document.getElementById('mbN').style.visibility=mc===M-1?'hidden':'visible';};
+ const mgo=t=>{t=Math.max(0,Math.min(M-1,t));if(t===mc)return;if(++mf>=3)mw.classList.add('used');mc=t;mr();els[mc].scrollTop=0;};
+ let sx=0,sy=0,sw=0;
+ mb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+ mb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy)){sw=Date.now();mgo(mc+(dx<0?1:-1));}},{passive:true});
+ mb.addEventListener('click',e=>{if(Date.now()-sw<400)return;if(e.target.closest('a'))return;const li=e.target.closest('[data-go]');if(li){mgo(3+2*(+li.dataset.go-1));return;}
+  if(mc===0){mgo(1);return;}const r=mb.getBoundingClientRect();mgo(e.clientX-r.left<r.width/2?mc-1:mc+1);});
+ document.getElementById('mbP').onclick=()=>mgo(mc-1);document.getElementById('mbN').onclick=()=>mgo(mc+1);document.getElementById('mbToc').onclick=()=>mgo(1);
+ mr();window.mbGo=i=>mgo(3+2*i);
 })();
 
-const LEADS={"想通一個難題的感覺，難以言喻": "從小喜歡數學競賽，喜歡「卡很久、終於想通」的時刻。", "把複雜的東西，拆成聽得懂的步驟": "教數學約三年，習慣先想「對方卡在哪」。", "不會寫程式的同事，也要能自己操作": "操作簡單、結果能核對、不動別人的東西。", "先訂好什麼叫「正確」，再交給工具": "先寫清楚判斷規則，工具照規則跑，結果由我驗證。", "AI 讓停在腦中的改善想法，第一次可以自己做出來": "在教務工作把重複的事做成四項工具，都用在實際工作上。", "答對率怪怪的，我先查清楚再回報": "比對兩年答對率，抓出異常並主動回報主管。", "兩個系統格式衝突，不改系統也能解": "提出不必修改系統的解法，獲系統負責人採用。"};
+const LEADS={"想通一個難題的感覺，難以言喻": "從小喜歡數學競賽，喜歡「卡很久、終於想通」的時刻。", "把複雜的東西，拆成聽得懂的步驟": "教數學約三年，習慣先想「對方卡在哪」。", "不會寫程式的同事，也要能自己操作": "操作簡單、結果能核對、不動別人的東西。", "先訂好什麼叫「正確」，再交給工具": "先寫清楚判斷規則，工具照規則跑，結果由我驗證。", "AI 讓停在腦中的改善想法，第一次可以自己做出來": "在教務工作把重複的事做成四項工具，都用在實際工作上。"};
 (function(){const cs=[...document.querySelectorAll('#stories .flip')];
 function flip(c,v){c.classList.add('anim');requestAnimationFrame(()=>requestAnimationFrame(()=>{const o=c.classList.toggle('on',v);c.setAttribute('aria-pressed',o);clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('anim'),650)}))}
-cs.forEach(c=>{c.onclick=()=>{c.classList.remove('demo');c.classList.add('seen');c._u=1;flip(c)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.onclick()}}});})();
+cs.forEach(c=>{c.onclick=e=>{const t=e&&e.target.closest&&e.target.closest('.fl-tool');if(t){e.preventDefault();e.stopPropagation();window.goWork(+t.dataset.w);return;}c.classList.remove('demo');c.classList.add('seen');c._u=1;flip(c)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.onclick()}}});})();
 document.querySelectorAll('#about .card,#stories .card').forEach(c=>{
   const h=c.querySelector('h3');if(!h||!LEADS[h.textContent])return;
   const more=document.createElement('div');more.className='more';
