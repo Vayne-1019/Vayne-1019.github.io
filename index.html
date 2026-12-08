@@ -263,7 +263,7 @@ details.how li{margin-bottom:4px}
 }
 
 /* realistic book (desktop) */
-section.sec{scroll-margin-top:64px}
+section.sec,#mbWrap{scroll-margin-top:64px}
 .rbook.busy,.rbook.busy *{pointer-events:none!important}
 .rb-wrap{perspective:2400px;display:flex;justify-content:center;padding:26px 0 26px;overflow:hidden}
 .rbook{position:relative;width:min(920px,100%);aspect-ratio:2/1.18;transform-style:preserve-3d;transition:transform .6s}
@@ -572,7 +572,7 @@ P.forEach((p,i)=>{
  const pick=[[4,'人工排版約 3 小時，降到校稿約 3 分鐘。'],[3,'多分校成績匯入就出報表，已用於本季檢測。'],[5,'教師版講義批次轉學生版，答案自動拿掉。']];
  el.innerHTML=pick.map(([i,r])=>`<a href="#work" data-i="${i}"><i>已用於實際工作</i><b>${P[i].t.replace(/（.*）/,'')}</b><span>${r}</span><em>翻到這件作品 →</em></a>`).join('');
  el.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();window.goWork(+a.dataset.i);});})();
-window.goWork=i=>{const w=document.getElementById('work');w.scrollIntoView({behavior:'smooth'});setTimeout(()=>{if(getComputedStyle(document.getElementById('rbWrap')).display==='none'){window.mbGo&&window.mbGo(i)}else{window.rbGo&&window.rbGo(i)}},450);};
+window.goWork=i=>{const mob=getComputedStyle(document.getElementById('rbWrap')).display==='none';const w=document.getElementById(mob?'mbWrap':'work');w.scrollIntoView({behavior:'smooth'});setTimeout(()=>{if(getComputedStyle(document.getElementById('rbWrap')).display==='none'){window.mbGo&&window.mbGo(i)}else{window.rbGo&&window.rbGo(i)}},450);};
 // ---- realistic book ----
 (function(){
  const book=document.getElementById('rbook');if(!book)return;
