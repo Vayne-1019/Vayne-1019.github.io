@@ -119,6 +119,7 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .fl-front,.fl-back{grid-area:1/1;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:box-shadow .2s}
 .flip.anim .fl-front,.flip.anim .fl-back,.flip.on .fl-front,.flip.on .fl-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .fl-back{transform:rotateY(180deg)}
+.flip:not(.on) .fl-back{position:absolute;inset:0;overflow:hidden}.flip.on .fl-front{position:absolute;inset:0;overflow:hidden}
 .flip:not(.on):not(.anim) .fl-back{visibility:hidden}
 .flip.on:not(.anim) .fl-front{visibility:hidden}
 .flip .pin,.flip .tape{z-index:2}
