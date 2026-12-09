@@ -152,7 +152,7 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .rb-toc{top:-14px;right:7%;display:none}.rbook.intoc .rb-toc{display:block}
 .rb-corner{bottom:-14px}.rb-corner.prev{left:6%}.rb-corner.next{right:6%}
 .rbook.closed .rb-corner,.rbook.closed .rb-toc{display:none}
-.picks-sum{margin:18px 0 -4px;font-size:15px;font-weight:600;color:var(--ink-soft,#6b5a48)}
+.picks-sum{margin:28px 0 -4px;font-size:15px;font-weight:600;color:var(--ink-soft,#6b5a48)}
 .ghost b{background:#fff8ec!important;color:#3a2a1f!important;opacity:1}
 .rbook.closed .ghost.bk{color:#fff6e6}
 .rbook .ghost.bk b{color:var(--ink)}
@@ -183,11 +183,13 @@ nav ul a{color:var(--muted);text-decoration:none} nav ul a:hover{color:var(--acc
 .now{background:var(--now-bg);color:var(--now-fg);border:none}
 .now h3{color:var(--now-head)}
 .now ul{margin:8px 0 0;padding-left:20px}
+.now li{margin-bottom:12px}.now li b{font-weight:600}
+.now .sub{display:block;color:var(--now-muted);font-size:.92em;line-height:1.65}
 .now .kicker{color:var(--now-muted)}
 
 /* timeline */
 .tl{list-style:none;padding:0;margin:0}
-.tl li{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .tl li:last-child{border:none}
 .tl .when{color:var(--muted);font-size:14px}
 
@@ -489,26 +491,26 @@ html,body{overflow-x:clip}
       <div class="kicker">數學這條路</div>
       <h3>從解題的人，到帶人解題</h3>
       <ul>
-        <li><b>求學</b><br>國中數理資優班 → 高中科學班<br>參加新竹教育大學數學人才培育計畫<br>WMTC 個人金牌、AIMO 個人銅牌<br>AMC 8／10／12 全球前 1%</li>
+        <li><b>求學</b><span class="sub">國中數理資優班 → 高中科學班</span><span class="sub">參加新竹教育大學數學人才培育計畫</span><span class="sub">WMTC 個人金牌、AIMO 個人銅牌</span><span class="sub">AMC 8／10／12 全球前 1%</span></li>
         <li><b>畢業後轉任教職，把競賽經驗傳給學生</b></li>
-        <li><b>學生重點成績</b><br>1. 小奧全台前三名<br>2. AMC 10 全球前 5%<br>3. 錄取師大數學系特殊選材</li>
-        <li><b>把教學經驗做成「不給答案之書」</b><br>AI 只給提示、不給答案，家教學生實際在用</li>
+        <li><b>學生重點成績</b><span class="sub">小奧全台前三名</span><span class="sub">AMC 10 全球前 5%</span><span class="sub">錄取師大數學系特殊選材</span></li>
+        <li><b>把教學經驗做成「不給答案之書」</b><span class="sub">AI 只給提示、不給答案，家教學生實際在用</span></li>
       </ul>
       <a class="btn" style="margin-top:10px" href="https://pda.104.com.tw/profile/share/jMeHWsae8HFacWCXSDN4JTilq2mxwfoi" target="_blank" rel="noopener">104 履歷 ↗</a>
     </article>
     <article class="card c-b tilt-r" style="margin-top:24px">
       <div class="kicker">一路走來</div>
       <ul class="tl">
-        <li><span class="when">2026/9–2026/11</span><span>寰宇教育・教務編輯（兼職）<br><small>做成 4 項工具，同事使用</small></span></li>
-        <li><span class="when">2024/6–2026/6</span><span>劉星數學企業社・數學教師<br><small>4–5 班，最大班 30 餘人</small></span></li>
-        <li><span class="when">2023/6–2024/6</span><span>藍鵲教育・數學教師<br><small>小班制、競賽數學</small></span></li>
-        <li><span class="when">學歷</span><span>國立臺灣師範大學 數學系 畢業</span></li>
+        <li><span class="when">2026/9–2026/11</span><span>寰宇教育・<span style="white-space:nowrap">教務編輯（兼職）</span><br><small>做成 4 項工具，同事使用</small></span></li>
+        <li><span class="when">2024/6–2026/6</span><span>劉星數學企業社・<span style="white-space:nowrap">數學教師</span><br><small>4–5 班，最大班 30 餘人</small></span></li>
+        <li><span class="when">2023/6–2024/6</span><span>藍鵲教育・<span style="white-space:nowrap">數學教師</span><br><small>小班制、競賽數學</small></span></li>
+        <li><span class="when">學歷</span><span>國立臺灣師範大學 <span style="white-space:nowrap">數學系 畢業</span></span></li>
       </ul>
     </article>
     <article class="card c-g">
       <div class="kicker">常用工具</div>
       <div class="chips" style="margin:8px 0 0">
-        <span class="chip">Excel</span><span class="chip">Word</span><span class="chip">PowerPoint</span><span class="chip">Python</span><span class="chip">SQL／PostgreSQL</span><span class="chip">Google Apps Script</span><span class="chip">n8n</span><span class="chip">Streamlit</span><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">Google Antigravity</span>
+        <span class="chip">Excel</span><span class="chip">Word</span><span class="chip">PowerPoint</span><span class="chip">Python</span><span class="chip">SQL／PostgreSQL</span><span class="chip">Google Apps Script</span><span class="chip">n8n</span><span class="chip">Streamlit</span><span class="chip">Power BI</span><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">Google Antigravity</span>
       </div>
       <div class="kicker" style="margin-top:14px">認證</div>
       <p style="margin:4px 0 0;font-size:15px">HackerRank：<a href="https://www.hackerrank.com/certificates/a6b425b8de96" target="_blank" rel="noopener">SQL (Intermediate)</a>（2026/10）・<a href="https://www.hackerrank.com/certificates/23aeb4781988" target="_blank" rel="noopener">Python (Basic)</a>（2026/10）</p>
