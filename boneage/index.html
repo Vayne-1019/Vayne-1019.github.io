@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會議紀錄日曆平台｜AI BoneAge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="platform/styles.css">
+</head>
+<body>
+
+  <!-- ==================== Top Navigation ==================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <path d="M8 15h.01M12 15h.01M16 15h.01"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>會議紀錄日曆平台</h1>
+        <span>AI 智慧摘要 · 月曆總覽 · 待辦追蹤</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input type="text" id="search-input" class="search-input" placeholder="搜尋會議主題、決議、部門或關鍵字（例：新竹診所、公文）...">
+      <button type="button" id="search-clear" class="search-clear" title="清除搜尋">✕</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="btn-toggle-theme" class="btn btn-icon" title="切換深色 / 淺色主題">🌙</button>
+      <button type="button" id="btn-open-digest" class="btn">📊 本月總覽</button>
+      <button type="button" id="btn-open-settings" class="btn" title="資料備份與還原">💾 資料備份</button>
+      <button type="button" id="btn-open-upload" class="btn btn-primary">＋ 批次上傳會議紀錄</button>
+    </div>
+  </header>
+
+  <!-- ==================== Main Workspace ==================== -->
+  <main class="main-wrap">
+
+    <!-- Toolbar: View Switcher + Month Navigation -->
+    <section class="toolbar-row">
+      <div class="view-tabs" role="tablist">
+        <button type="button" class="view-tab active" data-view="calendar">日曆視圖</button>
+        <button type="button" class="view-tab" data-view="list">時間軸列表 <span id="tab-list-count" class="badge-count">0</span></button>
+        <button type="button" class="view-tab" data-view="todos">待辦追蹤 <span id="tab-todo-count" class="badge-count">0</span></button>
+      </div>
+
+      <div class="month-nav">
+        <button type="button" id="btn-prev-month" class="btn btn-icon" title="上個月">‹</button>
+        <div id="month-label" class="month-label">2026 年 12 月</div>
+        <button type="button" id="btn-next-month" class="btn btn-icon" title="下個月">›</button>
+        <button type="button" id="btn-today" class="btn btn-sm">今天</button>
+      </div>
+    </section>
+
+    <!-- Monthly KPI Strip -->
+    <section class="kpi-strip">
+      <div id="kpi-card-digest" class="kpi-card clickable" title="點擊查看本月完整工作總結">
+        <div>
+          <div class="kpi-label">本月會議紀錄</div>
+          <div id="kpi-month-meetings" class="kpi-value">0</div>
+          <div id="kpi-month-meetings-sub" class="kpi-sub">全平台累計 0 場</div>
+        </div>
+        <div class="kpi-icon blue" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div id="kpi-card-todos" class="kpi-card clickable" title="點擊切換到待辦追蹤看板">
+        <div>
+          <div class="kpi-label">本月未完成待辦</div>
+          <div id="kpi-open-todos" class="kpi-value">0</div>
+          <div id="kpi-open-todos-sub" class="kpi-sub">點擊檢視進度</div>
+        </div>
+        <div class="kpi-icon amber" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">本月待辦完成率</div>
+          <div id="kpi-done-rate" class="kpi-value">0%</div>
+          <div id="kpi-done-rate-sub" class="kpi-sub">已完成 0 / 0 項</div>
+        </div>
+        <div class="kpi-icon green" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">本月涵蓋主題 / 部門</div>
+          <div id="kpi-topics" class="kpi-value">0</div>
+          <div id="kpi-topics-sub" class="kpi-sub">—</div>
+        </div>
+        <div class="kpi-icon indigo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tag Filter Bar -->
+    <section id="tag-filter-bar" class="filter-bar"></section>
+
+    <!-- View 1: Monthly Calendar -->
+    <section id="view-calendar" class="calendar-shell">
+      <div class="calendar-weekdays">
+        <div class="weekday-cell weekend">日</div>
+        <div class="weekday-cell">一</div>
+        <div class="weekday-cell">二</div>
+        <div class="weekday-cell">三</div>
+        <div class="weekday-cell">四</div>
+        <div class="weekday-cell">五</div>
+        <div class="weekday-cell weekend">六</div>
+      </div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+
+    <!-- View 2: List / Timeline -->
+    <section id="view-list" class="hidden">
+      <div id="list-container" class="list-container"></div>
+    </section>
+
+    <!-- View 3: Action Items Tracker -->
+    <section id="view-todos" class="todo-shell hidden">
+      <div class="todo-toolbar">
+        <div>
+          <h2 style="margin:0; font-size:17px;">跨會議待辦事項追蹤</h2>
+          <p style="margin:4px 0 0; font-size:12.5px; color:var(--text-secondary);">系統自動從各場會議 HTML 表格萃取待辦與負責人，勾選即自動儲存狀態。</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="tag-chip todo-filter-btn active" data-filter="ALL">全部</button>
+          <button type="button" class="tag-chip todo-filter-btn" data-filter="OPEN">進行中 / 待執行</button>
+          <button type="button" class="tag-chip todo-filter-btn" data-filter="DONE">已完成</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="todo-table">
+          <thead>
+            <tr>
+              <th style="text-align:center;">完成</th>
+              <th>待辦事項</th>
+              <th>負責人</th>
+              <th>預計完成日期</th>
+              <th>狀態</th>
+              <th>來源會議</th>
+            </tr>
+          </thead>
+          <tbody id="todo-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Modal 1: Meeting Detail Viewer ==================== -->
+  <div id="detail-modal" class="modal-backdrop">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="detail-modal-title" class="modal-title">會議詳情</h2>
+          <div id="detail-modal-date" style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;"></div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" id="btn-detail-print" class="btn btn-sm">🖨️ 列印 / 存PDF</button>
+          <button type="button" id="btn-detail-download" class="btn btn-sm">⬇️ 下載 HTML</button>
+          <button type="button" id="btn-detail-delete" class="btn btn-danger btn-sm">🗑️ 刪除</button>
+          <button type="button" id="btn-close-detail" class="btn btn-ghost btn-icon" title="關閉">✕</button>
+        </div>
+      </div>
+
+      <div class="detail-layout">
+        <!-- Left: AI Summary, Editable Title/Date & Action Items -->
+        <aside class="detail-sidebar">
+          <div>
+            <div class="detail-section-title">日曆顯示設定</div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label for="detail-edit-title" style="font-size:12px;">AI 摘要標題（顯示於日曆格子）</label>
+              <input type="text" id="detail-edit-title" class="form-control">
+            </div>
+            <div style="display:flex; gap:8px; align-items:flex-end;">
+              <div style="flex:1;">
+                <label for="detail-edit-date" style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">會議日期</label>
+                <input type="date" id="detail-edit-date" class="form-control">
+              </div>
+              <button type="button" id="btn-save-detail-meta" class="btn btn-primary btn-sm" style="height:36px;">儲存修改</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="detail-section-title">標籤分類</div>
+            <div id="detail-tags" class="tag-list"></div>
+          </div>
+
+          <div>
+            <div class="detail-section-title">
+              <span>🤖 智慧重點摘要</span>
+            </div>
+            <div class="ai-summary-box">
+              <ul id="detail-summary-list"></ul>
+            </div>
+          </div>
+
+          <div>
+            <div class="detail-section-title">✅ 本次待辦清單</div>
+            <div id="detail-todo-list" class="detail-todo-list"></div>
+          </div>
+
+          <div id="detail-pending-section" class="hidden">
+            <div class="detail-section-title" style="color:var(--warning);">⚠️ 待確認事項</div>
+            <div id="detail-pending-text" class="detail-pending-box"></div>
+          </div>
+        </aside>
+
+        <!-- Right: Sandboxed Original HTML Viewer -->
+        <div class="detail-iframe-wrap">
+          <div class="detail-iframe-bar">
+            <span id="detail-file-label">原始 HTML 預覽</span>
+            <button type="button" id="btn-iframe-dark-toggle" class="btn btn-sm">🌙 深色閱讀：開</button>
+          </div>
+          <iframe id="detail-iframe" class="detail-iframe" sandbox="allow-same-origin allow-modals allow-popups"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 2: Batch Upload Window ==================== -->
+  <div id="upload-modal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">📤 批次上傳會議紀錄</h2>
+          <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">一次拖曳多個 .html / .txt 檔案，自動解析日期與 AI 摘要標題</div>
+        </div>
+        <button type="button" id="btn-close-upload" class="btn btn-ghost btn-icon">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="upload-tabs">
+          <button type="button" id="upload-tab-files" class="btn btn-sm btn-primary">📁 批次上傳檔案 / 資料夾</button>
+          <button type="button" id="upload-tab-paste" class="btn btn-sm">📝 直接貼上 HTML 或文字</button>
+        </div>
+
+        <!-- Tab A: Multi-file / Folder Upload -->
+        <div id="upload-panel-files">
+          <div id="upload-dropzone" class="upload-dropzone">
+            <div class="upload-dropzone-icon">📂</div>
+            <h3>將會議紀錄檔案拖曳到這裡，或點擊選擇</h3>
+            <p>支援一次多選 <strong>.html、.htm、.txt</strong>（如 <code>1214會議記錄.txt</code>），自動從檔名偵測日期並生成 AI 摘要標題</p>
+            <div class="upload-btn-group">
+              <button type="button" id="btn-pick-files" class="btn btn-primary btn-sm">選擇多個檔案</button>
+              <button type="button" id="btn-pick-folder" class="btn btn-sm">匯入整個資料夾</button>
+            </div>
+            <input type="file" id="file-input-multi" multiple accept=".html,.htm,.txt" class="hidden">
+            <input type="file" id="file-input-folder" webkitdirectory directory multiple class="hidden">
+          </div>
+
+          <!-- Staging Preview Table -->
+          <div id="staging-wrap" class="staging-wrap hidden">
+            <div class="staging-header">
+              <strong style="font-size:13.5px;">待匯入清單（已自動解析日期與摘要標題，可直接微調）</strong>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="staging-table">
+                <thead>
+                  <tr>
+                    <th>檔案名稱</th>
+                    <th>會議日期</th>
+                    <th>AI 摘要標題（將顯示在日曆上）</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="staging-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab B: Quick Paste -->
+        <div id="upload-panel-paste" class="hidden">
+          <div style="display:grid; grid-template-columns: 180px 1fr; gap:12px;">
+            <div class="form-group">
+              <label for="paste-date">會議日期</label>
+              <input type="date" id="paste-date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="paste-title">日曆摘要標題（留空則由 AI 自動生成）</label>
+              <input type="text" id="paste-title" class="form-control" placeholder="例如：新竹診所進度檢討會議">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="paste-content">貼上 HTML 程式碼或會議紀錄純文字</label>
+            <textarea id="paste-content" class="form-control" rows="10" placeholder="直接貼上 <!DOCTYPE html>... 或一般文字會議筆記"></textarea>
+          </div>
+          <button type="button" id="btn-submit-paste" class="btn btn-primary">＋ 新增這筆會議紀錄</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-size:12px; color:var(--text-secondary);">資料儲存在您的本機瀏覽器，不會外洩至外部伺服器。</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btn-cancel-upload" class="btn">取消</button>
+          <button type="button" id="btn-confirm-upload" class="btn btn-primary" disabled>確認匯入</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 3: Monthly Digest ==================== -->
+  <div id="digest-modal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="digest-modal-title" class="modal-title">📊 本月工作總覽</h2>
+        <button type="button" id="btn-close-digest" class="btn btn-ghost btn-icon">✕</button>
+      </div>
+      <div id="digest-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <span style="font-size:12px; color:var(--text-secondary);">可一鍵複製成 Markdown，直接貼給主管或團隊週報。</span>
+        <button type="button" id="btn-copy-digest" class="btn btn-primary">📋 複製本月摘要 (Markdown)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 4: Data Backup & Restore ==================== -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title">💾 資料備份與還原</h2>
+        <button type="button" id="btn-close-settings" class="btn btn-ghost btn-icon">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>本機資料備份與還原（換電腦或分享給同事用）</label>
+          <div class="form-hint" style="margin-top:0; margin-bottom:12px;">
+            本平台採用 <strong>100% 離線本地解析引擎</strong>，完全不串接外部 API、不消耗任何 Token，所有會議紀錄皆安全保存於您的瀏覽器本機空間。
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button type="button" id="btn-export-json" class="btn btn-primary btn-sm">💾 匯出備份 (JSON)</button>
+            <button type="button" id="btn-import-json" class="btn btn-sm">📂 匯入還原 (JSON)</button>
+            <button type="button" id="btn-reset-demo" class="btn btn-danger btn-sm">🔄 重設預設資料</button>
+          </div>
+          <input type="file" id="input-import-json" accept=".json" class="hidden">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Scripts -->
+  <script src="platform/initial-data.js"></script>
+  <script src="platform/parser.js"></script>
+  <script src="platform/app.js"></script>
+</body>
+</html>
