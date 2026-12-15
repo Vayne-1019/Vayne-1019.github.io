@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>客戶指引 Visitor Guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F6F9;color:#1F2933;font-family:"Noto Sans TC","Microsoft JhengHei","Hiragino Sans","Meiryo",sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.top h1{font-size:20px;margin:0;color:#0F4C81}
+.top p{margin:2px 0 0;color:#52606D;font-size:14px}
+.lang{display:flex;border:1px solid #0F4C81;border-radius:8px;overflow:hidden;flex-shrink:0}
+.lang button{font:inherit;font-size:13px;border:0;background:#fff;color:#0F4C81;padding:6px 10px;cursor:pointer}
+.lang button.on{background:#0F4C81;color:#fff}
+.hero{background:#0F4C81;color:#fff;border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hero b{font-size:18px}
+.hero small{display:block;opacity:.85;font-size:13px}
+.hero a{background:#fff;color:#0F4C81;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;white-space:nowrap}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.who span{font-size:13px;color:#52606D;align-self:center}
+.who button{font:inherit;font-size:13px;border:1px solid #D0D7DE;background:#fff;border-radius:20px;padding:5px 12px;cursor:pointer}
+.who button.on{border-color:#0F4C81;background:#E6EEF6;color:#0F4C81;font-weight:700}
+.search{width:100%;font:inherit;padding:10px 14px;border:1px solid #D0D7DE;border-radius:10px;margin-bottom:12px;background:#fff}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.cats button{font:inherit;background:#fff;border:1px solid #D0D7DE;border-radius:12px;padding:10px 6px;cursor:pointer;text-align:center}
+.cats button b{display:block;font-size:15px}
+.cats button small{display:block;font-size:12px;color:#52606D}
+.cats button.on{border:2px solid #0F4C81;background:#E6EEF6}
+.cats button.on b{color:#0F4C81}
+.main{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.panel{background:#fff;border-radius:12px;padding:14px}
+.map{width:100%;height:460px;border:0;border-radius:10px;display:block}
+.mapbox{position:sticky;top:12px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.subs button{font:inherit;font-size:13px;border:0;background:#F0F4F8;color:#334E68;border-radius:16px;padding:5px 12px;cursor:pointer}
+.subs button.on{background:#0F4C81;color:#fff}
+h2{font-size:15px;margin:0 0 10px;padding-left:8px;border-left:4px solid #0F4C81;color:#0F4C81}
+.card{border:1px solid #E4E7EB;border-radius:10px;margin-bottom:8px}
+.card .hd{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;cursor:pointer}
+.num{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#0F4C81;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.num.i{background:#9AA5B1}
+.card .t{font-weight:700}
+.card .s{font-size:13px;color:#52606D}
+.card .bd{display:none;padding:0 12px 12px 46px;font-size:14px}
+.card.open .bd{display:block}
+.card.sel{border-color:#0F4C81}
+.bd ul{margin:0;padding-left:18px}
+.bd a{display:inline-block;margin-top:6px;color:#0F4C81;font-weight:700;text-decoration:none}
+.cat-tag{font-size:11px;color:#0F4C81;background:#E6EEF6;border-radius:4px;padding:0 5px;margin-left:6px;font-weight:400}
+.empty{color:#52606D;font-size:14px}
+.foot{font-size:12px;color:#7B8794;margin-top:14px}
+@media (max-width:820px){
+ .cats{grid-template-columns:repeat(3,1fr)}
+ .main{grid-template-columns:1fr}
+ .mapbox{position:static}
+ .map{height:260px}
+ .top h1{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div><h1 id="h1"></h1><p id="addr"></p></div>
+  <div class="lang" id="lang"><button data-l="zh">中文</button><button data-l="en">EN</button><button data-l="ja">日本語</button></div>
+ </div>
+ <div class="hero"><div><b id="here"></b><small id="hereSub"></small></div><a id="gm" target="_blank" rel="noopener"></a></div>
+ <div class="who" id="who"></div>
+ <input class="search" id="q" type="search">
+ <div class="cats" id="cats"></div>
+ <div class="main">
+  <div class="panel" id="list"></div>
+  <div class="mapbox"><iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="map"></iframe></div>
+ </div>
+ <p class="foot" id="foot"></p>
+</div>
+<script>
+var HOME="台北國際貿易大樓 基隆路一段333號";
+var UI={
+ zh:{h1:"客戶指引",addr:"台北世貿中心（國際貿易大樓）／基隆路一段 333 號・17 樓 1712 號",here:"★ 我們的位置　國際貿易大樓 17 樓 1712 號",hereSub:"捷運台北101／世貿站 1 號出口，步行約 3–4 分鐘",gm:"在 Google 地圖開啟 ↗",ph:"搜尋：停車、哺乳室、查記、電梯…",who:"我是：",map:"在 Google 地圖開啟 ↗",none:"找不到符合的項目",res:"搜尋結果",forYou:"給你的重點",
+  foot:"資料查證：2026-12-14。費率、營業時間以現場與官方公告為準。",
+  aud:{tw:"外地台灣客戶",us:"美國客戶",jp:"日本客戶"},
+  cats:{arrive:["抵達","捷運・機場・計程車"],eat:["吃飯","平價・聚餐"],coffee:["咖啡","等候・工作"],park:["停車","汽車・機車"],service:["服務","付款・網路・寄物"],sos:["緊急","醫療・報警"]},
+  subs:{mrt:"捷運",far:"機場・高鐵・回程",taxi:"計程車・接送",bus:"公車",near:"最近",cheap:"吳興街平價",biz:"商務聚餐",buffet:"吃到飽",cafe:"咖啡",car:"汽車",moto:"機車",money:"付款・換匯",net:"網路・電力",fac:"設施・寄物",stay:"住宿",med:"醫療・藥局",call:"緊急電話"}},
+ en:{h1:"Visitor Guide",addr:"Taipei World Trade Center (International Trade Building) / No. 333, Sec. 1, Keelung Rd. · 17F, Room 1712",here:"★ Our office　17F-1712, International Trade Building",hereSub:"MRT Taipei 101/World Trade Center Station, Exit 1 — about 3–4 min walk",gm:"Open in Google Maps ↗",ph:"Search: parking, nursing room, Uber, elevator…",who:"I am a:",map:"Open in Google Maps ↗",none:"No matching items",res:"Search results",forYou:"Key info for you",
+  foot:"Verified 2026-12-14. Prices and hours may change — please check on site or with the operator.",
+  aud:{tw:"Domestic visitor",us:"Visitor from the US",jp:"Visitor from Japan"},
+  cats:{arrive:["Getting here","MRT · Airport · Taxi"],eat:["Food","Quick · Business"],coffee:["Coffee","Wait · Work"],park:["Parking","Car · Scooter"],service:["Services","Pay · SIM · Luggage"],sos:["Emergency","Medical · Police"]},
+  subs:{mrt:"MRT",far:"Airport · HSR · Return",taxi:"Taxi · Pickup",bus:"Bus",near:"Closest",cheap:"Budget (Wuxing St.)",biz:"Business dining",buffet:"Buffet",cafe:"Cafés",car:"Car",moto:"Scooter",money:"Payment · Exchange",net:"SIM · Power",fac:"Facilities · Luggage",stay:"Hotels",med:"Medical · Pharmacy",call:"Emergency numbers"}},
+ ja:{h1:"ご来訪ガイド",addr:"台北世界貿易センター（国際貿易ビル）／基隆路一段333号・17階1712号室",here:"★ 当社所在地　国際貿易ビル 17階 1712号室",hereSub:"MRT「台北101／世貿」駅 1番出口から徒歩約3〜4分",gm:"Google マップで開く ↗",ph:"検索：駐車場、授乳室、Uber、エレベーター…",who:"お客様：",map:"Google マップで開く ↗",none:"該当する項目がありません",res:"検索結果",forYou:"おすすめ情報",
+  foot:"2026-12-14 時点の情報です。料金・営業時間は現地・公式発表をご確認ください。",
+  aud:{tw:"台湾国内のお客様",us:"米国のお客様",jp:"日本のお客様"},
+  cats:{arrive:["アクセス","MRT・空港・タクシー"],eat:["食事","手軽・会食"],coffee:["カフェ","待ち合わせ・作業"],park:["駐車場","車・バイク"],service:["サービス","支払い・SIM・荷物"],sos:["緊急","医療・警察"]},
+  subs:{mrt:"MRT",far:"空港・新幹線・帰路",taxi:"タクシー・送迎",bus:"バス",near:"すぐ近く",cheap:"呉興街の手軽な店",biz:"ビジネス会食",buffet:"ビュッフェ",cafe:"カフェ",car:"車",moto:"バイク",money:"支払い・両替",net:"SIM・電源",fac:"施設・荷物",stay:"ホテル",med:"医療・薬局",call:"緊急電話"}}
+};
+var CATS={arrive:["mrt","far","taxi","bus"],eat:["near","cheap","biz","buffet"],coffee:["cafe"],park:["car","moto"],service:["money","net","fac","stay"],sos:["med","call"]};
+/* [sub, audiences, map query or "", zh[t,s,detail[]], en[...], ja[...]] */
+var D=[
+["mrt","tw us jp","捷運台北101/世貿站 1號出口",
+ ["台北101／世貿站 1 號出口","紅線・步行約 3–4 分鐘，最近",["信義路五段北側出口，沿基隆路走到國際貿易大樓。"]],
+ ["Taipei 101/World Trade Center Stn, Exit 1","Red Line · 3–4 min walk, closest",["North side of Xinyi Rd. Sec. 5; walk along Keelung Rd. to the International Trade Building."]],
+ ["台北101／世貿駅 1番出口","レッドライン・徒歩約3〜4分、最寄り",["信義路五段の北側出口。基隆路沿いに国際貿易ビルへ。"]]],
+["mrt","tw us jp","捷運台北101/世貿站 5號出口",
+ ["5 號出口（有電梯）","推車、輪椅、大行李走這裡・約 5 分鐘",["站內另有哺集乳室（近出口 4、5）與置物櫃（出口 2、4 通道）。"]],
+ ["Exit 5 (elevator)","For strollers, wheelchairs, big luggage · ~5 min",["Station also has a nursing room (near Exits 4/5) and coin lockers (Exits 2/4 passage)."]],
+ ["5番出口（エレベーターあり）","ベビーカー・車椅子・大きな荷物向け・約5分",["駅構内に授乳室（4・5番出口付近）、コインロッカー（2・4番出口通路）あり。"]]],
+["mrt","tw","捷運市政府站 2號出口",
+ ["市政府站 2 號出口","藍線・步行約 15–20 分鐘",["板南線來的備案；也可在台北車站轉紅線。"]],
+ ["City Hall Stn, Exit 2","Blue Line · 15–20 min walk",["Alternative from the Blue Line; or transfer to the Red Line at Taipei Main Station."]],
+ ["市政府駅 2番出口","ブルーライン・徒歩約15〜20分",["ブルーラインからの代替ルート。台北駅でレッドラインに乗り換えも可。"]]],
+["far","us jp","桃園國際機場",
+ ["桃園機場 → 機場捷運","直達車到台北車站轉紅線・約 1 小時，NT$160 起",["A1 台北車站轉紅線往象山，台北101／世貿站下車。","或計程車約 50 分鐘，NT$1,200–1,900。","或大有巴士 1960 往市府轉運站，NT$160–200，班次較少。"]],
+ ["Taoyuan Airport → Airport MRT","Express to Taipei Main, then Red Line · ~1 hr, from NT$160",["At A1 Taipei Main Station take the Red Line toward Xiangshan; get off at Taipei 101/World Trade Center.","Taxi: ~50 min, NT$1,200–1,900.","Bus 1960 to Taipei City Hall Bus Station: NT$160–200, less frequent."]],
+ ["桃園空港 → 空港MRT","直通車で台北駅、レッドラインへ・約1時間、NT$160〜",["A1台北駅でレッドライン（象山方面）に乗り換え、「台北101／世貿」駅下車。","タクシー：約50分、NT$1,200〜1,900。","バス1960（市府転運站行き）：NT$160〜200、本数少なめ。"]]],
+["far","us jp","台北松山機場",
+ ["松山機場","文湖線轉紅線；計程車約 15 分鐘",["文湖線到大安站轉紅線。計程車約 NT$150–200。"]],
+ ["Songshan Airport","Brown Line → Red Line; taxi ~15 min",["Brown Line to Daan, transfer to the Red Line. Taxi about NT$150–200."]],
+ ["松山空港","ブラウンライン→レッドライン、タクシー約15分",["ブラウンラインで大安駅、レッドラインに乗り換え。タクシー約NT$150〜200。"]]],
+["far","tw","台北車站",
+ ["高鐵・台鐵 台北站","轉紅線直達台北101／世貿站，約 15 分鐘",["台北車站內轉捷運紅線（往象山），不用出站換車。"]],
+ ["HSR / TRA Taipei Station","Red Line direct to Taipei 101/WTC, ~15 min",["Transfer to the MRT Red Line (toward Xiangshan) inside Taipei Main Station."]],
+ ["台湾高速鉄道・台鉄 台北駅","レッドラインで直通、約15分",["台北駅構内でMRTレッドライン（象山方面）に乗り換え。"]]],
+["far","tw","市府轉運站",
+ ["國道客運","市府轉運站下車，轉捷運或計程車",["多數往返中南部的客運停靠市府轉運站（捷運市政府站旁）。"]],
+ ["Intercity bus","Taipei City Hall Bus Station, then MRT or taxi",["Many long-distance buses stop here, next to MRT City Hall Station."]],
+ ["長距離バス","市府転運站で下車、MRTかタクシーへ",["多くの長距離バスが市府転運站（MRT市政府駅隣）に発着。"]]],
+["taxi","tw us jp","國際貿易大樓 莊敬路入口",
+ ["計程車招呼站","國際貿易大樓南面莊敬路入口，有遮雨",["上下車、接送都約在這裡，避開路口與公車站牌。"]],
+ ["Taxi stand","South side of the building, Zhuangjing Rd. entrance, covered",["Best spot for pickup and drop-off; avoid stopping at intersections or bus stops."]],
+ ["タクシー乗り場","ビル南側・荘敬路入口、屋根あり",["送迎もここが便利。交差点・バス停での停車は避けてください。"]]],
+["taxi","us jp","",
+ ["叫車 App","Uber、55688（台灣大車隊）可用",["計程車多可刷卡或電子支付，上車前可先確認。"]],
+ ["Ride apps","Uber and 55688 (Taiwan Taxi) work here",["Many taxis take cards or mobile pay — ask before the ride."]],
+ ["配車アプリ","Uber・55688（台湾大車隊）が使えます",["カード・電子決済対応のタクシーも多い。乗車前に確認を。"]]],
+["bus","tw","世貿中心 公車站",
+ ["世貿中心（基隆路）站","20、284、292、611、935、950、1032、9009、基隆路幹線",["莊敬路站：22、33。捷運台北101／世貿站另有信義幹線、藍 5 等。"]],
+ ["World Trade Center (Keelung Rd.) stop","20, 284, 292, 611, 935, 950, 1032, 9009, Keelung Rd. Trunk",["Zhuangjing stop: 22, 33. More routes at the MRT station stops."]],
+ ["世貿中心（基隆路）バス停","20、284、292、611、935、950、1032、9009 など",["荘敬路のバス停：22、33。MRT駅前にも多数路線あり。"]]],
+["near","tw us jp","台北101 B1美食街",
+ ["台北101 B1 美食街","步行約 5 分・多數 NT$200–400",["較平價：養心茶樓 mini（蔬食）、阿達師五星麵舖、Pepper Lunch、VEGE CREEK、開丼。"]],
+ ["Taipei 101 Food Court (B1)","~5 min walk · mostly NT$200–400",["Budget picks: Yang Shin mini (vegetarian), Pepper Lunch, VEGE CREEK (vegan), Kaidon."]],
+ ["台北101 地下1階フードコート","徒歩約5分・主にNT$200〜400",["手頃な店：養心茶樓 mini（ベジ）、Pepper Lunch、VEGE CREEK（ヴィーガン）、開丼。"]]],
+["near","tw us jp","世貿一館",
+ ["世貿一館 2 樓 美饌廣場・7-ELEVEN","餐盒與茶點，NT$100–250",["7-ELEVEN 在世貿一館 1 樓、2 樓：輕食、飲料、ATM、交通卡加值。"]],
+ ["TWTC Hall 1 food court · 7-ELEVEN","Meal boxes and snacks, NT$100–250",["7-ELEVEN on 1F and 2F of Hall 1: snacks, drinks, ATM, transit card top-up."]],
+ ["世貿1館 2階フードコート・セブン-イレブン","弁当・軽食 NT$100〜250",["セブン-イレブンは1館1階・2階：軽食、ATM、交通カードのチャージ。"]]],
+["cheap","tw","查記麵館 吳興街37號",["查記麵館","麵食・約 NT$140",["吳興街 37 號"]],["Cha Ji Noodles","Noodles · ~NT$140",["No. 37, Wuxing St."]],["查記麵館","麺・約NT$140",["呉興街37号"]]],
+["cheap","tw","富春雞肉 吳興街99巷1號",["富春雞肉","雞肉飯・約 NT$160",["吳興街 99 巷 1 號"]],["Fuchun Chicken Rice","Chicken rice · ~NT$160",["No. 1, Ln. 99, Wuxing St."]],["富春雞肉","鶏肉飯・約NT$160",["呉興街99巷1号"]]],
+["cheap","tw","出外人平價美味便當店 吳興街100號",["出外人便當","便當・約 NT$120",["吳興街 100 號"]],["Chu Wai Ren Bento","Lunch box · ~NT$120",["No. 100, Wuxing St."]],["出外人 弁当","弁当・約NT$120",["呉興街100号"]]],
+["cheap","tw","penne義大利麵專賣店 吳興街23號",["penne 義大利麵","義式・約 NT$175",["吳興街 23 號"]],["penne Pasta","Pasta · ~NT$175",["No. 23, Wuxing St."]],["penne パスタ","パスタ・約NT$175",["呉興街23号"]]],
+["cheap","tw","穀富庄世貿店 吳興街27號",["穀富庄 世貿店","健康餐盒・約 NT$179",["吳興街 27 號，飲控友善"]],["Gu Fu Zhuang","Healthy meal box · ~NT$179",["No. 27, Wuxing St."]],["穀富庄","ヘルシー弁当・約NT$179",["呉興街27号"]]],
+["cheap","tw","七飯健康餐盒世貿店 吳興街156巷7弄2號",["七飯 SEVEN RICE","健康餐盒・僅外帶・約 NT$180",["吳興街 156 巷 7 弄 2 號"]],["SEVEN RICE","Healthy box · takeout only · ~NT$180",["No. 2, Aly. 7, Ln. 156, Wuxing St."]],["七飯 SEVEN RICE","ヘルシー弁当・持ち帰りのみ・約NT$180",["呉興街156巷7弄2号"]]],
+["cheap","tw us","Fancy Poké 莊敬路341巷4弄4號",["Fancy Poké","生魚飯・NT$155 起・週日休",["莊敬路 341 巷 4 弄 4 號"]],["Fancy Poké","Poke bowls · from NT$155 · closed Sun",["No. 4, Aly. 4, Ln. 341, Zhuangjing Rd."]],["Fancy Poké","ポケ丼・NT$155〜・日曜休",["荘敬路341巷4弄4号"]]],
+["biz","us jp","君悅酒店 台北",
+ ["君悅酒店（Grand Hyatt）","雲錦（中式）、寶艾（西式）、翠庭",["步行數分鐘。包廂與低消請訂位時確認。"]],
+ ["Grand Hyatt Taipei","Chinese, Western and Cantonese restaurants",["A few minutes' walk. Book ahead; ask about private-room minimums."]],
+ ["グランドハイアット台北","中華・洋食・広東料理",["徒歩数分。個室の最低料金は予約時に確認を。"]]],
+["biz","tw us jp","台北101",
+ ["台北101 內餐廳","捌伍添第（中式）、隨意鳥地方（景觀）",["正式、可訂位，適合談生意。"]],
+ ["Restaurants in Taipei 101","Formal Chinese and view dining",["Formal, bookable — good for business meals."]],
+ ["台北101 内レストラン","中華・展望レストラン",["フォーマル、予約可。商談向け。"]]],
+["buffet","tw us jp","旭集 和食集錦 信義店",
+ ["旭集（信義）／饗饗（微風信義 46F）","午 NT$1,490／晚 NT$1,790（+10%）",["熱門時段常滿，請提前訂位。高空景觀：饗 A Joy（101 86F）NT$3,280 起。"]],
+ ["Sunrise / INPARADISE (Breeze Xinyi 46F)","Lunch NT$1,490 / Dinner NT$1,790 (+10%)",["Often full — book ahead. Sky view: A Joy (Taipei 101 86F) from NT$3,280."]],
+ ["旭集／饗饗（微風信義46階）","ランチ NT$1,490／ディナー NT$1,790（+10%）",["混雑するため要予約。高層：饗 A Joy（101 86階）NT$3,280〜。"]]],
+["cafe","tw us jp","星巴克 世貿一館門市",
+ ["星巴克 世貿一館","世貿一館 1 樓・等候、短暫會面",["提早到也可在 101 商場休息。"]],
+ ["Starbucks TWTC Hall 1","Hall 1, 1F · waiting, short meetings",["Arrived early? Taipei 101 mall is also nearby."]],
+ ["スターバックス 世貿1館","1館1階・待ち合わせに",["早めに着いたら台北101のモールも近くて便利。"]]],
+["car","tw","府前廣場地下停車場 松壽路1號",
+ ["府前廣場地下停車場（最划算）","白天 NT$30／時、夜間 NT$10／時・24 小時",["1,998 格，充電車位 40 格。展覽期間車位緊張，建議搭捷運。"]],
+ ["Fuqian Plaza Underground Parking","NT$30/hr daytime, NT$10/hr night · 24 h",["1,998 spaces, 40 EV chargers. Busy during exhibitions."]],
+ ["府前広場地下駐車場（最安）","日中NT$30／時、夜間NT$10／時・24時間",["1,998台、EV充電40台。展示会期間は混雑。"]]],
+["car","tw","世貿一館 地下停車場",
+ ["世貿一館地下停車場","NT$70／時（展期 NT$100）",["335 格，充電 7 格，信義路五段 5 號 B1。"]],
+ ["TWTC Hall 1 Parking","NT$70/hr (NT$100 during exhibitions)",["335 spaces, 7 EV chargers."]],
+ ["世貿1館 地下駐車場","NT$70／時（展示会中NT$100）",["335台、EV充電7台。"]]],
+["car","tw","國際貿易大樓 停車場",
+ ["國際貿易大樓 B3","NT$150／時・最近",["56 格，6–24 時。"]],
+ ["International Trade Building B3","NT$150/hr · closest",["56 spaces, 6:00–24:00."]],
+ ["国際貿易ビル B3","NT$150／時・最寄り",["56台、6〜24時。"]]],
+["moto","tw","府前廣場地下停車場 松壽路1號",
+ ["機車：府前廣場（最便宜）","NT$10／時，當日上限 NT$20",["電動機車免費，離場前持行照到管理室銷單。"]],
+ ["Scooter: Fuqian Plaza (cheapest)","NT$10/hr, NT$20 daily cap",["E-scooters free — show registration at the office before leaving."]],
+ ["バイク：府前広場（最安）","NT$10／時、1日上限NT$20",["電動バイク無料（出庫前に管理室で手続き）。"]]],
+["moto","tw","台北101停車場",
+ ["機車：台北101 B2（最近）","NT$20／時・06:00 起",["入口在信義路／市府路口。世貿一館、國貿大樓、會議中心沒有機車位。"]],
+ ["Scooter: Taipei 101 B2 (closest)","NT$20/hr · from 06:00",["No scooter parking at TWTC Hall 1, this building or TICC."]],
+ ["バイク：台北101 B2（最寄り）","NT$20／時・6時〜",["世貿1館・当ビル・会議センターにバイク駐車場なし。"]]],
+["money","us jp","",
+ ["付款","信用卡普及；小店多收現金",["悠遊卡可搭捷運、公車，也能在便利商店付款與加值。Apple Pay 多數連鎖店可用。"]],
+ ["Payment","Cards widely accepted; small shops prefer cash",["EasyCard works on MRT/buses and at convenience stores (top up there). Apple Pay at most chains."]],
+ ["お支払い","カード利用可の店が多い、小さな店は現金",["悠遊カード（EasyCard）でMRT・バス・コンビニ決済、チャージもコンビニで。"]]],
+["money","us jp","兆豐銀行 世貿分行",
+ ["換匯・ATM","國貿大樓內兆豐、合庫；世貿一館 1F ATM",["銀行換匯需護照。機場也可換匯。"]],
+ ["Currency exchange · ATM","Banks in this building; ATM at Hall 1, 1F",["Bring your passport. You can also exchange at the airport."]],
+ ["両替・ATM","当ビル内の銀行、世貿1館1階にATM",["両替はパスポートが必要。空港でも両替可。"]]],
+["money","jp us","",
+ ["退稅","同店同日滿 NT$2,000，認明 TRS 標誌",["結帳出示護照；可在店內小額退稅或出境時到機場辦理。"]],
+ ["Tax refund","NT$2,000+ same store, same day; look for TRS sign",["Show your passport at checkout; refund in store (small amounts) or at the airport."]],
+ ["免税（VAT還付）","同一店舗・同日NT$2,000以上、TRSマーク",["会計時にパスポート提示。店頭の小額還付または出国時に空港で。"]]],
+["net","us jp","",
+ ["SIM／eSIM","機場入境大廳電信櫃台最方便",["需護照。也可出發前先買 eSIM。"]],
+ ["SIM / eSIM","Easiest at airport arrival counters",["Passport required. Or buy an eSIM before you fly."]],
+ ["SIM／eSIM","空港到着ロビーの通信会社カウンターが便利",["パスポート必要。出発前のeSIM購入も可。"]]],
+["net","us jp","",
+ ["插座 110V","A／B 型插頭（與美、日相同形狀）",["美國電器多可直接用；日本為 100V，大多電器可用，吹風機等高功率請確認。"]],
+ ["Power: 110V","Type A/B plugs — same as the US",["US devices work as-is."]],
+ ["電源 110V","A／B型プラグ（日本と同じ形）",["日本は100V。多くの機器は使用可、ドライヤー等は要確認。"]]],
+["fac","tw us jp","世貿一館",
+ ["行李寄放","世貿一館 B1 寄物櫃；捷運站出口 2、4 通道",["大件行李建議放捷運站置物櫃。"]],
+ ["Luggage lockers","TWTC Hall 1 B1; MRT Exits 2/4 passage",[]],
+ ["荷物預かり","世貿1館 地下1階ロッカー、MRT 2・4番出口通路",[]]],
+["fac","tw us jp","世貿一館",
+ ["哺集乳室","世貿一館 2 樓（8–18 時）；捷運站近出口 4、5",[]],
+ ["Nursing room","TWTC Hall 1, 2F (8:00–18:00); MRT near Exits 4/5",[]],
+ ["授乳室","世貿1館2階（8〜18時）、MRT 4・5番出口付近",[]]],
+["fac","tw us jp","世貿一館",
+ ["郵局・服務台・祈禱室","世貿一館 1 樓郵局與服務台；7 樓祈禱室",["國貿大樓 B1 也有郵政代辦（8:30–17:30）。"]],
+ ["Post office · Info desk · Prayer room","Hall 1: post office & info desk 1F, prayer room 7F",["Postal counter also at B1 of this building (8:30–17:30)."]],
+ ["郵便局・案内所・礼拝室","世貿1館1階に郵便局と案内所、7階に礼拝室",["当ビルB1にも郵便窓口（8:30〜17:30）。"]]],
+["stay","tw us jp","君悅酒店 台北",
+ ["君悅酒店（Grand Hyatt）","世貿一館旁，步行約 3 分",["信義區另有 W、寒舍艾美等飯店，捷運一站內。"]],
+ ["Grand Hyatt Taipei","Next to TWTC Hall 1, ~3 min walk",["Other hotels nearby: W Taipei, Le Méridien — all within one MRT stop."]],
+ ["グランドハイアット台北","世貿1館の隣、徒歩約3分",["周辺にW台北、寒舍艾美なども。"]]],
+["med","tw us jp","臺北醫學大學附設醫院",
+ ["北醫附設醫院（急診）","24 小時・吳興街 252 號，車程約 5–10 分",["有英語服務。不舒服可先到世貿一館 1 樓醫護室。"]],
+ ["Taipei Medical University Hospital (ER)","24 h · 5–10 min by car",["English-speaking staff available. For minor issues: TWTC Hall 1 first-aid room, 1F."]],
+ ["台北医学大学附属病院（救急）","24時間・車で約5〜10分",["体調不良はまず世貿1館1階の医務室へ。"]]],
+["med","tw us jp","藥幸福藥局 吳興街74號",
+ ["藥局","藥幸福藥局，吳興街 74 號，步行約 7 分",["便利商店有基本成藥以外的日用品。"]],
+ ["Pharmacy","No. 74, Wuxing St., ~7 min walk",[]],
+ ["薬局","呉興街74号、徒歩約7分",[]]],
+["call","tw us jp","",
+ ["警察 110／消防・救護 119","手機免付費",["外國人生活諮詢 1990（中、英、日語）。"]],
+ ["Police 110 / Fire & Ambulance 119","Free from any phone",["Foreigner hotline 1990 (English, Japanese available)."]],
+ ["警察 110／消防・救急 119","携帯から無料",["外国人向け相談 1990（日本語対応）。"]]]
+];
+function store(v){try{if(v)localStorage.setItem("guideLang",v);return localStorage.getItem("guideLang")}catch(e){return null}}
+var lang=store()||((navigator.language||"").slice(0,2)=="ja"?"ja":(navigator.language||"").slice(0,2)=="en"?"en":"zh");
+var cat="arrive",sub="mrt",aud="",openIdx=-1;
+var LI={zh:3,en:4,ja:5};
+function $(id){return document.getElementById(id)}
+function catOf(s){for(var c in CATS)if(CATS[c].indexOf(s)>=0)return c}
+function gUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function setMap(q){$("map").src="https://maps.google.com/maps?q="+encodeURIComponent(q||HOME)+"&z=16&hl="+(lang=="zh"?"zh-TW":lang)+"&output=embed"}
+function render(){
+ var u=UI[lang];document.documentElement.lang=lang=="zh"?"zh-Hant":lang;
+ $("h1").textContent=u.h1;$("addr").textContent=u.addr;$("here").textContent=u.here;$("hereSub").textContent=u.hereSub;
+ $("gm").textContent=u.gm;$("gm").href=gUrl(HOME);$("q").placeholder=u.ph;$("foot").textContent=u.foot;
+ document.querySelectorAll("#lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l==lang)});
+ var w='<span>'+u.who+'</span>';["tw","us","jp"].forEach(function(a){w+='<button data-a="'+a+'" class="'+(aud==a?"on":"")+'">'+u.aud[a]+'</button>'});$("who").innerHTML=w;
+ var c="";for(var k in CATS)c+='<button data-c="'+k+'" class="'+(!aud&&!$("q").value&&cat==k?"on":"")+'"><b>'+u.cats[k][0]+'</b><small>'+u.cats[k][1]+'</small></button>';$("cats").innerHTML=c;
+ var q=$("q").value.trim().toLowerCase(),items,h="",multi=false;
+ if(q){multi=true;h='<h2>'+u.res+'</h2>';items=D.filter(function(r){return [r[2]].concat(r[3],r[4],r[5]).join(" ").toLowerCase().indexOf(q)>=0})}
+ else if(aud){multi=true;h='<h2>'+u.aud[aud]+'・'+u.forYou+'</h2>';items=D.filter(function(r){return r[1].split(" ").indexOf(aud)>=0});
+  if(aud!="tw")items=items.filter(function(r){return ["cheap","bus","car","moto"].indexOf(r[0])<0});else items=items.filter(function(r){return ["money","net"].indexOf(r[0])<0})}
+ else{h='<div class="subs">'+CATS[cat].map(function(s){return '<button data-s="'+s+'" class="'+(s==sub?"on":"")+'">'+u.subs[s]+'</button>'}).join("")+'</div>';items=D.filter(function(r){return r[0]==sub})}
+ if(!items.length)h+='<p class="empty">'+u.none+'</p>';
+ var n=0;items.forEach(function(r){var i=D.indexOf(r),L=r[LI[lang]],num=r[2]?(++n):"i";
+  h+='<div class="card'+(openIdx==i?" open sel":"")+'" data-i="'+i+'"><div class="hd"><span class="num'+(r[2]?"":" i")+'">'+num+'</span><div><div class="t">'+L[0]+(multi?'<span class="cat-tag">'+u.cats[catOf(r[0])][0]+'</span>':"")+'</div><div class="s">'+L[1]+'</div></div></div><div class="bd">'+
+  (L[2].length?'<ul>'+L[2].map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul>':"")+(r[2]?'<a target="_blank" rel="noopener" href="'+gUrl(r[2])+'">'+u.map+'</a>':"")+'</div></div>'});
+ $("list").innerHTML=h;
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button,.card .hd");if(!b)return;
+ if(b.dataset.l){lang=b.dataset.l;store(lang);setMap(openIdx>=0?D[openIdx][2]:"")}
+ else if(b.dataset.a){aud=aud==b.dataset.a?"":b.dataset.a;$("q").value="";openIdx=-1}
+ else if(b.dataset.c){cat=b.dataset.c;sub=CATS[cat][0];aud="";$("q").value="";openIdx=-1;setMap("")}
+ else if(b.dataset.s){sub=b.dataset.s;openIdx=-1}
+ else if(b.classList.contains("hd")){var i=+b.parentNode.dataset.i;openIdx=openIdx==i?-1:i;if(openIdx>=0&&D[i][2])setMap(D[i][2])}
+ else return;
+ render();
+});
+$("q").addEventListener("input",function(){openIdx=-1;render()});
+render();setMap("");
+</script>
+</body>
+</html>
