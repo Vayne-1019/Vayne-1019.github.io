@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>內部進度與名單管理系統｜展示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4ede0;color:#2b2520;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+main{max-width:1040px;margin:auto;padding:22px 18px 50px}h1{font-size:24px;margin:0}.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tag{background:#fff6c9;border:1px solid #e6d68a;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700}
+.sub{color:#6f6458;margin:4px 0 16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button,.go{font:inherit;border:1px solid #d9c9b0;background:#fff;border-radius:9px;padding:8px 16px;cursor:pointer}.tabs button[aria-selected=true],.go{background:#b5562f;border-color:#b5562f;color:#fff;font-weight:700}
+.panel{background:#fffaf1;border:1px solid #e2d6c3;border-radius:14px;padding:18px;box-shadow:0 10px 24px -14px rgba(60,40,20,.3)}.sum{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.sum div{background:#f3e7d6;border-radius:9px;padding:6px 14px;font-size:14px}.sum b{font-size:20px;margin-left:6px;color:#7a3a1d}
+.w{overflow-x:auto}table{width:100%;min-width:600px;border-collapse:collapse;font-size:15px}th{text-align:left;background:#efe2cf;padding:9px 12px;white-space:nowrap}td{padding:9px 12px;border-bottom:1px solid #eadfcd}.s{border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap;background:#ece6dc}.s.ok{background:#e1ead9;color:#3f5a3c;font-weight:700}.s.do{background:#fbe6c8;color:#8a5100;font-weight:700}.s.bad{background:#f6d9d2;color:#8e2f1b;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar h2{font-size:18px;margin:0}.note{color:#6f6458;font-size:14px;margin:12px 0 0}tr.x td{background:#fdf1ec}a{color:#b5562f}
+</style></head><body><main>
+<div class="top"><h1>內部進度與名單管理系統</h1><span class="tag">展示版・全部是虛構資料</span></div>
+<p class="sub">為展示另外重做的簡化版，不含任何公司的畫面、程式與資料。</p>
+<div class="tabs" role="tablist"><button role="tab" data-t="p">每日進度</button><button role="tab" data-t="s">寄送追蹤</button><button role="tab" data-t="c">名單查錯</button></div>
+<section class="panel" id="v" aria-live="polite"></section>
+<p class="note"><a href="/#work">← 回作品集</a></p></main>
+<script>
+const st=(t,c)=>`<span class="s ${c||''}">${t}</span>`,V=document.getElementById('v');
+const table=(h,r)=>`<div class="w"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.join('')}</table></div>`;
+const sum=a=>`<div class="sum">${a.map(([k,n])=>`<div>${k}<b>${n}</b></div>`).join('')}</div>`;
+const base=()=>[['完成','整理本週會議待辦','6 項已分給負責人'],['進行中','追蹤各地回覆','還有 5 地沒回'],['進行中','名單補聯絡方式','丙區補到一半'],['完成','活動簡報初稿','已給主管看']];
+let day=1,rows=base(),checked=false;
+const send=[['甲市','已收到','3/06'],['乙市','已收到','3/07'],['丙縣','已來電','3/07'],['丁縣','待回覆',''],['戊市','待回覆',''],['己縣','待回覆',''],['庚市','待回覆',''],['辛縣','待回覆','']];
+const list=[['範例單位一','00-0000-3817','甲市示例路12號',1],['範例單位二','00-0000-1001','乙市示例路234號',0],['範例單位三','00-0000-1002','乙市樣本街234號',0],['範例單位四','00-0000-1003','丙縣展示路234號',0],['範例單位五','00-0000-7462','丁縣示例街8號',1],['範例單位六','00-0000-5290','戊市樣本路51號',0],['範例單位七','00-0000-9134','己縣展示街3號',1]];
+/* 規則：電話連號、門牌重複、登記名冊查無；中兩項以上先排除，中一項交給人看 */
+function check(){const n=list.map(r=>+r[1].slice(-4)),d=list.map(r=>r[2].match(/(\d+)號/)[1]);
+ return list.map((r,i)=>{const w=[];if(n.includes(n[i]+1)||n.includes(n[i]-1))w.push('電話連號');if(d.filter(x=>x===d[i]).length>2)w.push('門牌重複');if(!r[3])w.push('登記名冊查無');return w})}
+const views={
+p(){const c=k=>rows.filter(r=>r[0]===k).length;return `<div class="bar"><h2>第 ${day} 天</h2>${day===1?'<button class="go" data-a="next">換到隔天</button>':'<button class="go" data-a="back">回到第 1 天</button>'}</div>${sum([['完成',c('完成')],['進行中',c('進行中')],['待確認',c('待確認')]])}${table(['狀態','工作','備註'],rows.map(r=>`<tr><td>${st(r[0],r[0]==='完成'?'ok':r[0]==='進行中'?'do':'')}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`))}<p class="note">${day===1?'按「換到隔天」：沒做完的自動帶過去，做完的變成待確認，不會漏掉。':'沒做完的留在進行中；昨天完成的變成待確認，確認後才結案。'}</p>`},
+s(){const c=k=>send.filter(r=>r[1]===k).length;return `<div class="bar"><h2>寄送追蹤</h2></div>${sum([['已寄出',send.length],['已收到',c('已收到')],['已來電',c('已來電')],['待回覆',c('待回覆')]])}${table(['地區','狀態','回覆日','寄出日'],send.map(r=>`<tr><td><b>${r[0]}</b></td><td>${st(r[1],r[1]==='已收到'?'ok':r[1]==='已來電'?'do':'')}</td><td>${r[2]||'—'}</td><td>3/02</td></tr>`))}<p class="note">有回覆的排最上面，剩下的就是要追的。</p>`},
+c(){const w=checked?check():list.map(()=>null),k=f=>w.filter(f).length;return `<div class="bar"><h2>名單查錯</h2><button class="go" data-a="check">${checked?'重新開始':'開始檢查'}</button></div>${checked?sum([['可以用',k(x=>!x.length)],['人工確認',k(x=>x.length===1)],['先排除',k(x=>x.length>1)]]):sum([['名單筆數',list.length]])}${table(['單位','電話','地址','檢查結果'],list.map((r,i)=>`<tr class="${w[i]&&w[i].length>1?'x':''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${!w[i]?'—':!w[i].length?st('可以用','ok'):w[i].length===1?st('人工確認','do')+' '+w[i][0]:st('先排除','bad')+' '+w[i].join('、')}</td></tr>`))}<p class="note">規則：電話連號、門牌重複、登記名冊查無。中兩項以上先排除，中一項交給人確認。</p>`}};
+let cur='p';function show(t){cur=t;V.innerHTML=views[t]();document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
+document.addEventListener('click',e=>{const t=e.target.dataset.t,a=e.target.dataset.a;if(t)show(t);if(a==='next'){day=2;rows=rows.map(r=>r[0]==='完成'?['待確認',r[1],r[2]]:r)}if(a==='back'){day=1;rows=base()}if(a==='check')checked=!checked;if(a)show(cur)});
+if(location.hash==='#check'){checked=true;show('c')}else show('p');
+</script></body></html>
