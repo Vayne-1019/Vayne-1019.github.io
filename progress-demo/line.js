@@ -20,7 +20,7 @@ const head=`<h2>LINE 即時回覆</h2><div class="tab">${[['live','即時回覆'
 if(U.lt==='dash'){const tg={};D.line.forEach(c=>tg[c.tag]=(tg[c.tag]||0)+1);return head+`<div class="sum"><div>對話<b>${D.line.length}</b></div><div>待回覆<b>${w}</b></div><div>已回覆<b>${D.line.length-w}</b></div><div>本月剩餘則數<b>${D.quota}</b></div></div><div class="g2"><div class="card"><h3>客人都在問什麼</h3>${Object.entries(tg).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="pr"><span>${k}</span><span>${n}</span></div>${bar(n,D.line.length)}`).join('')}</div><div class="card"><h3>等最久的先回</h3>${D.line.map((c,i)=>[c,i]).filter(([c])=>!c.r).slice(0,5).map(([c,i])=>`<p><button class="lk" data-do="openchat" data-a="${i}">${esc(c.n)}</button>　${tag(c.tag)}　${esc(lastIn(c)[1])}</p>`).join('')||'<p class="hint">都回完了</p>'}</div></div>`}
 if(U.lt==='rule')return head+`<div class="card"><h3>回覆指引</h3><p class="hint">系統照這份擬稿</p><div class="w"><table><tr><th>分類</th><th>草稿範本</th></tr>${RULES.map(r=>`<tr><td>${tag(r[0])}</td><td>${r[2]?r[2][0]:'不擬稿，直接轉給專人'}</td></tr>`).join('')}</table></div></div>`;
 const sent=c.r,pro=!ruleOf(c.tag)[2],step=U.busy?U.fl:sent?5:4,dr=U.dr??drOf(c);
-return head+`<div class="lead"><div><b>客人傳 LINE 進來，系統馬上收到、分類、擬好回覆，確認後直接送回客人的 LINE。</b><span>在左邊手機打字試試，或看一次示範。</span></div><button class="btn p" data-do="play" ${U.busy?'disabled':''}>▶ 看示範</button></div>
+return head+`<div class="lead"><div><b>客人傳 LINE 進來，系統馬上收到、分類、擬好回覆，確認後直接送回客人的 LINE。</b><span>在左邊手機打字試試，或看一次展示。</span></div><button class="btn p" data-do="play" ${U.busy?'disabled':''}>▶ 看展示</button></div>
 <ol class="flow">${FLOW.map((x,i)=>`<li class="${i<step?'ok':''} ${i===step?'now':''}">${i===4&&pro?'轉給專人':x}</li>`).join('')}</ol>
 <div class="live"><section class="phone" aria-label="客人的手機"><header>客人的 LINE<small>${esc(c.n)}</small></header><div class="ms" id="ph">${c.m.map(m=>bub(m,!m[0])).join('')}</div><form id="pf"><input id="px" class="tx" value="${esc(U.px)}" placeholder="用客人身分傳訊息" aria-label="用客人身分傳訊息" autocomplete="off" ${U.busy?'disabled':''}><button class="btn g" ${U.busy?'disabled':''}>傳送</button></form><div class="qk">${['星期六下午可以預約嗎？','請問怎麼去？可以停車嗎？','我想改約下週','這個報告正常嗎？'].map(x=>`<button data-do="quick" data-a="${x}" ${U.busy?'disabled':''}>${x}</button>`).join('')}</div></section>
 <section class="desk" aria-label="公司內部系統"><header>公司內部系統<small><i class="dot"></i>已連線・待回覆 ${w}</small></header><div class="dk"><div class="cl">${D.line.map((x,i)=>`<button class="${i===U.chat?'on':''}" data-do="chat" data-a="${i}"><b>${esc(x.n)}</b> ${x.r?'<span class="s ok">已回覆</span>':'<span class="s do">待回覆</span>'}<p>${esc(x.m[x.m.length-1][1])}</p></button>`).join('')}</div>
@@ -39,7 +39,7 @@ Object.assign(A,{
 lt(a){U.lt=a},openchat(a){U.lt='live';A.chat(a)},
 chat(a){U.run++;Object.assign(U,{chat:+a,busy:false,dr:null,dv:0,fl:4})},
 quick(a){incoming(a);return 1},
-play(){U.run++;U.busy=false;D.line=D.line.filter(c=>c.n!=='示範客人');D.line.unshift({n:'示範客人',r:1,tag:'其他',m:[]});U.chat=0;incoming('請問星期六下午可以預約嗎？',true);return 1},
+play(){U.run++;U.busy=false;D.line=D.line.filter(c=>c.n!=='展示客人');D.line.unshift({n:'展示客人',r:1,tag:'其他',m:[]});U.chat=0;incoming('請問星期六下午可以預約嗎？',true);return 1},
 redraft(){U.dv++;U.dr=null},
 img(){const c=D.line[U.chat];c.m.push([1,'〔路線圖〕',hm(),'img']);toast('路線圖已傳給客人')},
 send(){const c=D.line[U.chat],v=(U.dr??drOf(c)).trim();if(!v){toast('草稿是空的');return 1}U.run++;c.m.push([1,v,hm()]);c.r=1;D.quota--;U.dr=null;toast('已送到客人的 LINE（展示）')},

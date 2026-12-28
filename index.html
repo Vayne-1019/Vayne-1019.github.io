@@ -15,7 +15,7 @@
 
 <meta name="description" content="呂柏汎的作品集：把重複的工作做成工具。營運分析、流程改善、AI 導入。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   color-scheme:light;
@@ -358,6 +358,54 @@ section.sec,#mbWrap{scroll-margin-top:64px}
 :root[data-theme="dark"] .hero{background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 html,body{overflow-x:clip}
 @media (max-width:767px){#work .sec-head p{display:none}}
+.st-list{list-style:none;margin:0;padding:0}
+.st-list li{display:grid;grid-template-columns:1fr 1.3fr auto;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line)}
+.st-list li:last-child{border:none}.st-list b{font-family:"Noto Serif TC",serif}.st-list span{color:var(--body2)}.st-list a{font-size:14px;white-space:nowrap}
+@media (max-width:767px){.st-list li{grid-template-columns:1fr;gap:2px}}
+.face .tn{aspect-ratio:16/8.4!important;margin:6px 0 8px!important}
+.face .pts{list-style:none;padding:0;margin:10px 0 8px}.face .pts li{position:relative;padding-left:16px;margin-bottom:4px;font-weight:500;font-size:16px}
+.face .pts li:before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:#b5562f}
+.face .tech{border-top:1px dashed #d9c6ad;padding-top:8px;margin:0;font-size:13.5px;color:#6f6458}
+.face .fine{margin:4px 0 0;font-size:12.5px;color:#8a7e70}
+:root[data-theme="dark"] .face .tech,:root[data-theme="dark"] .face .fine{color:#a8a39a}
+.toc li.ch{font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px;padding:10px 0}
+.toc li.wk{display:none;padding:3px 0 3px 18px;font-size:14px}.toc li.wk.open{display:flex}
+.toc li.sub{padding-left:18px;font-size:12.5px;color:#8a7e70;cursor:default}
+.face.end,.face.backcover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.face.end:before{content:"";position:absolute;inset:18px;border:1.5px solid #d9c6ad;outline:1px solid #e9dcc8;outline-offset:4px;border-radius:4px;pointer-events:none}
+.face.end h3{font-size:30px;letter-spacing:.2em;margin:16px 0 0;padding-left:.2em}
+.face.end .rule,.face.backcover .rule{width:56px;height:2px;background:#c99a6b;margin:16px auto}
+.face.end p{margin:0;font-family:"Noto Serif TC",serif;color:#6f6458;line-height:2}
+.end-seal{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:8px;background:#b5562f;color:#fff6e6;font:700 28px "Noto Serif TC",serif;transform:rotate(6deg);box-shadow:0 4px 10px -4px rgba(40,20,5,.5)}
+.end-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px;position:relative}
+.end-links a,.end-links span{font-size:13.5px;padding:4px 14px;border:1px solid #d9c6ad;border-radius:99px;text-decoration:none;cursor:pointer;color:#b5562f}
+.face.backcover{border-radius:10px 4px 4px 10px!important}.face.backcover:before{content:"";position:absolute;inset:18px;border:1px solid rgba(232,201,160,.55);border-radius:6px}
+.face.backcover p{letter-spacing:.2em;font-size:14px}
+.mpg.face.end{display:flex}
+:root[data-theme="dark"] .face.end p{color:#a8a39a}
+.me-lead{margin:0 0 18px;font:700 22px/1.6 "Noto Serif TC",serif}.me-way{margin:18px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted)}
+.me3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.me3>div+div{border-left:1px dashed var(--line);padding-left:24px}.me3 p{margin:4px 0 0;color:var(--body2)}
+.st-list li{scroll-margin-top:80px}.st-list li:target{background:var(--accent-soft)}
+@media (max-width:767px){.me3{grid-template-columns:1fr;gap:12px}.me3>div+div{border-left:0;padding-left:0;border-top:1px dashed var(--line);padding-top:12px}.st-list a{justify-self:start;padding:4px 0}}
+@media (max-width:767px){.hero .tag{font-size:16px!important;padding-right:92px}}
+@media (max-width:380px){.hero .tag{font-size:14.5px!important}}
+.face .dense~.tn{aspect-ratio:16/6.4!important}.face .dense~.pts li{font-size:15px;margin-bottom:1px}
+/* mobile: book fits one screen, sections fold */
+@media (max-width:767px){
+  .sec{padding:32px 0 8px}.sec-head{margin-bottom:16px}
+  .mbook{height:max(430px,min(calc(100vh - 175px),560px));height:max(430px,min(calc(100svh - 175px),560px))}
+  .mb-bar{margin-bottom:8px}.mpg{padding-top:18px}
+  .fd{cursor:pointer;position:relative;padding-right:28px!important}
+  .fd:after{content:"＋";position:absolute;right:2px;top:var(--fd-top,0);color:var(--accent);font-size:18px}
+  .fd.open:after{content:"－"}
+  .me3>div.fd:not(.open) p,.st-list li.fd:not(.open)>:not(b),.now li.fd:not(.open) .sub,
+  .tl li.fd:not(.open) small,.tl li.fd:not(.open) small+br,.c-g.fd:not(.open)>:not(:first-child){display:none}
+  .tl li.fd:not(.open) br{display:none}
+  .me3>div+div.fd{--fd-top:12px}.st-list li.fd,.tl li.fd{--fd-top:10px}.st-list li.fd{padding:12px 0}
+  .now li{margin-bottom:8px}.c-g.fd{--fd-top:20px}.c-g.fd>.kicker:first-child{margin:0}
+}
+@media (max-width:767px) and (max-height:700px){.mpg .tn{aspect-ratio:16/6.4!important;margin-top:8px!important}.mpg .pts{margin:6px 0}}
 </style>
 </head>
 <body>
@@ -390,9 +438,9 @@ html,body{overflow-x:clip}
       <a class="btn primary" href="#work">看作品</a>
       <a class="btn" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="picks-sum">4 項教務工具都用在實際工作，先挑 3 項給你看：</p>
+    <p class="picks-sum">4 項教務工具都用在實際工作，先看 3 項：</p>
     <div class="picks" id="picks"></div>
-    <a class="tostory" href="#stories">或先看 4 個工作小故事 ↓</a>
+    <a class="tostory" href="#stories">或先看 6 個工作小故事 ↓</a>
   </div>
   <div class="photo">
     <img src="assets/me.jpg" alt="呂柏汎的生活照">
@@ -403,85 +451,37 @@ html,body{overflow-x:clip}
 
 <!-- ABOUT -->
 <section class="sec" id="about">
-  <div class="sec-head"><div class="num">01</div><h2>我是怎樣的人</h2><p>履歷寫得下做了什麼，這裡想讓你認識做事的這個人。</p></div>
-  <div class="board">
-    <article class="card c-a tilt-l"><span class="tape"></span>
-      <div class="kicker">從小就喜歡卡住的題目</div>
-      <h3>想通一個難題的感覺，難以言喻</h3>
-      <p>國小就常跟媽媽說想報名某某數學比賽，連數理資優班也是我自己聽完招生說明會，回家說要報名的。國中在 WMTC 拿到個人金牌、AIMO 個人銅牌，AMC 8／10／12 也都達到全球前 1%。</p>
-      <p style="margin:0">後來讀了師大數學系。到現在，我還是喜歡那種「卡很久、終於想通」的時刻。</p>
-    </article>
-
-    <article class="card c-b tilt-r"><span class="pin"></span>
-      <div class="kicker">教學教會我的事</div>
-      <h3>把複雜的東西，拆成聽得懂的步驟</h3>
-      <p style="margin:0">在補習班教數學約三年，同時帶 4–5 個班，最大班 30 多人。每天要讓不同程度的學生聽懂同一件事，也讓我習慣先想「對方卡在哪」，再決定怎麼講。</p>
-    </article>
-
-    <article class="card c-c tilt-r">
-      <div class="kicker">做工具時，我先想的是用的人</div>
-      <h3>不會寫程式的同事，也要能自己操作</h3>
-      <ul class="ways">
-        <li>操作盡量簡單：拖放檔案、雙擊一個檔案就能跑。</li>
-        <li>結果要能核對：工具會列出有疑慮的地方，交給人判斷。</li>
-        <li>不改動別人的東西：例如居家檢測工具是建立表單副本，不動原始表單。</li>
-      </ul>
-    </article>
-
-    <article class="card c-d tilt-l"><span class="tape"></span>
-      <div class="kicker">我做事的順序</div>
-      <h3>先訂好什麼叫「正確」，再交給工具</h3>
-      <p class="quote">開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。</p>
-      <p style="margin:12px 0 0">結果逐筆核對，不確定的地方交給人判斷。看到問題會主動說，但會先把證據整理好，也一起提出不必大改的做法。</p>
-    </article>
-
-    <article class="card c-g">
-      <div class="kicker">轉折</div>
-      <h3>AI 讓停在腦中的改善想法，第一次可以自己做出來</h3>
-      <p style="margin:0">教書時每天看到很多重複的手工作業，一直想著能不能做得更好。接觸 AI 之後，我一頭栽了進去。在寰宇教育擔任教務編輯的三個月，我把重複的工作做成四項工具，都用在實際工作上。接下來，我想在制度完整的公司長期累積營運經驗。</p>
-    </article>
-  </div>
+  <div class="sec-head"><div class="num">01</div><h2>我是怎樣的人</h2></div>
+  <article class="card">
+    <p class="me-lead">我是柏汎，喜歡把卡住的事想通。</p>
+    <div class="me3">
+      <div><h3>從小愛解題</h3><p>數理資優班是自己聽完說明會回家說要報的。喜歡卡很久、終於想通的那一刻。</p></div>
+      <div><h3>教了三年數學</h3><p>同時帶 4–5 個班。有人聽不懂，就先找對方卡在哪，再換一種講法。</p></div>
+      <div><h3>看到麻煩就想改</h3><p>接觸 AI 後，把教務的重複手工做成工具，同事真的拿去用。</p></div>
+    </div>
+    <p class="me-way">我做事的順序：先訂好什麼叫正確，再交給工具。開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。</p>
+  </article>
 </section>
 
 <!-- WORK -->
 <section class="sec" id="work">
-  <div class="sec-head"><div class="num">02</div><h2>作品</h2><p>像翻一本書：點右頁往後、點左頁往前，或按 ← →；一個跨頁一件作品。</p></div>
+  <div class="sec-head"><div class="num">02</div><h2>作品</h2><p>從目錄點章節，再挑作品。一面一件。</p></div>
   <div class="rb-wrap" id="rbWrap"><div class="rbook" id="rbook"><button class="rb-toc" id="rbToc">☰ 回目錄</button><button class="rb-corner prev" id="rbCP">‹ 上一頁</button><button class="rb-corner next" id="rbCN">下一頁 ›</button><span class="ghost bk" id="rbHand"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我翻開</b></span></div></div>
   <div class="rb-ctrl"><button id="rbPrev" aria-label="上一頁">←</button><span id="rbNo">封面</span><button id="rbNext" aria-label="下一頁">→</button></div>
   <div class="mb-wrap" id="mbWrap"><div class="mb-bar"><button id="mbToc">☰ 目錄</button><span id="mbNo">封面</span></div><div class="mbook" id="mbook"></div><div class="mb-ctrl"><button id="mbP">‹ 上一頁</button><button id="mbN">下一頁 ›</button></div><p class="mb-hint">點右半邊或往左滑翻下一頁，點左半邊或往右滑翻回</p></div>
-  <div class="board" id="projects" hidden></div>
-</section>
+  </section>
 
 <!-- STORIES -->
 <section class="sec" id="stories">
-  <div class="sec-head"><div class="num">03</div><h2>工作上的小故事</h2><p>正面是當時遇到的問題，翻面看我怎麼做、做出什麼結果。</p></div>
-  <div class="board">
-    <article class="card mini flip c-e tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
-      <div class="fl-in">
-        <div class="fl-front"><div class="kicker">01・考卷電子化</div><h3>死線當天，同事還在一題一題重打考卷</h3><p class="fl-q">一份要排好幾個小時，時間根本不夠。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
-        <div class="fl-back"><div class="kicker">01・考卷電子化・成果</div><p class="fl-res">每份考卷從人工排版約 3 小時，降到校稿約 3 分鐘。</p><ul class="fl-steps"><li><b>做法</b>死線前做出轉換系統，同事照規格排好就自動轉換。</li><li><b>影響</b>人力改去做校正與答案確認，同事已投入使用。</li><li><b>我的角色</b>發現同事的困境，自己提出並做出轉換工具。</li></ul><a class="fl-tool" href="#work" data-w="7">看這個工具 →</a><span class="fl-hint">↺ 點我翻回</span></div>
-      </div>
-    </article>
-    <article class="card mini flip c-f tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
-      <div class="fl-in">
-        <div class="fl-front"><div class="kicker">02・資料品質<span class="tagfit">數據分析</span></div><h3>總分都對，為什麼這份資料不能用？</h3><p class="fl-q">有些分校的各題對錯，和總分兜不起來。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
-        <div class="fl-back"><div class="kicker">02・資料品質・成果</div><p class="fl-res">把不可信的資料從難度、鑑別度計算中排除，考卷難易判斷不再被拉偏。</p><ul class="fl-steps"><li><b>發現</b>部分分校只把分級要用的總分登對，細項沒照實填。</li><li><b>做法</b>問題資料標紅，並統計出哪些分校較常這樣登錄。</li><li><b>現況</b>已用於本季檢測，下季預定沿用。</li><li><b>我的角色</b>分析時發現異常，訂出排除規則並標出問題分校。</li></ul><a class="fl-tool" href="#work" data-w="6">看這個工具 →</a><span class="fl-hint">↺ 點我翻回</span></div>
-      </div>
-    </article>
-    <article class="card mini flip c-e tilt-r" tabindex="0" role="button" aria-pressed="false"><span class="tape"></span>
-      <div class="fl-in">
-        <div class="fl-front"><div class="kicker">03・異常追查<span class="tagfit">數據分析</span></div><h3>同一題，兩年答對率差這麼多？</h3><p class="fl-q">600 多名學生，這不像正常波動。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
-        <div class="fl-back"><div class="kicker">03・異常追查・成果</div><p class="fl-res">和主管推估出原因：快速擴大招生，學生結構改變。</p><ul class="fl-steps"><li><b>排除</b>先懷疑分校登錯；確認是電腦畫卡後排除。</li><li><b>追查</b>答對率與鑑別度都有明顯落差，轉向檢視學生組成。</li><li><b>我的角色</b>發現落差、先排除登錄錯誤，再和主管一起推估原因。</li></ul><a class="fl-tool" href="#work" data-w="6">看這個工具 →</a><span class="fl-hint">↺ 點我翻回</span></div>
-      </div>
-    </article>
-    <article class="card mini flip c-f tilt-l" tabindex="0" role="button" aria-pressed="false"><span class="pin"></span>
-      <div class="fl-in">
-        <div class="fl-front"><div class="kicker">04・流程建議</div><h3>編號要在，但不能被看見</h3><p class="fl-q">每題要有專屬編號，卻不能印出來，也不想讓工讀生看到。</p><span class="ghost"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V8.5a1.5 1.5 0 0 1 3 0V10h.5v-.5a1.5 1.5 0 0 1 3 0V11h.3a1.5 1.5 0 0 1 2.2 1.3V16c0 3.6-2.9 6.5-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.1-2.5l-3.7-4.7a1.6 1.6 0 0 1 2.3-2.2L9 14.5z"/></svg><b>點我看成果</b></span></div>
-        <div class="fl-back"><div class="kicker">04・流程建議・成果</div><p class="fl-res">建議獲採用：一個做法同時解決教用轉學用、免浮水印、藏好編號。</p><ul class="fl-steps"><li><b>做法</b>答案做成統一樣式的文字方塊，轉學用時把樣式設透明；編號寫進替代文字。</li><li><b>好處</b>不用多教兼職工讀生，系統與 AI 仍讀得到編號。</li><li><b>我的角色</b>提出做法；國中系統全面採用，整年度講義照這個標準。</li></ul><a class="fl-tool" href="#work" data-w="8">看這個工具 →</a><span class="fl-hint">↺ 點我翻回</span></div>
-      </div>
-    </article>
-  </div>
-  
+  <div class="sec-head"><div class="num">03</div><h2>工作上的小故事</h2></div>
+  <article class="card"><ul class="st-list">
+<li id="s-math"><b>學生卡住時，直接看答案學不起來</b><span>做了只給提示的 AI 引導網站，家教學生在用。</span><a href="#work" data-w="math">看作品 →</a></li>
+<li id="s-progress"><b>事情散在各處，進度很難自己追</b><span>規劃把進度、日曆和待追蹤事項放在同一頁。</span><a href="#work" data-w="progress">看作品 →</a></li>
+<li id="s-paper"><b>死線當天，同事還在重打考卷</b><span>我做了轉換工具，同事已投入使用。</span><a href="#work" data-w="paper">看作品 →</a></li>
+<li id="s-exam"><b>總分都對，細項卻兜不起來</b><span>問題資料標紅，不列入難度和鑑別度計算。</span><a href="#work" data-w="exam">看作品 →</a></li>
+<li id="s-exam2"><b>同一題，兩年答對率差很多</b><span>先排除登錄錯誤，再和主管推估是學生結構改變。</span><a href="#work" data-w="exam">看作品 →</a></li>
+<li id="s-handout"><b>題目編號要在，但不能被看見</b><span>編號藏進替代文字，建議獲國中系統全面採用。</span><a href="#work" data-w="handout">看作品 →</a></li>
+  </ul></article>
 </section>
 
 <!-- NOW + TIMELINE -->
@@ -528,155 +528,98 @@ html,body{overflow-x:clip}
 </footer>
 
 <script>
+const CH=["個人與產業問題解決","系統與進度追蹤","流程自動化","數據分析與資料呈現"];
 const P=[
-{q:"客人的 LINE、每天的進度、公文回覆，集中到同一個網站處理。",t:"內部營運系統與 LINE 即時回覆",f:"客人傳 LINE 進來，系統即時收到、擬好回覆，確認後直接送出",ui:"assets/ui/progress.gif",k:"工作專案・已用於日常工作",b:[["LINE 串接",""],["Node.js",""],["Python",""]],site:"https://vayne-1019.github.io/progress-demo/#line",s:[
- ["LINE 即時收發","串接 LINE 官方帳號，約 10 秒同步進系統，不用切換手機。"],
- ["自動擬稿、人確認","先分類再擬回覆；專業問題不擬稿，直接轉專人。"],
- ["工作日曆","行程、任務、會議紀錄同一頁，沒做完的自動帶到隔天。"],
- ["客戶指引","中英日三語，交通、吃飯、停車標在真實地圖上。"],
- ["寄送與回覆追蹤","22 縣市公文與學校名單，誰回了、誰要追一眼看到。"]]},
-  {q:"巴西電商 9.8 萬筆公開訂單，做成營運儀表板，收在下個月先做哪幾件事。",t:"Olist 電商營運儀表板（Power BI）",e:"把營運數據收成可執行的行動建議，依好做程度與影響排序。",f:"把電商訂單資料做成可互動的營運儀表板",ui:"assets/ui/olist.jpg",k:"自主作品・公開資料分析",b:[["Power BI",""],["Python",""]],yt:"wRmfEpvkNvE",s:[
-   ["資料來源","巴西電商 Olist 公開真實資料，2017/1–2018/8，約 9.8 萬筆訂單；用 Python 清洗。"],
-   ["晚到的單平均少 2 顆星","在同品類、同州裡比較，排除品類和地區本身的差異。"],
-   ["延遲 77.7% 發生在物流段","所以先找物流商談準時率，東北部兩州最嚴重；賣家晚出貨的部分納入賣家警示。"],
-   ["收成行動建議","業績、物流、賣家、客戶四頁，最後整理成依好做程度與影響排序的行動清單。"],
-   ["數字核對","所有數字都用 Python 和 Power BI 各算一次核對。"]]},
- {q:"模擬營運流程：一般問題自動處理，重要決定交給人。",t:"智取櫃營運中樞（n8n）",f:"把客服與異常自動分流，重要決定交人覆核（模擬資料・未上線）",ui:"assets/ui/n8n.jpg",k:"自主作品・營運流程自動化",b:[["模擬資料・未上線","s"]],yt:"wCIqIQOUj98",gh:"https://github.com/Vayne-1019/locker-ops-n8n",s:[
-  ["設想的情境","模擬一個智取櫃的日常營運：客服問題、異常狀況、需要判斷的決定。"],
-  ["一般問題自動回覆","常見問題由流程自動處理回覆。"],
-  ["重要決策人工覆核","牽涉判斷的事情，流程會停下來交給人覆核，不讓自動化自己決定。"],
-  ["異常自動報錯通知","流程出錯時自動寄 Email 通知。"],
-  ["哪些是真的、哪些是模擬","n8n 流程、資料表、人工覆核與 Email 通知是真實運行；AI、LINE、櫃機 API、CRM 為模擬。"]]},
- {q:"用公開資料與統計模型，檢驗「投開票所同票」是否真的異常。",t:"公開資料統計檢定：投開票所同票是否異常",e:"先建立「正常範圍」再判斷是否異常，可用在營運指標監控。",f:"把「同票是否異常」變成可檢驗的統計問題",ui:"assets/ui/vote.jpg",k:"自主作品・公開資料分析",b:[["統計建模",""],["Python",""],["資料視覺化",""],["公開資料",""]],site:"https://vayne-1019.github.io/taiwan-vote-ties/",s:[
-  ["整理公開資料","用中選會公開資料，整理 2016–2026 年共 6 場選舉、約 10 萬個投開票所。"],
-  ["先算「純屬巧合該有幾所」","建立 Beta-Binomial 虛無模型估計每一所平手的機率，再用 Poisson-binomial 加總，得到同票所數的正常範圍。"],
-  ["結果：在正常範圍內","實際 239 所，預期約 250 所，屬正常範圍；和陽明交大統計所教授另外做的分析結論一致。"],
-  ["讓一般人也看得懂","另外做了給一般大眾看的懶人包和社群圖卡。"]]},
- {q:"學生卡住時，AI 一步步引導他自己想通，而不是直接看答案。",t:"不給答案之書",f:"把卡住的題目變成一步步的 AI 引導",ui:"assets/ui/math.jpg",k:"自主作品・AI 家教網站",b:[["家教學生使用中","g"]],yt:"q25SYdclkzE",gh:"https://github.com/Vayne-1019/math-demo",demo:"https://math-demo-showcase.onrender.com/",s:[
-  ["不給答案，給方向","目標是引導學生自己想通題目，而不是直接給出答案。"],
-  ["AI 引導式思考","AI 用提示一步步引導，讓學生自己想通題目。"],
-  ["學生專屬錯題記錄","每位學生的錯題留下紀錄，整理易錯觀念。"],
-  ["後台看全班錯誤","老師可以在後台看全班的錯誤分析。"],
-  ["展示站說明","作品集用的展示站是預先寫好回覆的模擬模式。"]]},
- {q:"把排課與教學管理放進同一個系統。",t:"補教排課與教學管理系統",f:"把排課與教學管理整合進同一系統",ui:"assets/ui/cram.jpg",k:"自主作品・原型",b:[["原型","s"]],yt:"DI6QThoSJgc",s:[
-  ["做成一個管理系統原型","把排課與教學管理放在同一個系統裡。"],
-  ["展示用的資料","影片是系統實際運行的操作錄影，班級、學生、人名為虛構資料。"]]},
- {q:"多分校成績的核對與逐題分析，匯入資料就自動產出報表、抓出異常。",t:"試題數據分析",e:"多據點資料核對與異常標記，就像分店報表的稽核。",ui:"assets/ui/exam.jpg",f:"把考後成績自動算成答對率與鑑別度報表",r:"已用於本季檢測，下季預定沿用。",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"iZrVo70dbkY",s:[
-  ["匯入資料自動產表","把檔案拖進去、雙擊執行，就自動產出報表。"],
-  ["下拉式選單切換檢視","報表做成可視化、可用下拉式選單切換，不會寫程式的同事也能看。"],
-  ["自動抓出異常資料","工具會把對不上的資料列出來，交給人確認。"],
-  ["怎麼確認工具真的抓得到？","展示影片中用模擬資料（真實成績含個資），並預先放入差異資料，驗證工具確實會抓出來。"]]},
- {q:"紙本考卷的掃描檔自動轉成可編輯的電子考卷。",t:"考卷電子化",e:"紙本或掃描文件轉成可編輯資料，人只負責校對。",ui:"assets/ui/paper.jpg",f:"把掃描考卷自動轉成可編輯的電子檔",r:"每份從人工排版約 3 小時，降到校稿約 3 分鐘。",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"qrftkoGpsQE",s:[
-  ["掃描檔自動轉換","把掃描檔交給工具處理，自動轉成可編輯的內容。"],
-  ["排版交給系統","版面依照固定格式自動排好，人不用一題一題調整。"],
-  ["疑慮處標註人工確認","工具不確定的地方會標出來，由人確認後再交付，不讓錯誤悄悄過去。"]]},
- {q:"教師版講義批次轉成學生版，紅字答案自動拿掉。",t:"講義批次轉換（教用轉學用）",e:"文件批次轉換加殘留檢查，例如對外版本自動拿掉內部資訊。",ui:"assets/ui/handout.jpg",f:"批次把教師版講義轉成學生版",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"MXXL1n6F3_E",s:[
-  ["紅字變透明、位置保留","紅字改成透明，紅框、圈與輔助線拿掉，版面位置不變，學生有地方寫。"],
-  ["圖片裡的紅字也處理","連圖片中的紅色答案也變透明。"],
-  ["批次轉出 Word 與 PDF","放進資料夾、雙擊執行，一次轉好。"],
-  ["最後再檢查一次","自動檢查是否還有殘留紅色，有的話列出頁碼，讓人回去確認。"]]},
- {q:"題目 PDF 快速做成線上測驗表單。",t:"居家檢測線上表單",e:"把現有文件快速轉成線上表單，例如內部問卷或教育訓練測驗。",ui:"assets/ui/form.jpg",f:"把題目 PDF 快速轉成線上測驗表單",k:"教務工具・已用於實際工作",b:[["已實用",""]],yt:"jjY18DWqZE0",s:[
-  ["框選題目、批次匯出圖片","在題目 PDF 上框選，自動截成每題一張圖。"],
-  ["先檢查資料再匯入","匯入前先檢查題目數量與圖片是否對得上。"],
-  ["不動原始表單","工具會建立一份測試副本再匯入，原本的表單不受影響。"],
-  ["最後由人確認","建好的表單仍由人確認後才使用。"]]}
+{id:"math",story:1,c:0,t:"不給答案之書",b:[["家教學生使用中","g"]],ui:"assets/ui/math.jpg",yt:"q25SYdclkzE",gh:"https://github.com/Vayne-1019/math-demo",demo:"https://math-demo-showcase.onrender.com/",
+ pts:["AI 只給提示，引導學生想通","記錄每位學生的錯題","老師後台看全班錯誤"],tech:"Claude API・Django・PostgreSQL・KaTeX・部署在 Render"},
+{id:"progress",story:1,c:1,t:"公司內部進度站",b:[["展示版","s"]],ui:"assets/ui/progress.jpg",site:"https://vayne-1019.github.io/progress-demo/",
+ pts:["LINE 訊息自動擷取進系統","工作日曆與任務進度","影音產出整理","對外單位聯絡追蹤儀表板"],tech:"Node.js・Python・LINE 串接",fine:"工作中規劃的內部系統，展示版以虛構資料重做"},
+{id:"cram",c:1,t:"補教排課系統",b:[["原型","s"]],ui:"assets/ui/cram.jpg",yt:"DI6QThoSJgc",
+ pts:["排課、調課代課、假日停課","小考與段考成績、教學日誌","薪資自動試算，老師確認再審核","依角色權限，各看各的資料","講義線上閱讀、回報與題庫"],tech:"Streamlit・PostgreSQL・可操作的系統原型",fine:"班級、學生、人名為虛構資料<br>因有設定帳號密碼登入，故無提供展示網站"},
+{id:"n8n",c:2,t:"n8n 營運自動化",b:[["模擬資料・未上線","s"]],ui:"assets/ui/n8n.jpg",yt:"wCIqIQOUj98",gh:"https://github.com/Vayne-1019/locker-ops-n8n",
+ pts:["客服與異常自動分流","重要決定交人覆核","流程出錯自動寄信通知"],tech:"n8n・資料表・Email 通知",fine:"AI、LINE、櫃機、CRM 為模擬"},
+{id:"paper",story:1,c:2,sub:"補教產業",t:"考卷電子化",b:[["已實用",""]],ui:"assets/ui/paper.jpg",yt:"qrftkoGpsQE",
+ pts:["掃描檔自動轉成可編輯考卷","版面自動排好","不確定的地方標出來給人確認"],tech:"人工排版約 3 小時 → 系統轉換約 30 分鐘，校稿約 3 分鐘"},
+{id:"handout",story:1,c:2,sub:"補教產業",t:"批次轉換",b:[["已實用",""]],ui:"assets/ui/handout.jpg",yt:"MXXL1n6F3_E",
+ pts:["教師版講義轉學生版","紅字答案變透明，圖片也處理","自動檢查殘留，列出頁碼"],tech:"資料夾批次處理・輸出 Word 與 PDF"},
+{id:"form",c:2,sub:"補教產業",t:"居家檢測表單流程自動化",b:[["已實用",""]],ui:"assets/ui/form.jpg",yt:"jjY18DWqZE0",
+ pts:["框選題目，批次匯出圖片","匯入前檢查題數與圖片","建立副本，不動原始表單"],tech:"題目 PDF → 線上測驗表單"},
+{id:"exam",story:1,c:3,t:"試題數據分析",b:[["已實用",""]],ui:"assets/ui/exam.jpg",yt:"iZrVo70dbkY",
+ pts:["自動產出資料","可視化資料分析","資料異常排解"],tech:"拖入檔案、雙擊執行・下拉式選單・異常標色",fine:"展示影片用虛構資料"},
+{id:"olist",c:3,t:"Power BI 營運儀表板",b:[["公開資料",""]],ui:"assets/ui/olist.jpg",yt:"wRmfEpvkNvE",
+ pts:["巴西電商約 9.8 萬筆訂單","業績、物流、賣家、客戶四頁","整理成行動清單"],tech:"Power BI・Python・數字兩邊各算一次核對"},
+{id:"vote",c:3,t:"投開票所同票檢定",b:[["公開資料",""]],ui:"assets/ui/vote.jpg",site:"https://vayne-1019.github.io/taiwan-vote-ties/",
+ pts:["整理約 10 萬個投開票所","實際 239 所，預期約 250 所","屬正常範圍，另做懶人包"],tech:"Python・Beta-Binomial 統計模型"}
 ];
-const layout=["w-1 tilt-l","w-2 tilt-r","w-3 tilt-r","w-4 tilt-l"];
-const deco=['<span class="tape"></span>','<span class="pin"></span>',''];
-const box=document.getElementById('projects');
-P.forEach((p,i)=>{
-  const el=document.createElement('article');el.className='card proj '+layout[i%4];
-  const links=p.yt?[`<a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">展示影片</a>`]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
-  if(p.demo)links.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);
-  if(p.gh)links.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);
-  const tn=p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img src="${p.ui}" alt="${p.t} 介面畫面"></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${p.yt}/mqdefault.jpg" alt="${p.t} 展示影片"></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？↗</a>`;
-  el.innerHTML=deco[i%3]+`<div class="pj">${tn}<div><div class="kicker">${String(i+1).padStart(2,'0')}・${p.k}</div><h3>${p.t}</h3><p class="pfn">${p.f}</p></div></div>
-   <div class="plinks">${p.b.map(b=>`<span class="badge ${b[1]}">${b[0]}</span>`).join('')}${links.join('')}</div>
-   <details class="how"><summary>做法（${p.s.length} 步）</summary><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol></details>`;
-  box.appendChild(el);
-});
-
-
+const at=id=>P.findIndex(p=>p.id===id);
 (function(){const el=document.getElementById('picks');if(!el)return;
- const pick=[[7,'人工排版約 3 小時，降到校稿約 3 分鐘。'],[6,'多分校成績匯入就出報表，已用於本季檢測。'],[8,'教師版講義批次轉學生版，答案自動拿掉。']];
- el.innerHTML=pick.map(([i,r])=>`<a href="#work" data-i="${i}"><i>已用於實際工作</i><b>${P[i].t.replace(/（.*）/,'')}</b><span>${r}</span><em>翻到這件作品 →</em></a>`).join('');
- el.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();window.goWork(+a.dataset.i);});})();
-window.goWork=i=>{const mob=getComputedStyle(document.getElementById('rbWrap')).display==='none';const w=document.getElementById(mob?'mbWrap':'work');w.scrollIntoView({behavior:'smooth'});setTimeout(()=>{if(getComputedStyle(document.getElementById('rbWrap')).display==='none'){window.mbGo&&window.mbGo(i)}else{window.rbGo&&window.rbGo(i)}},450);};
+ const pick=[['paper','人工約 3 小時的排版，校稿約 3 分鐘。'],['exam','匯入成績就出報表。'],['handout','教師版講義批次轉學生版。']];
+ el.innerHTML=pick.map(([id,r])=>`<a href="#work" data-w="${id}"><i>已用於實際工作</i><b>${P[at(id)].t}</b><span>${r}</span><em>翻到這件作品 →</em></a>`).join('');})();
+window.goWork=i=>{const mob=getComputedStyle(document.getElementById('rbWrap')).display==='none';document.getElementById(mob?'mbWrap':'work').scrollIntoView({behavior:'smooth'});setTimeout(()=>{(getComputedStyle(document.getElementById('rbWrap')).display==='none'?window.mbGo:window.rbGo)(i)},450);};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-w]');if(!a)return;e.preventDefault();window.goWork(at(a.dataset.w));});
 // ---- realistic book ----
 (function(){
  const book=document.getElementById('rbook');if(!book)return;
  const pad=n=>String(n).padStart(2,'0');
- const linksOf=p=>{const l=p.yt?[]:[`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`];
-  if(p.demo)l.push(`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`);if(p.gh)l.push(`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`);return l.join('');};
- const L=(p,i)=>`<div class="kicker">${pad(i+1)}・${p.k}</div><h3>${p.t}${p.b.map(b=>`<span class="badge tb ${b[1]}">${b[0]}</span>`).join("")}</h3><p class="pfn">${p.f}</p>`+(p.ui?`<a class="tn" href="${p.yt?`https://youtu.be/${p.yt}`:p.site}" target="_blank" rel="noopener"><img src="${p.ui}" alt="${p.t} 介面畫面"><span>${p.yt?"▶ 看操作影片":"↗ 打開網站"}</span></a>`:p.yt?`<a class="tn" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${p.yt}/hqdefault.jpg" alt="${p.t} 展示影片"><span>▶ 展示影片</span></a>`:`<a class="tn site" href="${p.site}" target="_blank" rel="noopener">同票的投開票所，多嗎？<br>↗ 打開分析網站</a>`)+`<div class="pg">${(i+1)*2}</div>`;
- const R=(p,i)=>(p.r?`<div class="kicker">成果</div><p class="pres">${p.r}</p>`:"")+(p.e?`<div class="kicker">換到企業</div><p class="pent">${p.e}</p>`:"")+`<div class="kicker">做法</div><ol>${p.s.map(s=>`<li><b>${s[0]}</b>：${s[1]}</li>`).join('')}</ol><div class="plinks">${linksOf(p)}</div><div class="pg">${(i+1)*2+1}</div>`;
- const toc=`<div class="kicker">目錄</div><h3>作品</h3><ol class="toc">${P.map((p,i)=>`<li data-go="${i+1}"><span>${p.t}</span><span>${pad((i+1)*2)}</span></li>`).join('')}</ol><div class="pg">1</div>`;
- // faces: leaf0 front=cover, back=toc ; leaf k (1..n) front = (k==1? intro : R(k-1)) ...
- // spreads: 0 closed(cover) ; 1 toc|intro? keep simple: spread s (1..n) = L(s-1) | R(s-1); spread 0 after opening = toc | R? 
- const n=P.length, fronts=[], backs=[];
- fronts.push(`<div class="face cover"><h3>作品集</h3><div class="rule"></div><p>呂柏汎・${n} 件作品</p></div>`);
- backs.push(toc);
- fronts.push(`<div class="face"><div class="kicker">翻閱方式</div><h3>一個跨頁，一件作品</h3><p>左頁是作品是什麼、展示影片；右頁是我怎麼做、怎麼確認結果是對的。</p><p>點右頁往後翻，點左頁往前翻，也可以按鍵盤 ← →。</p><p style="color:#6f6458">開發時用 AI 協作加快速度，需求、規則設計與驗證由我負責。</p></div>`);
- for(let i=0;i<n;i++){backs.push(L(P[i],i));fronts.push(R(P[i],i));}
- backs.push(`<div class="face cover" style="border-radius:10px 4px 4px 10px!important"><p>謝謝翻閱</p><div class="rule"></div><p style="font-size:13px"><a style="color:#f6ead6" href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub ↗</a></p></div>`);
- fronts.push(null);
- const leaves=[];
- for(let k=0;k<backs.length;k++){
-  const lf=document.createElement('div');lf.className='leaf';
-  const f=fronts[k], b=backs[k];
-  lf.innerHTML=(f&&f.startsWith('<div class="face')?f:`<div class="face">${f||''}</div>`)+(b.startsWith('<div class="face')?b.replace('class="face','class="face back'):`<div class="face back">${b}</div>`);
-  book.appendChild(lf);leaves.push(lf);
- }
+ const page=(p,i)=>{const url=p.yt?`https://youtu.be/${p.yt}`:p.site;
+  const links=[p.yt?'':`<a href="${p.site}" target="_blank" rel="noopener">打開網站</a>`,p.demo?`<a href="${p.demo}" target="_blank" rel="noopener">展示站</a>`:'',p.gh?`<a href="${p.gh}" target="_blank" rel="noopener">GitHub</a>`:'',p.story?`<a href="#s-${p.id}">背後的故事 ↓</a>`:''].join('');
+  return `${p.pts.length>3?'<i class="dense" hidden></i>':''}<div class="kicker">${CH[p.c]}${p.sub?'・'+p.sub:''}</div><h3>${p.t}${p.b.map(b=>`<span class="badge tb ${b[1]}">${b[0]}</span>`).join('')}</h3><a class="tn" href="${url}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="${p.ui}" alt="${p.t} 介面畫面"><span>${p.yt?'▶ 看操作影片':'↗ 打開網站'}</span></a><ul class="pts">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="tech">${p.tech}</p>${p.fine?`<p class="fine">${p.fine}</p>`:''}<div class="plinks">${links}</div><div class="pg">${i+2}</div>`;};
+ const tocRows=CH.map((c,ci)=>{let sub='';return `<li class="ch" data-ch="${ci}"><span>${c}</span><span>${P.filter(p=>p.c===ci).length} 件</span></li>`+P.map((p,i)=>{if(p.c!==ci)return '';let h='';if(p.sub&&p.sub!==sub){sub=p.sub;h=`<li class="wk sub" data-of="${ci}">${sub}</li>`;}return h+`<li class="wk" data-of="${ci}" data-go="${i}"><span>${p.t}</span><span>${pad(i+2)}</span></li>`;}).join('');}).join('');
+ const toc=`<div class="kicker">點章節看作品</div><h3>目錄</h3><ol class="toc">${tocRows}</ol><div class="pg">1</div>`;
+ const openCh=li=>{const ci=li.dataset.ch,on=!li.classList.contains('open');const root=li.parentNode;
+  root.querySelectorAll('li.ch').forEach(x=>x.classList.toggle('open',on&&x===li));root.querySelectorAll('li.wk').forEach(x=>x.classList.toggle('open',on&&x.dataset.of===ci));};
+ const thanks=`<div class="face end"><span class="end-seal">汎</span><h3>謝謝翻閱</h3><div class="rule"></div><p>把重複的事交給系統，<br>把時間留給需要思考的事。</p><div class="end-links"><span data-home role="button" tabindex="0">回目錄</span><a href="https://pda.104.com.tw/profile/share/jMJV5HpufcYYWqDZM6mJZtiJG4rvIZie" target="_blank" rel="noopener">104 履歷 ↗</a><a href="https://github.com/Vayne-1019" target="_blank" rel="noopener">GitHub ↗</a></div></div>`;
+ const fronts=[`<div class="face cover"><h3>作品集</h3><div class="rule"></div><p>呂柏汎・${P.length} 件作品</p></div>`], backs=[toc];
+ P.forEach((p,i)=>(i%2?backs:fronts).push(page(p,i)));
+ if(fronts.length>backs.length)backs.push('');
+ fronts.push(thanks);backs.push(`<div class="face cover backcover"><span class="end-seal">汎</span><div class="rule"></div><p>呂柏汎・作品集</p></div>`);
+ const face=(x,cls)=>x.startsWith('<div class="face')?x.replace('class="face',`class="face${cls}`):`<div class="face${cls}">${x}</div>`;
+ const leaves=fronts.map((f,k)=>{const lf=document.createElement('div');lf.className='leaf';lf.innerHTML=face(f,'')+face(backs[k],' back');book.appendChild(lf);return lf;});
  let cur=0;const N=leaves.length;const no=document.getElementById('rbNo');
  const render=()=>{leaves.forEach((lf,k)=>{const fl=k<cur;lf.classList.toggle('flipped',fl);lf.style.zIndex=fl?k+1:N-k;});
   book.classList.toggle('closed',cur===0||cur===N);book.classList.toggle('end',cur===N);book.classList.toggle('intoc',cur>=2&&cur<N);
-  document.querySelector('#rbHand b').textContent=cur===0?'點我翻開':'點我翻下一頁';no.textContent=cur===0?'封面':cur===1?'目錄':cur===N?'封底':`${pad(cur-1)}／${pad(n)}`;};
+  document.querySelector('#rbHand b').textContent=cur===0?'點我翻開':'點我翻下一頁';no.textContent=cur===0?'封面':cur===1?'目錄':cur===N?'封底':`${cur}／${N-1}`;};
  let flips=0;const go=t=>{t=Math.max(0,Math.min(N,t));if(t===cur)return;if(++flips>=3)book.classList.add('used');const d=t>cur?1:-1;
   const lf=leaves[d>0?cur:t];lf.classList.add('turning');book.classList.add('busy');setTimeout(()=>{lf.classList.remove('turning');book.classList.remove('busy')},900);cur=t;render();};
- book.addEventListener('click',e=>{const bt=e.target.closest('button');if(bt){if(bt.id==='rbToc')go(1);else if(bt.id==='rbCP')go(cur-1);else go(cur+1);return;}if(e.target.closest('.ghost')){go(cur+1);return;}if(e.target.closest('a'))return;const li=e.target.closest('[data-go]');if(li){go(+li.dataset.go+1);return;}
+ book.addEventListener('click',e=>{const bt=e.target.closest('button');if(bt){if(bt.id==='rbToc')go(1);else if(bt.id==='rbCP')go(cur-1);else go(cur+1);return;}if(e.target.closest('.ghost')){go(cur+1);return;}if(e.target.closest('a'))return;
+  const ch=e.target.closest('li.ch');if(ch){openCh(ch);return;}if(e.target.closest('[data-home]')){go(1);return;}const li=e.target.closest('[data-go]');if(li){window.rbGo(+li.dataset.go);return;}if(e.target.closest('.toc'))return;
   const lf=e.target.closest('.leaf');if(!lf)return;go(lf.classList.contains('flipped')?cur-1:cur+1);});
  document.getElementById('rbPrev').onclick=()=>go(cur-1);document.getElementById('rbNext').onclick=()=>go(cur+1);
  document.addEventListener('keydown',e=>{const r=book.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||getComputedStyle(book.parentNode).display==='none')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
  render();
- window.rbGo=i=>go(i+2);
+ window.rbGo=i=>go(Math.floor((i+1)/2)+1);
  // ---- mobile single-page book ----
  const mb=document.getElementById('mbook');if(!mb)return;const mw=document.getElementById('mbWrap');
- const pages=[];fronts.forEach((f,k)=>{if(f)pages.push(f);if(backs[k])pages.push(backs[k]);});
  const hand=document.getElementById('rbHand').outerHTML.replace(' id="rbHand"','').replace('ghost bk','ghost');
- const norm=(x,k)=>{let h=x.startsWith('<div class="face')?x.replace('class="face','class="mpg face'):`<div class="mpg face">${x}</div>`;
-  if(k===0)h=h.replace(/<\/div>$/,hand+'</div>');
-  if(k===1){let j=0;h=h.replace(/<span>\d\d<\/span><\/li>/g,()=>`<span>${pad(++j)}</span></li>`);}
-  if(k===2)h=h.replace('一個跨頁，一件作品','兩頁，一件作品').replace('左頁是','第一頁是').replace('右頁是','翻過去是').replace('點右頁往後翻，點左頁往前翻，也可以按鍵盤 ← →。','點右半邊或往左滑翻下一頁，點左半邊或往右滑翻回上一頁。');
-  return h.replace(/<div class="pg">\d+<\/div>/,'');};
- mb.innerHTML=pages.map(norm).join('');[...mb.children].forEach(e=>e.insertAdjacentHTML('beforeend','<i class="shade"></i>'));const els=[...mb.children];const M=els.length;let mc=0,mf=0;
+ const pages=[fronts[0],toc,...P.map(page),thanks];
+ mb.innerHTML=pages.map((x,k)=>{let h=face(x,'').replace('class="face','class="mpg face');if(k===0)h=h.replace(/<\/div>$/,hand+'</div>');return h.replace(/<div class="pg">\d+<\/div>/,'');}).join('');
+ [...mb.children].forEach(e=>e.insertAdjacentHTML('beforeend','<i class="shade"></i>'));const els=[...mb.children];const M=els.length;let mc=0,mf=0;
  const mno=document.getElementById('mbNo');
  const mr=()=>{els.forEach((e,k)=>{e.classList.toggle('gone',k<mc);e.style.zIndex=M-k;});
-  mw.classList.toggle('intoc',mc>=2);document.getElementById('mbToc').textContent=mc===1?'☰ 目錄（點作品跳頁）':'☰ 目錄';mw.classList.toggle('intoc',mc>=1);
-  mno.textContent=mc===0?'封面':mc===1?'目錄':mc===2?'翻閱方式':mc===M-1?'封底':`第 ${Math.floor((mc-3)/2)+1}／${n} 件・${(mc-3)%2?'做法':'簡介'}`;
+  mw.classList.toggle('intoc',mc>=1);document.getElementById('mbToc').textContent='☰ 目錄';
+  mno.textContent=mc===0?'封面':mc===1?'目錄':mc===M-1?'最後一頁':`第 ${mc-1}／${P.length} 件`;
   document.getElementById('mbP').style.visibility=mc===0?'hidden':'visible';document.getElementById('mbN').style.visibility=mc===M-1?'hidden':'visible';};
  const mgo=t=>{t=Math.max(0,Math.min(M-1,t));if(t===mc)return;if(++mf>=3)mw.classList.add('used');mc=t;mr();els[mc].scrollTop=0;};
  let sx=0,sy=0,sw=0;
  mb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
  mb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy)){sw=Date.now();mgo(mc+(dx<0?1:-1));}},{passive:true});
- mb.addEventListener('click',e=>{if(Date.now()-sw<400)return;if(e.target.closest('a'))return;const li=e.target.closest('[data-go]');if(li){mgo(3+2*(+li.dataset.go-1));return;}
+ mb.addEventListener('click',e=>{if(Date.now()-sw<400)return;if(e.target.closest('a'))return;const ch=e.target.closest('li.ch');if(ch){openCh(ch);return;}if(e.target.closest('[data-home]')){mgo(1);return;}const li=e.target.closest('[data-go]');if(li){mgo(2+ +li.dataset.go);return;}if(e.target.closest('.toc'))return;
   if(mc===0){mgo(1);return;}const r=mb.getBoundingClientRect();mgo(e.clientX-r.left<r.width/2?mc-1:mc+1);});
  document.getElementById('mbP').onclick=()=>mgo(mc-1);document.getElementById('mbN').onclick=()=>mgo(mc+1);document.getElementById('mbToc').onclick=()=>mgo(1);
- mr();window.mbGo=i=>mgo(3+2*i);
+ mr();window.mbGo=i=>mgo(2+i);
 })();
 
-const LEADS={"想通一個難題的感覺，難以言喻": "從小喜歡數學競賽，喜歡「卡很久、終於想通」的時刻。", "把複雜的東西，拆成聽得懂的步驟": "教數學約三年，習慣先想「對方卡在哪」。", "不會寫程式的同事，也要能自己操作": "操作簡單、結果能核對、不動別人的東西。", "先訂好什麼叫「正確」，再交給工具": "先寫清楚判斷規則，工具照規則跑，結果由我驗證。", "AI 讓停在腦中的改善想法，第一次可以自己做出來": "在教務工作把重複的事做成四項工具，都用在實際工作上。"};
-(function(){const cs=[...document.querySelectorAll('#stories .flip')];
-function flip(c,v){c.classList.add('anim');requestAnimationFrame(()=>requestAnimationFrame(()=>{const o=c.classList.toggle('on',v);c.setAttribute('aria-pressed',o);clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('anim'),650)}))}
-cs.forEach(c=>{c.onclick=e=>{const t=e&&e.target.closest&&e.target.closest('.fl-tool');if(t){e.preventDefault();e.stopPropagation();window.goWork(+t.dataset.w);return;}c.classList.remove('demo');c.classList.add('seen');c._u=1;flip(c)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.onclick()}}});})();
-document.querySelectorAll('#about .card,#stories .card').forEach(c=>{
-  const h=c.querySelector('h3');if(!h||!LEADS[h.textContent])return;
-  const more=document.createElement('div');more.className='more';
-  while(h.nextSibling)more.appendChild(h.nextSibling);
-  const lead=document.createElement('p');lead.className='lead';lead.textContent=LEADS[h.textContent];
-  const b=document.createElement('button');b.className='fold-btn';b.textContent='展開全文 ▾';
-  b.onclick=()=>{const f=c.classList.toggle('fold');b.textContent=f?'展開全文 ▾':'收合 ▴';};
-  h.after(lead,more,b);c.classList.add('fold');
-});
+// ---- mobile folding ----
+(function(){const mq=matchMedia('(max-width:767px)');
+ const k=document.querySelector('.card.c-g>.kicker');
+ const els=[...document.querySelectorAll('.me3>div,.st-list li,.now li,.tl li,.card.c-g')].filter(e=>e.matches('.me3>div,.st-list li,.c-g')||e.querySelector('.sub,small'));
+ const sync=()=>{if(k)k.textContent=mq.matches?'常用工具與認證':'常用工具';els.forEach(e=>{e.classList.toggle('fd',mq.matches);if(mq.matches){e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-expanded',e.classList.contains('open'));}else{e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-expanded');}});};
+ const flip=(e,on)=>{e.classList.toggle('open',on);if(mq.matches)e.setAttribute('aria-expanded',e.classList.contains('open'));};
+ els.forEach(e=>{e.addEventListener('click',ev=>{if(mq.matches&&!ev.target.closest('a'))flip(e);});
+  e.addEventListener('keydown',ev=>{if(mq.matches&&ev.target===e&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();flip(e);}});});
+ const openHash=h=>{const t=h.startsWith('#s-')&&document.getElementById(h.slice(1));if(t)flip(t,true);};
+ document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#s-"]');if(a)openHash(a.getAttribute('href'));},true);
+ mq.addEventListener('change',sync);sync();openHash(location.hash);})();
 
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn');
  const set=d=>{if(d)r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');
