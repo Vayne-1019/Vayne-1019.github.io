@@ -406,6 +406,7 @@ html,body{overflow-x:clip}
   .now li{margin-bottom:8px}.c-g.fd{--fd-top:20px}.c-g.fd>.kicker:first-child{margin:0}
 }
 @media (max-width:767px) and (max-height:700px){.mpg .tn{aspect-ratio:16/6.4!important;margin-top:8px!important}.mpg .pts{margin:6px 0}}
+h1,h2,h3,.me-lead,.mb-hint,.tag{text-wrap:balance}p,li,.st-list span,.sub{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -453,7 +454,7 @@ html,body{overflow-x:clip}
 <section class="sec" id="about">
   <div class="sec-head"><div class="num">01</div><h2>我是怎樣的人</h2></div>
   <article class="card">
-    <p class="me-lead">我是柏汎，喜歡把卡住的事想通。</p>
+    <p class="me-lead">喜歡把卡住的事想通。</p>
     <div class="me3">
       <div><h3>從小愛解題</h3><p>數理資優班是自己聽完說明會回家說要報的。喜歡卡很久、終於想通的那一刻。</p></div>
       <div><h3>教了三年數學</h3><p>同時帶 4–5 個班。有人聽不懂，就先找對方卡在哪，再換一種講法。</p></div>
@@ -609,6 +610,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-w]');if(!
  mr();window.mbGo=i=>mgo(2+i);
 })();
 
+// 段落最後幾個字綁在一起，避免一個字掉到下一行
+document.querySelectorAll('.me-lead,.me-way,.me3 p,.hero p,.face .tech,.face .fine,.face .pts li,.st-list span,.now .sub,.now li>b,.tl small').forEach(e=>{
+ const t=e.lastChild;if(!t||t.nodeType!==3||t.length<7)return;const tail=t.splitText(t.length-(/[。」）]$/.test(t.data)?5:4));
+ const n=document.createElement('span');n.style.whiteSpace='nowrap';n.style.display='inline';n.style.color='inherit';n.textContent=tail.data;tail.replaceWith(n);});
 // ---- mobile folding ----
 (function(){const mq=matchMedia('(max-width:767px)');
  const k=document.querySelector('.card.c-g>.kicker');
